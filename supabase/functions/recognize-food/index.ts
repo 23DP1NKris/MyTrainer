@@ -2,14 +2,14 @@
 import { activeUser, admin, client, fail, reply, serve } from '../_shared/server.ts';
 import { outputText, prompt, readEstimate, schema } from '../_shared/estimate.ts';
 
-const model = Deno.env.get('GEMINI_MODEL') ?? 'gemini-helium';
+const model = Deno.env.get('CLAUDE_MODEL') ?? 'claude-haiku-5-5';
 
 serve(async (req, body) => {
   const db = admin();
   const user = await activeUser(req, db);
   if (!user) return fail('unauthorized', 401);
 
-  const apiKey = Deno.env.get('GEMINI_API_KEY');
+  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
   if (!apiKey) return fail('not_configured', 503);
 
   const image = body.image;
@@ -33,27 +33,29 @@ serve(async (req, body) => {
 
   let answer: Response;
   try {
-    answer = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+    answer = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       signal: AbortSignal.timeout(18_000), // the app stops waiting after 20 s
       headers: {
-        'x-goog-api-key': apiKey,
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
         'Content-Type': 'application/json',
-        'Api-Revision': '2026-05-20',
       },
       body: JSON.stringify({
         model,
-        store: false,
-        input: [
-          { type: 'text', text: prompt(body.language === 'en' ? 'en' : 'lv') },
-          { type: 'image', data: image, mime_type: 'image/jpeg' },
-        ],
-        generation_config: { thinking_level: 'low' },
-        response_format: { type: 'text', mime_type: 'application/json', schema },
+        max_tokens: 2000, // includes the model's thinking
+        output_config: { effort: 'low', format: { type: 'json_schema', schema } },
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } },
+            { type: 'text', text: prompt(body.language === 'en' ? 'en' : 'lv') },
+          ],
+        }],
       }),
     });
     if (!answer.ok) {
-      console.error('Gemini', answer.status, (await answer.text()).slice(0, 500));
+      console.error('Claude', answer.status, (await answer.text()).slice(0, 500));
       return fail('service', 502);
     }
     const estimate = readEstimate(outputText(await answer.json()));
@@ -61,7 +63,7 @@ serve(async (req, body) => {
     await db.from('ai_requests').update({ status: 'success' }).eq('id', request.id);
     return reply(estimate);
   } catch (e) {
-    console.error('Gemini', e);
+    console.error('Claude', e);
     return fail('service', 504);
   }
 });

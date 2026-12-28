@@ -11,8 +11,7 @@ const meal = {
 
 test('estimate is read from the model output', () => {
   const text = outputText({
-    steps: [{ type: 'thought' },
-      { type: 'model_output', content: [{ type: 'text', text: JSON.stringify(meal) }] }],
+    content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(meal) }],
   });
   assert.deepEqual(readEstimate(text), {
     name: 'Vistas salāti', grams: 350, kcal: 421, protein_g: 35, carbs_g: 12, fat_g: 25, confidence: 78,

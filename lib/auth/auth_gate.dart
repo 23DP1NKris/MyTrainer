@@ -1,0 +1,139 @@
+// Decides which screen the user sees: sign-in, the blocked-account notice
+// (FP-09), the mandatory profile form after registration (FP-04), or the app.
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthState;
+
+import '../common/messages.dart';
+import '../common/navigation.dart';
+import '../home/home_page.dart';
+import '../profile/profile_controller.dart';
+import '../profile/profile_form_page.dart';
+import '../profile/profile_repository.dart';
+import 'login_page.dart';
+
+class AuthGate extends StatefulWidget {
+  const AuthGate({super.key});
+
+  @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  final _repo = ProfileRepository();
+  late final StreamSubscription<AuthState> _sub;
+  ProfileController? _profile;
+  String? _userId;
+
+  @override
+  void initState() {
+    super.initState();
+    _setUser(_repo.currentUser?.id);
+    _sub = _repo.auth.onAuthStateChange.listen((s) => _setUser(s.session?.user.id));
+  }
+
+  // Only a different user matters; token refreshes and the re-check of the
+  // password in "change password" keep the current screens.
+  void _setUser(String? id) {
+    if (id == _userId) return;
+    // Screens opened for the previous user (profile, sign-up) are closed.
+    appNavigatorKey.currentState?.popUntil((route) => route.isFirst);
+    _profile?.dispose();
+    _userId = id;
+    _profile = id == null ? null : (ProfileController(_repo)..load());
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _sub.cancel();
+    _profile?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final profile = _profile;
+    if (profile == null) return LoginPage(repository: _repo);
+    return ListenableBuilder(
+      listenable: profile,
+      builder: (context, _) {
+        final data = profile.data;
+        if (data == null) {
+          return profile.error != null
+              ? _LoadError(controller: profile)
+              : const Scaffold(body: Center(child: CircularProgressIndicator()));
+        }
+        if (data.profile.blocked) {
+          return _Blocked(reason: data.profile.blockReason ?? '', repository: _repo);
+        }
+        if (!data.isComplete) {
+          return ProfileFormPage(controller: profile, onboarding: true);
+        }
+        return HomePage(controller: profile);
+      },
+    );
+  }
+}
+
+class _LoadError extends StatelessWidget {
+  const _LoadError({required this.controller});
+  final ProfileController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l.errLoadProfile, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Text(serverError(l, controller.error!), textAlign: TextAlign.center),
+              const SizedBox(height: 16),
+              FilledButton(onPressed: controller.load, child: Text(l.retry)),
+              TextButton(
+                onPressed: controller.repository.signOut,
+                child: Text(l.signOut),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// FP-09: a blocked account can't use the app; KĻ-05 shows the reason.
+class _Blocked extends StatelessWidget {
+  const _Blocked({required this.reason, required this.repository});
+  final String reason;
+  final ProfileRepository repository;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.block, size: 48, color: Theme.of(context).colorScheme.error),
+              const SizedBox(height: 16),
+              Text(l.errBlocked(reason), textAlign: TextAlign.center),
+              const SizedBox(height: 16),
+              FilledButton(onPressed: repository.signOut, child: Text(l.signOut)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+

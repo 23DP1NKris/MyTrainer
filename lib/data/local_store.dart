@@ -22,7 +22,7 @@ abstract class LocalStore {
   Future<List<StoredRow>> loadAll();
   Future<void> putAll(List<StoredRow> rows);
   Future<void> remove(String table, Iterable<String> keys);
-  Future<String?> readMeta(String name);
+  Future<Map<String, String>> loadMeta();
   Future<void> writeMeta(String name, String? value);
   Future<void> destroy();
   Future<void> close();
@@ -82,10 +82,9 @@ class SqliteStore implements LocalStore {
   }
 
   @override
-  Future<String?> readMeta(String name) async {
-    final rows = await _db.query('meta', where: 'name = ?', whereArgs: [name]);
-    return rows.isEmpty ? null : rows.first['value'] as String;
-  }
+  Future<Map<String, String>> loadMeta() async => {
+        for (final r in await _db.query('meta')) r['name'] as String: r['value'] as String,
+      };
 
   @override
   Future<void> writeMeta(String name, String? value) async {
@@ -129,7 +128,7 @@ class MemoryStore implements LocalStore {
   }
 
   @override
-  Future<String?> readMeta(String name) async => meta[name];
+  Future<Map<String, String>> loadMeta() async => {...meta};
   @override
   Future<void> writeMeta(String name, String? value) async =>
       value == null ? meta.remove(name) : meta[name] = value;

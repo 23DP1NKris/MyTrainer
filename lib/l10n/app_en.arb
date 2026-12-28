@@ -277,5 +277,156 @@
   "msgSaved": "Data saved.",
   "useCalculated": "Use calculated values",
   "energyShort": "Energy, kcal",
-  "weekdaysShort": "Mo,Tu,We,Th,Fr,Sa,Su"
+  "weekdaysShort": "Mo,Tu,We,Th,Fr,Sa,Su",
+  "trainingTitle": "Training",
+  "workoutsThisWeek": "This week",
+  "workoutsOfPlan": "{done} of {plan} workouts",
+  "@workoutsOfPlan": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "plan": {
+        "type": "int"
+      }
+    }
+  },
+  "startFreeWorkout": "Start free workout",
+  "freeWorkout": "Free workout",
+  "continueWorkout": "Continue workout",
+  "workoutInProgress": "Workout in progress",
+  "programs": "Programs",
+  "programsNone": "Programs will show up once the phone has connected to the server.",
+  "programsNoneFilter": "No programs at this level yet.",
+  "allLevels": "All levels",
+  "diffBeginner": "Beginner",
+  "diffIntermediate": "Intermediate",
+  "diffAdvanced": "Advanced",
+  "minutesShort": "{n} min",
+  "@minutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseCount": "{n, plural, one{{n} exercise} other{{n} exercises}}",
+  "@exerciseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setCount": "{n, plural, one{{n} set} other{{n} sets}}",
+  "@setCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "startWorkout": "Start workout",
+  "replaceWorkoutTitle": "Another workout isn't finished",
+  "replaceWorkoutText": "If you start a new one, the unfinished workout and all its sets will be deleted.",
+  "discardAndStart": "Delete and start new",
+  "suggestion": "Suggestion",
+  "suggestionValue": "{weight} kg × {reps}",
+  "@suggestionValue": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "noChange": "no change",
+  "setNr": "Set",
+  "weightKg": "Weight, kg",
+  "reps": "Reps",
+  "rpe": "RPE",
+  "rpeTitle": "How hard was the set?",
+  "rpeHint": "1 is very easy, 10 is maximum effort",
+  "rpeClear": "Leave empty",
+  "done": "Done",
+  "addSet": "Add set",
+  "removeSet": "Delete set",
+  "addExercise": "Add exercise",
+  "removeExercise": "Remove exercise",
+  "restTimer": "Rest",
+  "restSkip": "Skip",
+  "restDuration": "Rest time",
+  "restOver": "Rest is over",
+  "restOverText": "Time for the next set.",
+  "seconds": "{n} s",
+  "@seconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "finishWorkout": "Finish workout",
+  "discardWorkout": "Delete workout",
+  "discardWorkoutConfirm": "Delete this workout and all its sets?",
+  "errEmptyWorkout": "The workout has no completed sets, so it can't be saved.",
+  "workoutNotes": "Workout notes",
+  "ruleSetWeight": "0 to 500 kg in steps of 0.25",
+  "exercisesTitle": "Exercises",
+  "searchExercises": "Search exercises",
+  "exerciseNotFound": "There is no such exercise in the catalogue.",
+  "allMuscles": "All groups",
+  "muscleChest": "Chest",
+  "muscleBack": "Back",
+  "muscleShoulders": "Shoulders",
+  "muscleArms": "Arms",
+  "muscleLegs": "Legs",
+  "muscleCore": "Core",
+  "muscleFullBody": "Full body",
+  "bodyweight": "Bodyweight",
+  "weighted": "Weighted",
+  "workoutDone": "Workout finished",
+  "duration": "Duration",
+  "volume": "Volume",
+  "volumeKg": "{kg} kg",
+  "@volumeKg": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "newRecords": "New personal records",
+  "recordValue": "1RM {after} kg, previously {before} kg",
+  "@recordValue": {
+    "placeholders": {
+      "after": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "nextTime": "Next time",
+  "backToTraining": "Back to training",
+  "history": "Workout history",
+  "historyAll": "Full history",
+  "historyNone": "No finished workouts yet.",
+  "historyLocked": "Sets can be changed for 7 days after the workout.",
+  "editSet": "Edit set",
+  "noExercisesYet": "Add the first exercise to begin.",
+  "setsDoneOf": "{done} / {total}",
+  "@setsDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

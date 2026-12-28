@@ -107,3 +107,35 @@ Widget app(Widget home, AppData data,
       ),
       home: home,
     );
+
+/// A small exercise catalogue with two programs.
+Future<void> addCatalog(AppData d) async {
+  Rec x(String id, String name, String muscle, [double? step = 2.5]) => {
+        'id': id,
+        'name': name,
+        'muscle_group': muscle,
+        'type': step == null ? 'bodyweight' : 'weighted',
+        'weight_step': step,
+      };
+  await d.cache(T.exercises, [
+    x('bench', 'Spiešana guļus', 'chest'),
+    x('row', 'Stieņa vilkme slīpumā', 'back'),
+    x('press', 'Hanteļu spiešana sēdus', 'shoulders', 2),
+    x('squat', 'Pietupieni', 'legs', 5),
+    x('pullup', 'Pievilkšanās', 'back', null),
+  ]);
+  await d.cache(T.programs, [
+    {'id': 'p1', 'name': 'Augšējā ķermeņa daļa', 'description': 'Spēka treniņš krūtīm, mugurai, pleciem un rokām.', 'duration_min': 75, 'difficulty': 'intermediate'},
+    {'id': 'p2', 'name': 'Viss ķermenis iesācējiem', 'description': 'Pamata vingrinājumi trīs reizes nedēļā.', 'duration_min': 50, 'difficulty': 'beginner'},
+  ]);
+  Rec pe(String p, int pos, String e, int sets, int a, int b) => {
+        'program_id': p, 'position': pos, 'exercise_id': e, 'sets': sets, 'reps_min': a, 'reps_max': b,
+      };
+  await d.cache(T.programExercises, [
+    pe('p1', 1, 'bench', 3, 8, 10),
+    pe('p1', 2, 'press', 3, 8, 12),
+    pe('p1', 3, 'pullup', 3, 6, 10),
+    pe('p2', 1, 'squat', 3, 8, 12),
+    pe('p2', 2, 'bench', 3, 8, 12),
+  ]);
+}

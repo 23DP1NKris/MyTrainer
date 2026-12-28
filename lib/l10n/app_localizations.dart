@@ -1291,6 +1291,462 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'P,O,T,C,Pk,S,Sv'**
   String get weekdaysShort;
+
+  /// No description provided for @trainingTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņi'**
+  String get trainingTitle;
+
+  /// No description provided for @workoutsThisWeek.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šonedēļ'**
+  String get workoutsThisWeek;
+
+  /// No description provided for @workoutsOfPlan.
+  ///
+  /// In lv, this message translates to:
+  /// **'{done} no {plan} treniņiem'**
+  String workoutsOfPlan(int done, int plan);
+
+  /// No description provided for @startFreeWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sākt brīvu treniņu'**
+  String get startFreeWorkout;
+
+  /// No description provided for @freeWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Brīvs treniņš'**
+  String get freeWorkout;
+
+  /// No description provided for @continueWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Turpināt treniņu'**
+  String get continueWorkout;
+
+  /// No description provided for @workoutInProgress.
+  ///
+  /// In lv, this message translates to:
+  /// **'Notiek treniņš'**
+  String get workoutInProgress;
+
+  /// No description provided for @programs.
+  ///
+  /// In lv, this message translates to:
+  /// **'Programmas'**
+  String get programs;
+
+  /// No description provided for @programsNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Programmas parādīsies, kad telefons būs savienots ar serveri.'**
+  String get programsNone;
+
+  /// No description provided for @programsNoneFilter.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šim līmenim programmu vēl nav.'**
+  String get programsNoneFilter;
+
+  /// No description provided for @allLevels.
+  ///
+  /// In lv, this message translates to:
+  /// **'Visi līmeņi'**
+  String get allLevels;
+
+  /// No description provided for @diffBeginner.
+  ///
+  /// In lv, this message translates to:
+  /// **'Iesācējs'**
+  String get diffBeginner;
+
+  /// No description provided for @diffIntermediate.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vidējs'**
+  String get diffIntermediate;
+
+  /// No description provided for @diffAdvanced.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pieredzējis'**
+  String get diffAdvanced;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In lv, this message translates to:
+  /// **'{n} min'**
+  String minutesShort(int n);
+
+  /// No description provided for @exerciseCount.
+  ///
+  /// In lv, this message translates to:
+  /// **'{n, plural, zero{{n} vingrinājumu} one{{n} vingrinājums} other{{n} vingrinājumi}}'**
+  String exerciseCount(int n);
+
+  /// No description provided for @setCount.
+  ///
+  /// In lv, this message translates to:
+  /// **'{n, plural, zero{{n} piegājienu} one{{n} piegājiens} other{{n} piegājieni}}'**
+  String setCount(int n);
+
+  /// No description provided for @startWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sākt treniņu'**
+  String get startWorkout;
+
+  /// No description provided for @replaceWorkoutTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Cits treniņš vēl nav pabeigts'**
+  String get replaceWorkoutTitle;
+
+  /// No description provided for @replaceWorkoutText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ja sāksi jaunu, nepabeigtais treniņš ar visiem piegājieniem tiks dzēsts.'**
+  String get replaceWorkoutText;
+
+  /// No description provided for @discardAndStart.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzēst un sākt jaunu'**
+  String get discardAndStart;
+
+  /// No description provided for @suggestion.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ieteikums'**
+  String get suggestion;
+
+  /// No description provided for @suggestionValue.
+  ///
+  /// In lv, this message translates to:
+  /// **'{weight} kg × {reps}'**
+  String suggestionValue(String weight, int reps);
+
+  /// No description provided for @noChange.
+  ///
+  /// In lv, this message translates to:
+  /// **'bez izmaiņām'**
+  String get noChange;
+
+  /// No description provided for @setNr.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nr.'**
+  String get setNr;
+
+  /// No description provided for @weightKg.
+  ///
+  /// In lv, this message translates to:
+  /// **'Svars, kg'**
+  String get weightKg;
+
+  /// No description provided for @reps.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atk.'**
+  String get reps;
+
+  /// No description provided for @rpe.
+  ///
+  /// In lv, this message translates to:
+  /// **'RPE'**
+  String get rpe;
+
+  /// No description provided for @rpeTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Cik grūts bija piegājiens?'**
+  String get rpeTitle;
+
+  /// No description provided for @rpeHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'1 – ļoti viegli, 10 – maksimāla piepūle'**
+  String get rpeHint;
+
+  /// No description provided for @rpeClear.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nenorādīt'**
+  String get rpeClear;
+
+  /// No description provided for @done.
+  ///
+  /// In lv, this message translates to:
+  /// **'Izpildīts'**
+  String get done;
+
+  /// No description provided for @addSet.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievienot piegājienu'**
+  String get addSet;
+
+  /// No description provided for @removeSet.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzēst piegājienu'**
+  String get removeSet;
+
+  /// No description provided for @addExercise.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievienot vingrinājumu'**
+  String get addExercise;
+
+  /// No description provided for @removeExercise.
+  ///
+  /// In lv, this message translates to:
+  /// **'Noņemt vingrinājumu'**
+  String get removeExercise;
+
+  /// No description provided for @restTimer.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atpūta'**
+  String get restTimer;
+
+  /// No description provided for @restSkip.
+  ///
+  /// In lv, this message translates to:
+  /// **'Izlaist'**
+  String get restSkip;
+
+  /// No description provided for @restDuration.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atpūtas ilgums'**
+  String get restDuration;
+
+  /// No description provided for @restOver.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atpūta beigusies'**
+  String get restOver;
+
+  /// No description provided for @restOverText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Laiks nākamajam piegājienam.'**
+  String get restOverText;
+
+  /// No description provided for @seconds.
+  ///
+  /// In lv, this message translates to:
+  /// **'{n} s'**
+  String seconds(int n);
+
+  /// No description provided for @finishWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pabeigt treniņu'**
+  String get finishWorkout;
+
+  /// No description provided for @discardWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzēst treniņu'**
+  String get discardWorkout;
+
+  /// No description provided for @discardWorkoutConfirm.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vai dzēst šo treniņu un visus tā piegājienus?'**
+  String get discardWorkoutConfirm;
+
+  /// No description provided for @errEmptyWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņā nav neviena izpildīta piegājiena, tāpēc to nevar saglabāt.'**
+  String get errEmptyWorkout;
+
+  /// No description provided for @workoutNotes.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņa piezīmes'**
+  String get workoutNotes;
+
+  /// No description provided for @ruleSetWeight.
+  ///
+  /// In lv, this message translates to:
+  /// **'no 0 līdz 500 kg ar soli 0,25'**
+  String get ruleSetWeight;
+
+  /// No description provided for @exercisesTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vingrinājumi'**
+  String get exercisesTitle;
+
+  /// No description provided for @searchExercises.
+  ///
+  /// In lv, this message translates to:
+  /// **'Meklēt vingrinājumu'**
+  String get searchExercises;
+
+  /// No description provided for @exerciseNotFound.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tāda vingrinājuma katalogā nav.'**
+  String get exerciseNotFound;
+
+  /// No description provided for @allMuscles.
+  ///
+  /// In lv, this message translates to:
+  /// **'Visas grupas'**
+  String get allMuscles;
+
+  /// No description provided for @muscleChest.
+  ///
+  /// In lv, this message translates to:
+  /// **'Krūtis'**
+  String get muscleChest;
+
+  /// No description provided for @muscleBack.
+  ///
+  /// In lv, this message translates to:
+  /// **'Mugura'**
+  String get muscleBack;
+
+  /// No description provided for @muscleShoulders.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pleci'**
+  String get muscleShoulders;
+
+  /// No description provided for @muscleArms.
+  ///
+  /// In lv, this message translates to:
+  /// **'Rokas'**
+  String get muscleArms;
+
+  /// No description provided for @muscleLegs.
+  ///
+  /// In lv, this message translates to:
+  /// **'Kājas'**
+  String get muscleLegs;
+
+  /// No description provided for @muscleCore.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vēders'**
+  String get muscleCore;
+
+  /// No description provided for @muscleFullBody.
+  ///
+  /// In lv, this message translates to:
+  /// **'Viss ķermenis'**
+  String get muscleFullBody;
+
+  /// No description provided for @bodyweight.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ar ķermeņa svaru'**
+  String get bodyweight;
+
+  /// No description provided for @weighted.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ar papildsvaru'**
+  String get weighted;
+
+  /// No description provided for @workoutDone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņš pabeigts'**
+  String get workoutDone;
+
+  /// No description provided for @duration.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ilgums'**
+  String get duration;
+
+  /// No description provided for @volume.
+  ///
+  /// In lv, this message translates to:
+  /// **'Apjoms'**
+  String get volume;
+
+  /// No description provided for @volumeKg.
+  ///
+  /// In lv, this message translates to:
+  /// **'{kg} kg'**
+  String volumeKg(String kg);
+
+  /// No description provided for @newRecords.
+  ///
+  /// In lv, this message translates to:
+  /// **'Jauni personīgie rekordi'**
+  String get newRecords;
+
+  /// No description provided for @recordValue.
+  ///
+  /// In lv, this message translates to:
+  /// **'1RM {after} kg, iepriekš {before} kg'**
+  String recordValue(String after, String before);
+
+  /// No description provided for @nextTime.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nākamajā reizē'**
+  String get nextTime;
+
+  /// No description provided for @backToTraining.
+  ///
+  /// In lv, this message translates to:
+  /// **'Uz treniņiem'**
+  String get backToTraining;
+
+  /// No description provided for @history.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņu vēsture'**
+  String get history;
+
+  /// No description provided for @historyAll.
+  ///
+  /// In lv, this message translates to:
+  /// **'Visa vēsture'**
+  String get historyAll;
+
+  /// No description provided for @historyNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vēl nav neviena pabeigta treniņa.'**
+  String get historyNone;
+
+  /// No description provided for @historyLocked.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piegājienus var labot 7 dienas pēc treniņa.'**
+  String get historyLocked;
+
+  /// No description provided for @editSet.
+  ///
+  /// In lv, this message translates to:
+  /// **'Labot piegājienu'**
+  String get editSet;
+
+  /// No description provided for @noExercisesYet.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievieno pirmo vingrinājumu, lai sāktu.'**
+  String get noExercisesYet;
+
+  /// No description provided for @setsDoneOf.
+  ///
+  /// In lv, this message translates to:
+  /// **'{done} / {total}'**
+  String setsDoneOf(int done, int total);
 }
 
 class _AppLocalizationsDelegate

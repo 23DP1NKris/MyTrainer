@@ -1,0 +1,67 @@
+// One program: what it contains and the button to start it.
+import 'package:flutter/material.dart';
+
+import '../common/app_scope.dart';
+import '../common/messages.dart';
+import '../theme/app_theme.dart';
+import '../theme/widgets.dart';
+import 'labels.dart';
+import 'training.dart';
+import 'training_page.dart';
+
+class ProgramPage extends StatelessWidget {
+  const ProgramPage({super.key, required this.programId});
+  final String programId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final data = context.data;
+    final p = data.program(programId);
+    if (p == null) return Scaffold(appBar: AppBar(), body: EmptyState(text: l.programsNone));
+    return Scaffold(
+      appBar: AppBar(),
+      body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
+        Text(p.name, style: context.text.headlineMedium),
+        const SizedBox(height: 4),
+        Text('${difficultyLabel(l, p.difficulty)} · ${l.minutesShort(p.minutes)}',
+            style: context.text.bodySmall),
+        if (p.description.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text(p.description, style: context.text.bodyLarge),
+        ],
+        SectionTitle(l.exerciseCount(p.exercises.length)),
+        Panel(
+          padding: EdgeInsets.zero,
+          child: Column(children: [
+            for (final (i, e) in p.exercises.indexed) ...[
+              if (i > 0) const Divider(indent: 16),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                child: Row(children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(data.exercise(e.exerciseId)?.name ?? '', style: context.text.bodyLarge),
+                      if (data.recommendation(e.exerciseId) case final r?)
+                        Text('${l.suggestion}: ${recommendationText(context, r).$1}',
+                            style: context.text.bodySmall),
+                    ]),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                      '${e.sets} × ${e.repsMin == e.repsMax ? '${e.repsMin}' : '${e.repsMin}–${e.repsMax}'}',
+                      style: numberStyle(18, color: context.colors.ink)),
+                ]),
+              ),
+            ],
+          ]),
+        ),
+      ]),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: FilledButton(
+            onPressed: () => startWorkout(context, p), child: Text(l.startWorkout)),
+      ),
+    );
+  }
+}

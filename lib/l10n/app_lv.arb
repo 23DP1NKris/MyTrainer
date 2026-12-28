@@ -339,5 +339,156 @@
   "msgSaved": "Dati saglabāti.",
   "useCalculated": "Izmantot aprēķinātos",
   "energyShort": "Enerģija, kcal",
-  "weekdaysShort": "P,O,T,C,Pk,S,Sv"
+  "weekdaysShort": "P,O,T,C,Pk,S,Sv",
+  "trainingTitle": "Treniņi",
+  "workoutsThisWeek": "Šonedēļ",
+  "workoutsOfPlan": "{done} no {plan} treniņiem",
+  "@workoutsOfPlan": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "plan": {
+        "type": "int"
+      }
+    }
+  },
+  "startFreeWorkout": "Sākt brīvu treniņu",
+  "freeWorkout": "Brīvs treniņš",
+  "continueWorkout": "Turpināt treniņu",
+  "workoutInProgress": "Notiek treniņš",
+  "programs": "Programmas",
+  "programsNone": "Programmas parādīsies, kad telefons būs savienots ar serveri.",
+  "programsNoneFilter": "Šim līmenim programmu vēl nav.",
+  "allLevels": "Visi līmeņi",
+  "diffBeginner": "Iesācējs",
+  "diffIntermediate": "Vidējs",
+  "diffAdvanced": "Pieredzējis",
+  "minutesShort": "{n} min",
+  "@minutesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "exerciseCount": "{n, plural, zero{{n} vingrinājumu} one{{n} vingrinājums} other{{n} vingrinājumi}}",
+  "@exerciseCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "setCount": "{n, plural, zero{{n} piegājienu} one{{n} piegājiens} other{{n} piegājieni}}",
+  "@setCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "startWorkout": "Sākt treniņu",
+  "replaceWorkoutTitle": "Cits treniņš vēl nav pabeigts",
+  "replaceWorkoutText": "Ja sāksi jaunu, nepabeigtais treniņš ar visiem piegājieniem tiks dzēsts.",
+  "discardAndStart": "Dzēst un sākt jaunu",
+  "suggestion": "Ieteikums",
+  "suggestionValue": "{weight} kg × {reps}",
+  "@suggestionValue": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "reps": {
+        "type": "int"
+      }
+    }
+  },
+  "noChange": "bez izmaiņām",
+  "setNr": "Nr.",
+  "weightKg": "Svars, kg",
+  "reps": "Atk.",
+  "rpe": "RPE",
+  "rpeTitle": "Cik grūts bija piegājiens?",
+  "rpeHint": "1 – ļoti viegli, 10 – maksimāla piepūle",
+  "rpeClear": "Nenorādīt",
+  "done": "Izpildīts",
+  "addSet": "Pievienot piegājienu",
+  "removeSet": "Dzēst piegājienu",
+  "addExercise": "Pievienot vingrinājumu",
+  "removeExercise": "Noņemt vingrinājumu",
+  "restTimer": "Atpūta",
+  "restSkip": "Izlaist",
+  "restDuration": "Atpūtas ilgums",
+  "restOver": "Atpūta beigusies",
+  "restOverText": "Laiks nākamajam piegājienam.",
+  "seconds": "{n} s",
+  "@seconds": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "finishWorkout": "Pabeigt treniņu",
+  "discardWorkout": "Dzēst treniņu",
+  "discardWorkoutConfirm": "Vai dzēst šo treniņu un visus tā piegājienus?",
+  "errEmptyWorkout": "Treniņā nav neviena izpildīta piegājiena, tāpēc to nevar saglabāt.",
+  "workoutNotes": "Treniņa piezīmes",
+  "ruleSetWeight": "no 0 līdz 500 kg ar soli 0,25",
+  "exercisesTitle": "Vingrinājumi",
+  "searchExercises": "Meklēt vingrinājumu",
+  "exerciseNotFound": "Tāda vingrinājuma katalogā nav.",
+  "allMuscles": "Visas grupas",
+  "muscleChest": "Krūtis",
+  "muscleBack": "Mugura",
+  "muscleShoulders": "Pleci",
+  "muscleArms": "Rokas",
+  "muscleLegs": "Kājas",
+  "muscleCore": "Vēders",
+  "muscleFullBody": "Viss ķermenis",
+  "bodyweight": "Ar ķermeņa svaru",
+  "weighted": "Ar papildsvaru",
+  "workoutDone": "Treniņš pabeigts",
+  "duration": "Ilgums",
+  "volume": "Apjoms",
+  "volumeKg": "{kg} kg",
+  "@volumeKg": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      }
+    }
+  },
+  "newRecords": "Jauni personīgie rekordi",
+  "recordValue": "1RM {after} kg, iepriekš {before} kg",
+  "@recordValue": {
+    "placeholders": {
+      "after": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "nextTime": "Nākamajā reizē",
+  "backToTraining": "Uz treniņiem",
+  "history": "Treniņu vēsture",
+  "historyAll": "Visa vēsture",
+  "historyNone": "Vēl nav neviena pabeigta treniņa.",
+  "historyLocked": "Piegājienus var labot 7 dienas pēc treniņa.",
+  "editSet": "Labot piegājienu",
+  "noExercisesYet": "Pievieno pirmo vingrinājumu, lai sāktu.",
+  "setsDoneOf": "{done} / {total}",
+  "@setsDoneOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

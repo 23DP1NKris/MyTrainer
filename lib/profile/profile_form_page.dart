@@ -99,6 +99,7 @@ class _ProfileFormPageState extends State<ProfileFormPage> {
         weightGoal: _goal,
         workoutsPerWeek: _workouts,
         leaderboardConsent: _consent,
+        restSeconds: _p.restSeconds,
       );
       final goalsUpdated =
           await widget.controller.save(profile, parseWeight(_weight.text)!);

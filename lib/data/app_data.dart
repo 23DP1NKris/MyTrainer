@@ -41,10 +41,7 @@ class AppData extends ChangeNotifier {
       (_tables[r.table] ??= {})[r.key] = r.data;
       if (r.dirty) (_dirty[r.table] ??= {}).add(r.key);
     }
-    for (final name in ['active_workout', 'pulled']) {
-      final v = await store.readMeta(name);
-      if (v != null) _meta[name] = v;
-    }
+    _meta.addAll(await store.loadMeta());
     _changed();
   }
 
@@ -112,13 +109,16 @@ class AppData extends ChangeNotifier {
       _meta['active_workout'] == null ? null : jsonDecode(_meta['active_workout']!) as Rec;
 
   Future<void> setActiveWorkout(Rec? value) async {
-    if (value == null) {
-      _meta.remove('active_workout');
-    } else {
-      _meta['active_workout'] = jsonEncode(value);
-    }
-    await store.writeMeta('active_workout', _meta['active_workout']);
+    await setSetting('active_workout', value == null ? null : jsonEncode(value));
+  }
+
+  /// Small values that stay on this phone.
+  String? setting(String name) => _meta[name];
+
+  Future<void> setSetting(String name, String? value) async {
+    value == null ? _meta.remove(name) : _meta[name] = value;
     _changed();
+    await store.writeMeta(name, value);
   }
 
   // ------------------------------------------------------------------- sync

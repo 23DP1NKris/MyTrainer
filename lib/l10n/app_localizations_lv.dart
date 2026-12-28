@@ -668,4 +668,268 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get weekdaysShort => 'P,O,T,C,Pk,S,Sv';
+
+  @override
+  String get trainingTitle => 'Treniņi';
+
+  @override
+  String get workoutsThisWeek => 'Šonedēļ';
+
+  @override
+  String workoutsOfPlan(int done, int plan) {
+    return '$done no $plan treniņiem';
+  }
+
+  @override
+  String get startFreeWorkout => 'Sākt brīvu treniņu';
+
+  @override
+  String get freeWorkout => 'Brīvs treniņš';
+
+  @override
+  String get continueWorkout => 'Turpināt treniņu';
+
+  @override
+  String get workoutInProgress => 'Notiek treniņš';
+
+  @override
+  String get programs => 'Programmas';
+
+  @override
+  String get programsNone =>
+      'Programmas parādīsies, kad telefons būs savienots ar serveri.';
+
+  @override
+  String get programsNoneFilter => 'Šim līmenim programmu vēl nav.';
+
+  @override
+  String get allLevels => 'Visi līmeņi';
+
+  @override
+  String get diffBeginner => 'Iesācējs';
+
+  @override
+  String get diffIntermediate => 'Vidējs';
+
+  @override
+  String get diffAdvanced => 'Pieredzējis';
+
+  @override
+  String minutesShort(int n) {
+    return '$n min';
+  }
+
+  @override
+  String exerciseCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n vingrinājumi',
+      one: '$n vingrinājums',
+      zero: '$n vingrinājumu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String setCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n piegājieni',
+      one: '$n piegājiens',
+      zero: '$n piegājienu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startWorkout => 'Sākt treniņu';
+
+  @override
+  String get replaceWorkoutTitle => 'Cits treniņš vēl nav pabeigts';
+
+  @override
+  String get replaceWorkoutText =>
+      'Ja sāksi jaunu, nepabeigtais treniņš ar visiem piegājieniem tiks dzēsts.';
+
+  @override
+  String get discardAndStart => 'Dzēst un sākt jaunu';
+
+  @override
+  String get suggestion => 'Ieteikums';
+
+  @override
+  String suggestionValue(String weight, int reps) {
+    return '$weight kg × $reps';
+  }
+
+  @override
+  String get noChange => 'bez izmaiņām';
+
+  @override
+  String get setNr => 'Nr.';
+
+  @override
+  String get weightKg => 'Svars, kg';
+
+  @override
+  String get reps => 'Atk.';
+
+  @override
+  String get rpe => 'RPE';
+
+  @override
+  String get rpeTitle => 'Cik grūts bija piegājiens?';
+
+  @override
+  String get rpeHint => '1 – ļoti viegli, 10 – maksimāla piepūle';
+
+  @override
+  String get rpeClear => 'Nenorādīt';
+
+  @override
+  String get done => 'Izpildīts';
+
+  @override
+  String get addSet => 'Pievienot piegājienu';
+
+  @override
+  String get removeSet => 'Dzēst piegājienu';
+
+  @override
+  String get addExercise => 'Pievienot vingrinājumu';
+
+  @override
+  String get removeExercise => 'Noņemt vingrinājumu';
+
+  @override
+  String get restTimer => 'Atpūta';
+
+  @override
+  String get restSkip => 'Izlaist';
+
+  @override
+  String get restDuration => 'Atpūtas ilgums';
+
+  @override
+  String get restOver => 'Atpūta beigusies';
+
+  @override
+  String get restOverText => 'Laiks nākamajam piegājienam.';
+
+  @override
+  String seconds(int n) {
+    return '$n s';
+  }
+
+  @override
+  String get finishWorkout => 'Pabeigt treniņu';
+
+  @override
+  String get discardWorkout => 'Dzēst treniņu';
+
+  @override
+  String get discardWorkoutConfirm =>
+      'Vai dzēst šo treniņu un visus tā piegājienus?';
+
+  @override
+  String get errEmptyWorkout =>
+      'Treniņā nav neviena izpildīta piegājiena, tāpēc to nevar saglabāt.';
+
+  @override
+  String get workoutNotes => 'Treniņa piezīmes';
+
+  @override
+  String get ruleSetWeight => 'no 0 līdz 500 kg ar soli 0,25';
+
+  @override
+  String get exercisesTitle => 'Vingrinājumi';
+
+  @override
+  String get searchExercises => 'Meklēt vingrinājumu';
+
+  @override
+  String get exerciseNotFound => 'Tāda vingrinājuma katalogā nav.';
+
+  @override
+  String get allMuscles => 'Visas grupas';
+
+  @override
+  String get muscleChest => 'Krūtis';
+
+  @override
+  String get muscleBack => 'Mugura';
+
+  @override
+  String get muscleShoulders => 'Pleci';
+
+  @override
+  String get muscleArms => 'Rokas';
+
+  @override
+  String get muscleLegs => 'Kājas';
+
+  @override
+  String get muscleCore => 'Vēders';
+
+  @override
+  String get muscleFullBody => 'Viss ķermenis';
+
+  @override
+  String get bodyweight => 'Ar ķermeņa svaru';
+
+  @override
+  String get weighted => 'Ar papildsvaru';
+
+  @override
+  String get workoutDone => 'Treniņš pabeigts';
+
+  @override
+  String get duration => 'Ilgums';
+
+  @override
+  String get volume => 'Apjoms';
+
+  @override
+  String volumeKg(String kg) {
+    return '$kg kg';
+  }
+
+  @override
+  String get newRecords => 'Jauni personīgie rekordi';
+
+  @override
+  String recordValue(String after, String before) {
+    return '1RM $after kg, iepriekš $before kg';
+  }
+
+  @override
+  String get nextTime => 'Nākamajā reizē';
+
+  @override
+  String get backToTraining => 'Uz treniņiem';
+
+  @override
+  String get history => 'Treniņu vēsture';
+
+  @override
+  String get historyAll => 'Visa vēsture';
+
+  @override
+  String get historyNone => 'Vēl nav neviena pabeigta treniņa.';
+
+  @override
+  String get historyLocked => 'Piegājienus var labot 7 dienas pēc treniņa.';
+
+  @override
+  String get editSet => 'Labot piegājienu';
+
+  @override
+  String get noExercisesYet => 'Pievieno pirmo vingrinājumu, lai sāktu.';
+
+  @override
+  String setsDoneOf(int done, int total) {
+    return '$done / $total';
+  }
 }

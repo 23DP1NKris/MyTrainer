@@ -112,6 +112,14 @@ class ProfileRepository {
     );
   }
 
+  Future<void> setRestSeconds(int seconds) =>
+      _db.from('profiles').update({'rest_seconds': seconds}).eq('id', currentUser!.id);
+
+  /// FP-50: joining or leaving the leaderboard takes effect at once.
+  Future<void> setLeaderboardConsent(bool consent) => _db
+      .from('profiles')
+      .update({'leaderboard_consent': consent}).eq('id', currentUser!.id);
+
   /// Saves the profile form. Writes today's weight when it changed, and
   /// (FP-15) recalculates the nutrition goals when there are none yet or a
   /// value they depend on changed. Returns true when the goals were updated.

@@ -669,4 +669,266 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekdaysShort => 'Mo,Tu,We,Th,Fr,Sa,Su';
+
+  @override
+  String get trainingTitle => 'Training';
+
+  @override
+  String get workoutsThisWeek => 'This week';
+
+  @override
+  String workoutsOfPlan(int done, int plan) {
+    return '$done of $plan workouts';
+  }
+
+  @override
+  String get startFreeWorkout => 'Start free workout';
+
+  @override
+  String get freeWorkout => 'Free workout';
+
+  @override
+  String get continueWorkout => 'Continue workout';
+
+  @override
+  String get workoutInProgress => 'Workout in progress';
+
+  @override
+  String get programs => 'Programs';
+
+  @override
+  String get programsNone =>
+      'Programs will show up once the phone has connected to the server.';
+
+  @override
+  String get programsNoneFilter => 'No programs at this level yet.';
+
+  @override
+  String get allLevels => 'All levels';
+
+  @override
+  String get diffBeginner => 'Beginner';
+
+  @override
+  String get diffIntermediate => 'Intermediate';
+
+  @override
+  String get diffAdvanced => 'Advanced';
+
+  @override
+  String minutesShort(int n) {
+    return '$n min';
+  }
+
+  @override
+  String exerciseCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n exercises',
+      one: '$n exercise',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String setCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n sets',
+      one: '$n set',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startWorkout => 'Start workout';
+
+  @override
+  String get replaceWorkoutTitle => 'Another workout isn\'t finished';
+
+  @override
+  String get replaceWorkoutText =>
+      'If you start a new one, the unfinished workout and all its sets will be deleted.';
+
+  @override
+  String get discardAndStart => 'Delete and start new';
+
+  @override
+  String get suggestion => 'Suggestion';
+
+  @override
+  String suggestionValue(String weight, int reps) {
+    return '$weight kg × $reps';
+  }
+
+  @override
+  String get noChange => 'no change';
+
+  @override
+  String get setNr => 'Set';
+
+  @override
+  String get weightKg => 'Weight, kg';
+
+  @override
+  String get reps => 'Reps';
+
+  @override
+  String get rpe => 'RPE';
+
+  @override
+  String get rpeTitle => 'How hard was the set?';
+
+  @override
+  String get rpeHint => '1 is very easy, 10 is maximum effort';
+
+  @override
+  String get rpeClear => 'Leave empty';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get addSet => 'Add set';
+
+  @override
+  String get removeSet => 'Delete set';
+
+  @override
+  String get addExercise => 'Add exercise';
+
+  @override
+  String get removeExercise => 'Remove exercise';
+
+  @override
+  String get restTimer => 'Rest';
+
+  @override
+  String get restSkip => 'Skip';
+
+  @override
+  String get restDuration => 'Rest time';
+
+  @override
+  String get restOver => 'Rest is over';
+
+  @override
+  String get restOverText => 'Time for the next set.';
+
+  @override
+  String seconds(int n) {
+    return '$n s';
+  }
+
+  @override
+  String get finishWorkout => 'Finish workout';
+
+  @override
+  String get discardWorkout => 'Delete workout';
+
+  @override
+  String get discardWorkoutConfirm => 'Delete this workout and all its sets?';
+
+  @override
+  String get errEmptyWorkout =>
+      'The workout has no completed sets, so it can\'t be saved.';
+
+  @override
+  String get workoutNotes => 'Workout notes';
+
+  @override
+  String get ruleSetWeight => '0 to 500 kg in steps of 0.25';
+
+  @override
+  String get exercisesTitle => 'Exercises';
+
+  @override
+  String get searchExercises => 'Search exercises';
+
+  @override
+  String get exerciseNotFound => 'There is no such exercise in the catalogue.';
+
+  @override
+  String get allMuscles => 'All groups';
+
+  @override
+  String get muscleChest => 'Chest';
+
+  @override
+  String get muscleBack => 'Back';
+
+  @override
+  String get muscleShoulders => 'Shoulders';
+
+  @override
+  String get muscleArms => 'Arms';
+
+  @override
+  String get muscleLegs => 'Legs';
+
+  @override
+  String get muscleCore => 'Core';
+
+  @override
+  String get muscleFullBody => 'Full body';
+
+  @override
+  String get bodyweight => 'Bodyweight';
+
+  @override
+  String get weighted => 'Weighted';
+
+  @override
+  String get workoutDone => 'Workout finished';
+
+  @override
+  String get duration => 'Duration';
+
+  @override
+  String get volume => 'Volume';
+
+  @override
+  String volumeKg(String kg) {
+    return '$kg kg';
+  }
+
+  @override
+  String get newRecords => 'New personal records';
+
+  @override
+  String recordValue(String after, String before) {
+    return '1RM $after kg, previously $before kg';
+  }
+
+  @override
+  String get nextTime => 'Next time';
+
+  @override
+  String get backToTraining => 'Back to training';
+
+  @override
+  String get history => 'Workout history';
+
+  @override
+  String get historyAll => 'Full history';
+
+  @override
+  String get historyNone => 'No finished workouts yet.';
+
+  @override
+  String get historyLocked =>
+      'Sets can be changed for 7 days after the workout.';
+
+  @override
+  String get editSet => 'Edit set';
+
+  @override
+  String get noExercisesYet => 'Add the first exercise to begin.';
+
+  @override
+  String setsDoneOf(int done, int total) {
+    return '$done / $total';
+  }
 }

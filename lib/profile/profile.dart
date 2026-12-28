@@ -64,6 +64,7 @@ class Profile {
     this.weightGoal,
     this.workoutsPerWeek,
     this.leaderboardConsent = false,
+    this.restSeconds = 90,
   });
 
   final String id;
@@ -79,6 +80,9 @@ class Profile {
   final int? workoutsPerWeek;
   final bool leaderboardConsent;
 
+  /// Rest timer between sets (5.6.); changed in the workout view.
+  final int restSeconds;
+
   factory Profile.fromRow(Map<String, dynamic> row) => Profile(
         id: row['id'] as String,
         username: row['username'] as String?,
@@ -92,6 +96,7 @@ class Profile {
         weightGoal: _byDb(WeightGoal.values, row['weight_goal'], (w) => w.db),
         workoutsPerWeek: (row['workouts_per_week'] as num?)?.toInt(),
         leaderboardConsent: row['leaderboard_consent'] as bool? ?? false,
+        restSeconds: (row['rest_seconds'] as num?)?.toInt() ?? 90,
       );
 
   /// Only the columns a user may change themselves (role and status are

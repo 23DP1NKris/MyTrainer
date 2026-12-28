@@ -772,5 +772,14 @@
   "sourcesCodeTitle": "Programmatūra",
   "sourcesCode": "Lietotne izmanto atvērtā koda bibliotēkas. Svītrkodus nolasa Google ML Kit.",
   "sourcesAll": "Visu licenču teksti",
-  "fromOpenFoodFacts": "Dati: Open Food Facts, ODbL"
+  "fromOpenFoodFacts": "Dati: Open Food Facts, ODbL",
+  "privacyContactTitle": "Saziņa",
+  "privacyContact": "Par personas datiem un šo politiku raksti uz {email}.",
+  "@privacyContact": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

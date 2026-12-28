@@ -717,5 +717,14 @@
   "sourcesCodeTitle": "Software",
   "sourcesCode": "The app uses open-source libraries. Barcodes are read by Google ML Kit.",
   "sourcesAll": "All licence texts",
-  "fromOpenFoodFacts": "Data: Open Food Facts, ODbL"
+  "fromOpenFoodFacts": "Data: Open Food Facts, ODbL",
+  "privacyContactTitle": "Contact",
+  "privacyContact": "For questions about your data or this policy, write to {email}.",
+  "@privacyContact": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
 }

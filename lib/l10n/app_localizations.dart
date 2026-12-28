@@ -2677,6 +2677,18 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Dati: Open Food Facts, ODbL'**
   String get fromOpenFoodFacts;
+
+  /// No description provided for @privacyContactTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Saziņa'**
+  String get privacyContactTitle;
+
+  /// No description provided for @privacyContact.
+  ///
+  /// In lv, this message translates to:
+  /// **'Par personas datiem un šo politiku raksti uz {email}.'**
+  String privacyContact(String email);
 }
 
 class _AppLocalizationsDelegate

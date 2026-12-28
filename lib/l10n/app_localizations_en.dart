@@ -1453,4 +1453,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fromOpenFoodFacts => 'Data: Open Food Facts, ODbL';
+
+  @override
+  String get privacyContactTitle => 'Contact';
+
+  @override
+  String privacyContact(String email) {
+    return 'For questions about your data or this policy, write to $email.';
+  }
 }

@@ -5,14 +5,26 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mytrainer/admin/admin_page.dart';
+import 'package:mytrainer/admin/catalog_forms.dart';
+import 'package:mytrainer/admin/user_page.dart';
 import 'package:mytrainer/auth/login_page.dart';
+import 'package:mytrainer/auth/new_password_page.dart';
 import 'package:mytrainer/auth/register_page.dart';
 import 'package:mytrainer/l10n/app_localizations.dart';
 import 'package:mytrainer/data/app_data.dart';
 import 'package:mytrainer/shell/app_shell.dart';
+import 'package:mytrainer/data/local_store.dart';
+import 'package:mytrainer/moderation/moderation_page.dart';
+import 'package:mytrainer/moderation/moderation_repository.dart';
 import 'package:mytrainer/nutrition/entry_page.dart';
+import 'package:mytrainer/nutrition/estimate_page.dart';
 import 'package:mytrainer/nutrition/nutrition.dart';
 import 'package:mytrainer/nutrition/product_form_page.dart';
+import 'package:mytrainer/nutrition/product_repository.dart';
+import 'package:mytrainer/nutrition/product_search_page.dart';
+import 'package:mytrainer/nutrition/scan_page.dart';
+import 'package:mytrainer/profile/change_password_page.dart';
 import 'package:mytrainer/profile/goals_page.dart';
 import 'package:mytrainer/profile/notifications_page.dart';
 import 'package:mytrainer/profile/privacy_page.dart';
@@ -21,6 +33,8 @@ import 'package:mytrainer/profile/profile_form_page.dart';
 import 'package:mytrainer/profile/profile_page.dart';
 import 'package:mytrainer/profile/profile_repository.dart';
 import 'package:mytrainer/profile/sources_page.dart';
+import 'package:mytrainer/progress/leaderboard.dart';
+import 'package:mytrainer/progress/progress_page.dart';
 import 'package:mytrainer/reminders/reminders_page.dart';
 import 'package:mytrainer/training/exercise_picker.dart';
 import 'package:mytrainer/training/history_page.dart';
@@ -29,6 +43,8 @@ import 'package:mytrainer/training/training.dart';
 import 'package:mytrainer/training/training_page.dart';
 import 'package:mytrainer/training/workout_page.dart';
 
+import 'account_screens_test.dart' show FakeAdmin, FakeModeration, pendingProduct;
+import 'progress_test.dart' show addBoard, progressData;
 import 'support/render.dart';
 import 'support/sample.dart';
 
@@ -39,7 +55,8 @@ final _latinWord = RegExp('[A-Za-z]{2,}');
 const _names = {
   'Auzu pārslas', 'Banāns', 'Vistas fileja ar rīsiem', 'Kefīrs 2,5 %', 'Kefīrs 2.5 %',
   'Herkuless', 'Lauku piens', 'Latviešu', 'English', 'MyTrainer', 'RPE', 'LV', 'EN', 'RU',
-  'anna.b', 'anna@example.com', 'Google', //
+  'anna.b', 'anna@example.com', 'Google', 'janis_sporto', 'marta', 'viltus_dati', '@example.com',
+  'ligita.k', 'ROBERTS_90', 'kaspars.fit', 'edgars', //
 };
 const _licences = [
   'Sofia Sans', 'SIL Open Font License', 'Material Icons', 'Apache License', 'Open Food Facts',
@@ -59,6 +76,28 @@ List<String> _foreign(WidgetTester tester, String lang) {
     if (_latvian.hasMatch(text) || (lang == 'ru' && _latinWord.hasMatch(text))) bad.add(text);
   }
   return bad.toList();
+}
+
+class _Board extends LeaderboardRepository {
+  @override
+  Future<void> refresh(AppData data, int days) async {}
+}
+
+class _Search extends ProductRepository {
+  @override
+  Future<List<Product>> search(String query, ProductCategory? category) async => [oats, kefir];
+}
+
+class _Messages extends NotificationsRepository {
+  @override
+  Future<List<Rec>> load() async => [
+        {
+          'id': 'n',
+          'text': 'Jūsu pievienotais produkts "Kefīrs 2,5 %" ir apstiprināts.',
+          'is_read': true,
+          'created_at': '2026-12-16T10:00:00Z',
+        }
+      ];
 }
 
 Future<AppData> _data() async {
@@ -124,19 +163,58 @@ void main() {
     'reminder_form': (_) => const ReminderFormPage(),
     'privacy': (_) => const PrivacyPage(),
     'sources': (_) => const SourcesPage(),
+    'estimate': (d) => EstimatePage(
+        estimate: const FoodEstimate('Banāns', 120, Nutrients(107, 1, 24, 0), 0.8),
+        photo: null,
+        day: d.today,
+        meal: Meal.lunch),
+    'search': (d) => ProductSearchPage(day: d.today, meal: Meal.lunch, repository: _Search()),
+    'camera': (d) => ScanPage(day: d.today, meal: Meal.lunch),
+    'notifications': (_) => NotificationsPage(repository: _Messages()),
+    'progress': (_) => Scaffold(body: ProgressPage(repository: _Board())),
+    'leaderboard': (_) => Scaffold(body: ProgressPage(repository: _Board(), table: true)),
+    'moderation': (_) => ModerationPage(repository: FakeModeration()),
+    'review': (_) => ReviewPage(
+        item: PendingProduct(pendingProduct(51), submitter: 'marta', barcodeExists: true),
+        repository: FakeModeration(),
+        approved: false),
+    'admin': (_) => AdminPage(repository: FakeAdmin()),
+    'admin_program': (d) => ProgramFormPage(repository: FakeAdmin(), program: d.program('p1')),
+    'admin_exercise': (d) =>
+        ExerciseFormPage(repository: FakeAdmin(), exercise: d.exercise('bench')),
+    'change_password': (_) => ChangePasswordPage(repository: ProfileRepository()),
+    'new_password': (_) => NewPasswordPage(repository: ProfileRepository()),
     'login': (_) => LoginPage(repository: ProfileRepository()),
     'register': (_) => RegisterPage(repository: ProfileRepository()),
   };
   for (final lang in ['en', 'ru']) {
     for (final MapEntry(key: name, value: page) in screens.entries) {
       testWidgets('$name in $lang', (tester) async {
-        final d = await _data();
+        final d = name == 'progress' || name == 'leaderboard' ? await progressData() : await _data();
+        await addBoard(d);
         await show(tester, '${name}_$lang', app(page(d), d, lang: lang),
-            size: const Size(360, 1700), textScale: 1.3);
+            size: Size(360, name == 'progress' ? 2400 : 1700), textScale: 1.3);
         expect(tester.takeException(), isNull);
         expect(_foreign(tester, lang), isEmpty);
       });
     }
+  }
+
+  for (final lang in ['en', 'ru']) {
+    testWidgets('search results and a user in $lang', (tester) async {
+      final d = await _data();
+      await show(tester, 'search_empty',
+          app(ProductSearchPage(day: d.today, meal: Meal.lunch, repository: _Search()), d, lang: lang));
+      await tester.enterText(find.byType(TextField).first, 'auzu');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(find.text('Auzu pārslas'), findsOneWidget);
+      expect(_foreign(tester, lang), isEmpty);
+      final repo = FakeAdmin();
+      final user = (await repo.users(''))[1];
+      await show(tester, 'admin_user_$lang', app(UserPage(user: user, repository: repo), d, lang: lang));
+      expect(_foreign(tester, lang), isEmpty);
+    });
   }
 
   testWidgets('the check itself notices Latvian text', (tester) async {

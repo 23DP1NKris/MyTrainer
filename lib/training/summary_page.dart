@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../common/messages.dart';
 import '../theme/app_theme.dart';
 import '../theme/widgets.dart';
+import 'catalog_names.dart';
 import 'labels.dart';
 import 'training.dart';
 
@@ -36,9 +37,9 @@ class SummaryPage extends StatelessWidget {
           _list([
             for (final r in s.records)
               (
-                r.exercise.name,
+                catalogText(context, r.exercise.name),
                 l.recordValue(fmt(context, r.after, decimals: 1), fmt(context, r.before, decimals: 1)),
-                '+${fmt(context, r.after - r.before, decimals: 1)} kg'
+                '+${fmt(context, r.after - r.before, decimals: 1)} ${l.unitKg}'
               ),
           ]),
         ],
@@ -46,7 +47,7 @@ class SummaryPage extends StatelessWidget {
           SectionTitle(l.nextTime),
           _list([
             for (final (e, r) in s.next)
-              (e.name, recommendationText(context, r).$2, recommendationText(context, r).$1),
+              (catalogText(context, e.name), recommendationText(context, r).$2, recommendationText(context, r).$1),
           ]),
         ],
       ]),

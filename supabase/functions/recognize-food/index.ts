@@ -49,7 +49,7 @@ serve(async (req, body) => {
           role: 'user',
           content: [
             { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } },
-            { type: 'text', text: prompt(body.language === 'en' ? 'en' : 'lv') },
+            { type: 'text', text: prompt(String(body.language)) },
           ],
         }],
       }),

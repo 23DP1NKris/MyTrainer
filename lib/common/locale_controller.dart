@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The app language. Defaults to English on an English phone, otherwise
+/// The app language. Follows an English or Russian phone, otherwise
 /// Latvian; the choice made in the app is remembered on the device.
 class LocaleController extends ValueNotifier<Locale> {
   LocaleController() : super(const Locale('lv'));
@@ -11,7 +11,7 @@ class LocaleController extends ValueNotifier<Locale> {
   Future<void> restore() async {
     final prefs = await SharedPreferences.getInstance();
     final device = WidgetsBinding.instance.platformDispatcher.locale.languageCode;
-    value = Locale(prefs.getString(_key) ?? (device == 'en' ? 'en' : 'lv'));
+    value = Locale(prefs.getString(_key) ?? (device == 'en' || device == 'ru' ? device : 'lv'));
   }
 
   Future<void> set(Locale locale) async {

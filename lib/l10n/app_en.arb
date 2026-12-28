@@ -726,5 +726,29 @@
         "type": "String"
       }
     }
+  },
+  "languageRussian": "Русский",
+  "unitKcal": "kcal",
+  "unitMl": "ml",
+  "kcalPer100": "kcal / 100 g",
+  "restChannel": "Rest timer",
+  "notifApproved": "Your product \"{name}\" was approved.",
+  "@notifApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRejected": "Your product \"{name}\" was rejected. Reason: {reason}",
+  "@notifRejected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
   }
 }

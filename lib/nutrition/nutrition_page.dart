@@ -143,7 +143,7 @@ class _WeekStrip extends StatelessWidget {
             selected: selected,
             button: !future,
             label: '${DateFormat.EEEE(locale).format(d)}, ${formatDate(d)}, '
-                '${fmt(context, kcal)} kcal',
+                '${fmt(context, kcal)} ${context.l10n.unitKcal}',
             excludeSemantics: true,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -245,11 +245,11 @@ class _EnergyPanel extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         NutrientBar(
-            label: l.protein, value: eaten.protein, goal: g?.proteinG, unit: 'g', color: c.protein),
+            label: l.protein, value: eaten.protein, goal: g?.proteinG, unit: l.unitG, color: c.protein),
         const SizedBox(height: 12),
-        NutrientBar(label: l.carbs, value: eaten.carbs, goal: g?.carbsG, unit: 'g', color: c.carbs),
+        NutrientBar(label: l.carbs, value: eaten.carbs, goal: g?.carbsG, unit: l.unitG, color: c.carbs),
         const SizedBox(height: 12),
-        NutrientBar(label: l.fat, value: eaten.fat, goal: g?.fatG, unit: 'g', color: c.fat),
+        NutrientBar(label: l.fat, value: eaten.fat, goal: g?.fatG, unit: l.unitG, color: c.fat),
       ]),
     );
   }
@@ -272,7 +272,7 @@ class _WaterPanel extends StatelessWidget {
             label: l.water,
             value: summary.waterMl.toDouble(),
             goal: summary.goals?.waterMl,
-            unit: 'ml',
+            unit: l.unitMl,
             color: context.colors.water,
           ),
         ),
@@ -348,7 +348,7 @@ class _MealSection extends StatelessWidget {
           Expanded(
               child: Semantics(header: true, child: Text(name, style: context.text.titleMedium))),
           if (entries.isNotEmpty)
-            Text('${fmt(context, summary.mealKcal(meal))} kcal',
+            Text('${fmt(context, summary.mealKcal(meal))} ${context.l10n.unitKcal}',
                 style: numberStyle(16, color: c.ink)),
           if (editable)
             IconButton(

@@ -14,8 +14,6 @@ Notifications notifications = Notifications();
 
 class Notifications {
   static const _restId = 1;
-  static const _rest = AndroidNotificationDetails('rest', 'Atpūtas taimeris',
-      importance: Importance.high, priority: Priority.high, category: AndroidNotificationCategory.alarm);
 
   final _plugin = FlutterLocalNotificationsPlugin();
 
@@ -62,8 +60,15 @@ class Notifications {
   Future<bool> get allowed async =>
       await _init() && (await _android?.areNotificationsEnabled() ?? false);
 
-  Future<void> scheduleRest(DateTime at, String title, String text) =>
-      schedule(_restId, at, title, text, _rest);
+  Future<void> scheduleRest(DateTime at, String title, String text, String channel) => schedule(
+      _restId,
+      at,
+      title,
+      text,
+      AndroidNotificationDetails('rest', channel,
+          importance: Importance.high,
+          priority: Priority.high,
+          category: AndroidNotificationCategory.alarm));
 
   Future<void> cancelRest() => cancel(_restId);
 

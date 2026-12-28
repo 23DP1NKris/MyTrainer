@@ -5,6 +5,7 @@ import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../theme/app_theme.dart';
 import '../theme/widgets.dart';
+import 'catalog_names.dart';
 import 'labels.dart';
 import 'training.dart';
 
@@ -29,7 +30,7 @@ class _ExercisePickerState extends State<ExercisePicker> {
     final l = context.l10n;
     final c = context.colors;
     final found = context.data
-        .findExercises(_query, _muscle)
+        .findExercises(_query, _muscle, (name) => catalogText(context, name))
         .where((e) => !widget.exclude.contains(e.id))
         .toList();
     return Scaffold(
@@ -73,7 +74,7 @@ class _ExercisePickerState extends State<ExercisePicker> {
                 for (final (i, e) in found.indexed) ...[
                   if (i > 0) const Divider(indent: 16),
                   ListTile(
-                    title: Text(e.name, style: context.text.bodyLarge),
+                    title: Text(catalogText(context, e.name), style: context.text.bodyLarge),
                     subtitle: Text(
                         '${muscleLabel(l, e.muscle)}${e.weighted ? '' : ' · ${l.bodyweight}'}',
                         style: context.text.bodySmall),

@@ -1462,4 +1462,29 @@ class AppLocalizationsLv extends AppLocalizations {
   String privacyContact(String email) {
     return 'Par personas datiem un šo politiku raksti uz $email.';
   }
+
+  @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get unitKcal => 'kcal';
+
+  @override
+  String get unitMl => 'ml';
+
+  @override
+  String get kcalPer100 => 'kcal / 100 g';
+
+  @override
+  String get restChannel => 'Atpūtas taimeris';
+
+  @override
+  String notifApproved(String name) {
+    return 'Tavs produkts \"$name\" ir apstiprināts.';
+  }
+
+  @override
+  String notifRejected(String name, String reason) {
+    return 'Tavs produkts \"$name\" ir noraidīts. Iemesls: $reason';
+  }
 }

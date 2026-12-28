@@ -10,6 +10,7 @@ import '../nutrition/nutrition.dart';
 import '../shell/app_shell.dart';
 import '../theme/app_theme.dart';
 import '../theme/widgets.dart';
+import 'catalog_names.dart';
 import 'history_page.dart';
 import 'labels.dart';
 import 'program_page.dart';
@@ -101,7 +102,7 @@ class _TrainingPageState extends State<TrainingPage> {
                   child: Row(children: [
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(p.name, style: context.text.titleMedium),
+                        Text(catalogText(context, p.name), style: context.text.titleMedium),
                         const SizedBox(height: 2),
                         Text(
                           '${difficultyLabel(l, p.difficulty)} · ${l.minutesShort(p.minutes)} · '

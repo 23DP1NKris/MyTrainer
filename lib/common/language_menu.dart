@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'locale_controller.dart';
 import 'messages.dart';
 
-/// App bar button for switching between Latvian and English.
+/// App bar button for choosing the language.
 class LanguageMenuButton extends StatelessWidget {
   const LanguageMenuButton({super.key});
 
@@ -18,6 +18,7 @@ class LanguageMenuButton extends StatelessWidget {
       itemBuilder: (_) => [
         PopupMenuItem(value: 'lv', child: Text(l.languageLatvian)),
         PopupMenuItem(value: 'en', child: Text(l.languageEnglish)),
+        PopupMenuItem(value: 'ru', child: Text(l.languageRussian)),
       ],
     );
   }

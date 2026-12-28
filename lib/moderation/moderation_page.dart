@@ -141,15 +141,15 @@ class _ProductSummary extends StatelessWidget {
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(child: Text(p.name, style: context.text.titleMedium)),
         const SizedBox(width: 12),
-        Text('${g(n.kcal)} kcal', style: numberStyle(20, color: c.ink)),
+        Text('${g(n.kcal)} ${l.unitKcal}', style: numberStyle(20, color: c.ink)),
       ]),
       Text(
           [?p.manufacturer, ?p.barcode, categoryLabel(l, p.category)].join(' · '),
           style: context.text.bodySmall),
       const SizedBox(height: 4),
       Text(
-          '${l.protein} ${g(n.protein)} g, ${l.carbs.toLowerCase()} ${g(n.carbs)} g, '
-          '${l.fat.toLowerCase()} ${g(n.fat)} g',
+          '${l.protein} ${g(n.protein)} ${l.unitG}, ${l.carbs.toLowerCase()} ${g(n.carbs)} ${l.unitG}, '
+          '${l.fat.toLowerCase()} ${g(n.fat)} ${l.unitG}',
           style: context.text.bodyMedium),
       if (pending) ...[
         const SizedBox(height: 4),

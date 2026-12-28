@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
 import 'app_localizations_lv.dart';
+import 'app_localizations_ru.dart';
 
 // ignore_for_file: type=lint
 
@@ -96,6 +97,7 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('lv'),
+    Locale('ru'),
   ];
 
   /// No description provided for @appTitle.
@@ -2689,6 +2691,48 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Par personas datiem un šo politiku raksti uz {email}.'**
   String privacyContact(String email);
+
+  /// No description provided for @languageRussian.
+  ///
+  /// In lv, this message translates to:
+  /// **'Русский'**
+  String get languageRussian;
+
+  /// No description provided for @unitKcal.
+  ///
+  /// In lv, this message translates to:
+  /// **'kcal'**
+  String get unitKcal;
+
+  /// No description provided for @unitMl.
+  ///
+  /// In lv, this message translates to:
+  /// **'ml'**
+  String get unitMl;
+
+  /// No description provided for @kcalPer100.
+  ///
+  /// In lv, this message translates to:
+  /// **'kcal / 100 g'**
+  String get kcalPer100;
+
+  /// No description provided for @restChannel.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atpūtas taimeris'**
+  String get restChannel;
+
+  /// No description provided for @notifApproved.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tavs produkts \"{name}\" ir apstiprināts.'**
+  String notifApproved(String name);
+
+  /// No description provided for @notifRejected.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tavs produkts \"{name}\" ir noraidīts. Iemesls: {reason}'**
+  String notifRejected(String name, String reason);
 }
 
 class _AppLocalizationsDelegate
@@ -2702,7 +2746,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'lv'].contains(locale.languageCode);
+      <String>['en', 'lv', 'ru'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -2715,6 +2759,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsEn();
     case 'lv':
       return AppLocalizationsLv();
+    case 'ru':
+      return AppLocalizationsRu();
   }
 
   throw FlutterError(

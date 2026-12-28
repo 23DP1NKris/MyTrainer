@@ -7,6 +7,7 @@ import '../data/local_store.dart';
 import '../profile/validators.dart';
 import '../theme/app_theme.dart';
 import '../theme/widgets.dart';
+import 'catalog_names.dart';
 import 'labels.dart';
 import 'training.dart';
 import 'workout_page.dart';
@@ -103,7 +104,7 @@ class WorkoutDetailPage extends StatelessWidget {
           Text(w['notes'] as String, style: context.text.bodyLarge),
         ],
         for (final e in byExercise.entries) ...[
-          SectionTitle(data.exercise(e.key)?.name ?? ''),
+          SectionTitle(catalogText(context, data.exercise(e.key)?.name ?? '')),
           Panel(
             padding: EdgeInsets.zero,
             child: Column(children: [

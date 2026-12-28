@@ -12,6 +12,7 @@ import '../nutrition/labels.dart' show parseIn;
 import '../profile/validators.dart';
 import '../theme/app_theme.dart';
 import '../theme/widgets.dart';
+import '../training/catalog_names.dart';
 import '../training/exercise_picker.dart';
 import '../training/labels.dart';
 import '../training/training.dart';
@@ -334,7 +335,7 @@ class _ProgramFormPageState extends State<ProgramFormPage> with _CatalogSaving {
                     Row(children: [
                       Expanded(
                           child: Text(
-                              '${i + 1}. ${context.data.exercise(x.exerciseId)?.name ?? ''}',
+                              '${i + 1}. ${catalogText(context, context.data.exercise(x.exerciseId)?.name ?? '')}',
                               style: context.text.titleMedium)),
                       if (i > 0)
                         IconButton(

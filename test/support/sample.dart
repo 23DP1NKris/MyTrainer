@@ -126,7 +126,7 @@ Future<void> addCatalog(AppData d) async {
   ]);
   await d.cache(T.programs, [
     {'id': 'p1', 'name': 'Augšējā ķermeņa daļa', 'description': 'Spēka treniņš krūtīm, mugurai, pleciem un rokām.', 'duration_min': 75, 'difficulty': 'intermediate'},
-    {'id': 'p2', 'name': 'Viss ķermenis iesācējiem', 'description': 'Pamata vingrinājumi trīs reizes nedēļā.', 'duration_min': 50, 'difficulty': 'beginner'},
+    {'id': 'p2', 'name': 'Viss ķermenis iesācējiem', 'description': 'Pamata vingrinājumi visām lielajām muskuļu grupām trīs reizes nedēļā.', 'duration_min': 50, 'difficulty': 'beginner'},
   ]);
   Rec pe(String p, int pos, String e, int sets, int a, int b) => {
         'program_id': p, 'position': pos, 'exercise_id': e, 'sets': sets, 'reps_min': a, 'reps_max': b,

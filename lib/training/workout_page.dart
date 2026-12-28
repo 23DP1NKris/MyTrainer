@@ -11,6 +11,7 @@ import '../data/app_data.dart';
 import '../reminders/notifications.dart';
 import '../theme/app_theme.dart';
 import '../theme/widgets.dart';
+import 'catalog_names.dart';
 import 'exercise_picker.dart';
 import 'labels.dart';
 import 'summary_page.dart';
@@ -69,7 +70,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
       }
     });
     if (s.done) {
-      unawaited(notifications.scheduleRest(_w!.restUntil!, l.restOver, l.restOverText));
+      unawaited(notifications.scheduleRest(_w!.restUntil!, l.restOver, l.restOverText, l.restChannel));
     }
   }
 
@@ -255,7 +256,7 @@ class _ExercisePanel extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
             child: Row(children: [
-              Expanded(child: Text('$number. ${x?.name ?? ''}', style: context.text.titleMedium)),
+              Expanded(child: Text('$number. ${catalogText(context, x?.name ?? '')}', style: context.text.titleMedium)),
               const SizedBox(width: 8),
               Text(l.setsDoneOf(item.doneCount, item.sets.length),
                   style: numberStyle(16, color: item.allDone ? c.ink : c.muted)),

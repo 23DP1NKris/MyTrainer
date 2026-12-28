@@ -781,5 +781,29 @@
         "type": "String"
       }
     }
+  },
+  "languageRussian": "Русский",
+  "unitKcal": "kcal",
+  "unitMl": "ml",
+  "kcalPer100": "kcal / 100 g",
+  "restChannel": "Atpūtas taimeris",
+  "notifApproved": "Tavs produkts \"{name}\" ir apstiprināts.",
+  "@notifApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRejected": "Tavs produkts \"{name}\" ir noraidīts. Iemesls: {reason}",
+  "@notifRejected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
   }
 }

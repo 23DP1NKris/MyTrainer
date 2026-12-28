@@ -135,7 +135,7 @@ class _EntryPageState extends State<EntryPage> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(height: 4, width: 28, color: color),
             const SizedBox(height: 6),
-            Text('${fmt(context, value, decimals: 1)} g', style: numberStyle(20, color: c.ink)),
+            Text('${fmt(context, value, decimals: 1)} ${l.unitG}', style: numberStyle(20, color: c.ink)),
             Text(label, style: context.text.bodySmall),
           ]),
         );
@@ -169,7 +169,7 @@ class _EntryPageState extends State<EntryPage> {
               children: [
                 Text(fmt(context, n.kcal), style: numberStyle(52, color: c.ink)),
                 const SizedBox(width: 6),
-                Text('kcal', style: context.text.titleSmall),
+                Text(l.unitKcal, style: context.text.titleSmall),
               ],
             ),
             const SizedBox(height: 14),

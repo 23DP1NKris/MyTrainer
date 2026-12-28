@@ -75,7 +75,7 @@ class _WaterSheetState extends State<_WaterSheet> {
                 for (final e in entries)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text('${fmt(context, e['amount_ml'] as num)} ml'),
+                    title: Text('${fmt(context, e['amount_ml'] as num)} ${context.l10n.unitMl}'),
                     subtitle: Text(DateFormat.Hm()
                         .format(DateTime.parse(e['consumed_at'] as String).toLocal())),
                     trailing: editable

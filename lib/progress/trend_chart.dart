@@ -92,15 +92,15 @@ class _TrendChartState extends State<TrendChart> {
 
       final t = _touched;
       return Semantics(
-        label: '${widget.label}: ${formatDate(p.first.$1)} ${value(p.first.$2)} kg, '
-            '${formatDate(p.last.$1)} ${value(p.last.$2)} kg',
+        label: '${widget.label}: ${formatDate(p.first.$1)} ${value(p.first.$2)} ${context.l10n.unitKg}, '
+            '${formatDate(p.last.$1)} ${value(p.last.$2)} ${context.l10n.unitKg}',
         excludeSemantics: true,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           // Always takes its line, so the chart doesn't jump when touched.
           Text(
             t == null
                 ? ''
-                : '${widget.pointLabel?.call(p[t].$1) ?? formatDate(p[t].$1)}   ${value(p[t].$2)} kg',
+                : '${widget.pointLabel?.call(p[t].$1) ?? formatDate(p[t].$1)}   ${value(p[t].$2)} ${context.l10n.unitKg}',
             textAlign: TextAlign.end,
             style: numberStyle(16, color: c.ink),
           ),

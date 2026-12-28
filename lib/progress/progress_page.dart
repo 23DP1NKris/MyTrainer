@@ -15,6 +15,7 @@ import 'leaderboard.dart';
 import 'leaderboard_view.dart';
 import 'progress.dart';
 import 'trend_chart.dart';
+import '../training/catalog_names.dart';
 import 'weight_sheet.dart';
 
 class ProgressPage extends StatefulWidget {
@@ -121,7 +122,7 @@ class _ProgressPageState extends State<ProgressPage> {
                     ),
                   ),
                 ],
-                TextSpan(text: '${kg(p.last.$2)} kg'),
+                TextSpan(text: '${kg(p.last.$2)} ${context.l10n.unitKg}'),
               ]),
               style: numberStyle(28, color: c.ink),
             ),
@@ -203,7 +204,7 @@ class _ProgressPageState extends State<ProgressPage> {
               items: [
                 for (final e in exercises)
                   DropdownMenuItem(
-                      value: e.id, child: Text(e.name, overflow: TextOverflow.ellipsis)),
+                      value: e.id, child: Text(catalogText(context, e.name), overflow: TextOverflow.ellipsis)),
               ],
               onChanged: (v) => setState(() => _exercise = v),
             ),
@@ -218,7 +219,7 @@ class _ProgressPageState extends State<ProgressPage> {
         child: food.loggedDays == 0
             ? Text(l.averageNone, style: context.text.bodySmall)
             : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text('${fmt(context, food.average.kcal)} kcal',
+                Text('${fmt(context, food.average.kcal)} ${context.l10n.unitKcal}',
                     style: numberStyle(34, color: c.ink)),
                 Text(l.goalReachedDays(food.onTarget, _period.days),
                     style: context.text.titleSmall),
@@ -240,7 +241,7 @@ class _ProgressPageState extends State<ProgressPage> {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: NutrientBar(
-                        label: label, value: value, goal: goal, unit: 'g', color: color),
+                        label: label, value: value, goal: goal, unit: context.l10n.unitG, color: color),
                   ),
                 Text(l.averageOverDays, style: context.text.bodySmall),
               ]),
@@ -251,7 +252,7 @@ class _ProgressPageState extends State<ProgressPage> {
 
 /// "−1,7 kg".
 String signed(BuildContext context, double v) =>
-    '${v > 0.04 ? '+' : v < -0.04 ? '−' : ''}${fmt(context, v.abs(), decimals: 1, fixed: true)} kg';
+    '${v > 0.04 ? '+' : v < -0.04 ? '−' : ''}${fmt(context, v.abs(), decimals: 1, fixed: true)} ${context.l10n.unitKg}';
 
 /// Leaves room to the right of the goal, on a full 500.
 double beamMax(double value, int goal) =>

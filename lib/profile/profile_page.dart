@@ -92,15 +92,15 @@ class ProfilePage extends StatelessWidget {
                   child: g == null
                       ? Text(l.nutritionGoalsNone, style: context.text.bodyMedium)
                       : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('${fmt(context, g.kcal)} kcal',
+                          Text('${fmt(context, g.kcal)} ${l.unitKcal}',
                               style: numberStyle(38, color: c.ink)),
                           const SizedBox(height: 12),
                           Wrap(spacing: 22, runSpacing: 12, children: [
                             for (final (label, value, color) in [
-                              (l.protein, '${g.proteinG} g', c.protein),
-                              (l.carbs, '${g.carbsG} g', c.carbs),
-                              (l.fat, '${g.fatG} g', c.fat),
-                              (l.water, '${fmt(context, g.waterMl)} ml', c.water),
+                              (l.protein, '${g.proteinG} ${l.unitG}', c.protein),
+                              (l.carbs, '${g.carbsG} ${l.unitG}', c.carbs),
+                              (l.fat, '${g.fatG} ${l.unitG}', c.fat),
+                              (l.water, '${fmt(context, g.waterMl)} ${l.unitMl}', c.water),
                             ])
                               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                 Text(value, style: numberStyle(20, color: c.ink)),
@@ -163,6 +163,7 @@ class ProfilePage extends StatelessWidget {
                           segments: const [
                             ButtonSegment(value: 'lv', label: Text('LV')),
                             ButtonSegment(value: 'en', label: Text('EN')),
+                            ButtonSegment(value: 'ru', label: Text('RU')),
                           ],
                           selected: {locale.languageCode},
                           onSelectionChanged: (s) => appLocale.set(Locale(s.first)),

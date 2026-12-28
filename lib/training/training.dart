@@ -256,14 +256,18 @@ extension Training on AppData {
     return r == null ? null : Exercise.fromRow(r);
   }
 
-  List<Exercise> findExercises([String query = '', MuscleGroup? muscle]) {
+  /// [shown] gives the name in the app's language; the search finds both.
+  List<Exercise> findExercises(
+      [String query = '', MuscleGroup? muscle, String Function(String name)? shown]) {
+    String name(Exercise e) => normalizeText(shown?.call(e.name) ?? e.name);
     final q = normalizeText(query.trim());
     return rows(T.exercises)
         .map(Exercise.fromRow)
         .where((e) =>
-            (muscle == null || e.muscle == muscle) && normalizeText(e.name).contains(q))
+            (muscle == null || e.muscle == muscle) &&
+            (normalizeText(e.name).contains(q) || name(e).contains(q)))
         .toList()
-      ..sort((a, b) => normalizeText(a.name).compareTo(normalizeText(b.name)));
+      ..sort((a, b) => name(a).compareTo(name(b)));
   }
 
   List<Program> programs([Difficulty? difficulty]) {

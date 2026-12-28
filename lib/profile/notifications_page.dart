@@ -4,8 +4,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../common/messages.dart';
 import '../data/local_store.dart';
+import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../theme/widgets.dart';
+
+final _approved = RegExp(r'^Jūsu pievienotais produkts "(.*)" ir apstiprināts\.$', dotAll: true);
+final _rejected =
+    RegExp(r'^Jūsu pievienotais produkts "(.*)" ir noraidīts\. Iemesls: (.*)$', dotAll: true);
+
+/// The server writes in Latvian; known messages are shown in the app's language.
+String notificationText(AppLocalizations l, String text) {
+  if (_approved.firstMatch(text) case final m?) return l.notifApproved(m[1]!);
+  if (_rejected.firstMatch(text) case final m?) return l.notifRejected(m[1]!, m[2]!);
+  return text;
+}
 
 class NotificationsRepository {
   NotificationsRepository([this._client]);
@@ -90,7 +102,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text(n['text'] as String,
+                              Text(notificationText(l, n['text'] as String),
                                   style: n['is_read'] == true
                                       ? context.text.bodyLarge
                                       : context.text.titleMedium),

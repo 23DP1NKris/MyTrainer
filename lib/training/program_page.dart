@@ -5,6 +5,7 @@ import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../theme/app_theme.dart';
 import '../theme/widgets.dart';
+import 'catalog_names.dart';
 import 'labels.dart';
 import 'training.dart';
 import 'training_page.dart';
@@ -22,13 +23,13 @@ class ProgramPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
-        Text(p.name, style: context.text.headlineMedium),
+        Text(catalogText(context, p.name), style: context.text.headlineMedium),
         const SizedBox(height: 4),
         Text('${difficultyLabel(l, p.difficulty)} · ${l.minutesShort(p.minutes)}',
             style: context.text.bodySmall),
         if (p.description.isNotEmpty) ...[
           const SizedBox(height: 12),
-          Text(p.description, style: context.text.bodyLarge),
+          Text(catalogText(context, p.description), style: context.text.bodyLarge),
         ],
         SectionTitle(l.exerciseCount(p.exercises.length)),
         Panel(
@@ -41,7 +42,7 @@ class ProgramPage extends StatelessWidget {
                 child: Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(data.exercise(e.exerciseId)?.name ?? '', style: context.text.bodyLarge),
+                      Text(catalogText(context, data.exercise(e.exerciseId)?.name ?? ''), style: context.text.bodyLarge),
                       if (data.recommendation(e.exerciseId) case final r?)
                         Text('${l.suggestion}: ${recommendationText(context, r).$1}',
                             style: context.text.bodySmall),

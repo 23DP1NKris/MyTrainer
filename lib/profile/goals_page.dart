@@ -123,9 +123,9 @@ class _GoalsPageState extends State<GoalsPage> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             field(_kcal, l.energyKcal, 1000, 6000),
-            field(_protein, '${l.protein}, g', 0, 400, c.protein),
-            field(_carbs, '${l.carbs}, g', 0, 800, c.carbs),
-            field(_fat, '${l.fat}, g', 0, 300, c.fat),
+            field(_protein, '${l.protein}, ${l.unitG}', 0, 400, c.protein),
+            field(_carbs, '${l.carbs}, ${l.unitG}', 0, 800, c.carbs),
+            field(_fat, '${l.fat}, ${l.unitG}', 0, 300, c.fat),
             Padding(
               padding: const EdgeInsets.only(left: 4, bottom: 16),
               child: Text(l.goalsFromMacros(fmt(context, _fromMacros)), style: context.text.titleSmall),

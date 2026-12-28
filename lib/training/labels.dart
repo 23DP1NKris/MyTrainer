@@ -5,6 +5,7 @@ import '../data/app_data.dart';
 import '../data/local_store.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/widgets.dart';
+import 'catalog_names.dart';
 import 'training.dart';
 
 String muscleLabel(AppLocalizations l, MuscleGroup m) => switch (m) {
@@ -24,7 +25,10 @@ String difficultyLabel(AppLocalizations l, Difficulty d) => switch (d) {
     };
 
 String workoutName(BuildContext context, AppData data, String? programId) =>
-    data.program(programId)?.name ?? context.l10n.freeWorkout;
+    switch (data.program(programId)) {
+      final p? => catalogText(context, p.name),
+      null => context.l10n.freeWorkout,
+    };
 
 String kg(BuildContext context, num v) => fmt(context, v, decimals: 2);
 
@@ -45,6 +49,6 @@ String clock(Duration d) {
         ? l.noChange
         : l.localeName == 'en'
             ? label.replaceAll(',', '.').replaceAll('−', '-')
-            : label,
+            : label.replaceAll('kg', l.unitKg),
   );
 }

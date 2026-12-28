@@ -212,7 +212,7 @@ class _ProductRow extends StatelessWidget {
           const SizedBox(width: 12),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(fmt(context, p.per100.kcal), style: numberStyle(18, color: context.colors.ink)),
-            Text('kcal / 100 g', style: context.text.bodySmall),
+            Text(context.l10n.kcalPer100, style: context.text.bodySmall),
           ]),
         ]),
       ),

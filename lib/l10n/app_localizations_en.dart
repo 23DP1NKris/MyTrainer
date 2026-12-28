@@ -1461,4 +1461,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String privacyContact(String email) {
     return 'For questions about your data or this policy, write to $email.';
   }
+
+  @override
+  String get languageRussian => 'Русский';
+
+  @override
+  String get unitKcal => 'kcal';
+
+  @override
+  String get unitMl => 'ml';
+
+  @override
+  String get kcalPer100 => 'kcal / 100 g';
+
+  @override
+  String get restChannel => 'Rest timer';
+
+  @override
+  String notifApproved(String name) {
+    return 'Your product \"$name\" was approved.';
+  }
+
+  @override
+  String notifRejected(String name, String reason) {
+    return 'Your product \"$name\" was rejected. Reason: $reason';
+  }
 }

@@ -139,11 +139,11 @@ class ProductFormState extends State<ProductForm> {
         SectionTitle(l.nutritionPer100),
         number('kcal_100g', l.energyKcal, 900),
         gap,
-        number('protein_100g', '${l.protein}, g', 100),
+        number('protein_100g', '${l.protein}, ${l.unitG}', 100),
         gap,
-        number('carbs_100g', '${l.carbs}, g', 100),
+        number('carbs_100g', '${l.carbs}, ${l.unitG}', 100),
         gap,
-        number('fat_100g', '${l.fat}, g', 100),
+        number('fat_100g', '${l.fat}, ${l.unitG}', 100),
         if (_macroError != null)
           Padding(
             padding: const EdgeInsets.only(top: 8),

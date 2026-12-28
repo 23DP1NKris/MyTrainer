@@ -83,7 +83,7 @@ class _WeightSheetState extends State<_WeightSheet> {
                     itemCount: all.length,
                     itemBuilder: (context, i) => ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text('${fmt(context, all[i].$2, decimals: 1, fixed: true)} kg',
+                      title: Text('${fmt(context, all[i].$2, decimals: 1, fixed: true)} ${context.l10n.unitKg}',
                           style: numberStyle(20, color: context.colors.ink)),
                       subtitle: Text(formatDate(all[i].$1)),
                       trailing: IconButton(

@@ -12,6 +12,7 @@ import '../profile/profile.dart';
 import '../profile/validators.dart';
 import '../theme/app_theme.dart';
 import '../theme/widgets.dart';
+import '../training/catalog_names.dart';
 import '../training/labels.dart';
 import '../training/training.dart';
 import 'admin_repository.dart';
@@ -168,7 +169,7 @@ class _Programs extends StatelessWidget {
       add: l.newProgram,
       items: [
         for (final p in context.data.programs())
-          (p.name, '${difficultyLabel(l, p.difficulty)} · ${l.exerciseCount(p.exercises.length)}',
+          (catalogText(context, p.name), '${difficultyLabel(l, p.difficulty)} · ${l.exerciseCount(p.exercises.length)}',
               ProgramFormPage(repository: repository, program: p)),
       ],
       form: ProgramFormPage(repository: repository),
@@ -187,7 +188,7 @@ class _Exercises extends StatelessWidget {
       add: l.newExercise,
       items: [
         for (final e in context.data.findExercises())
-          (e.name, '${muscleLabel(l, e.muscle)} · ${e.weighted ? l.weighted : l.bodyweight}',
+          (catalogText(context, e.name), '${muscleLabel(l, e.muscle)} · ${e.weighted ? l.weighted : l.bodyweight}',
               ExerciseFormPage(repository: repository, exercise: e)),
       ],
       form: ExerciseFormPage(repository: repository),

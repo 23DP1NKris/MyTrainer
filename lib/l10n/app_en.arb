@@ -594,7 +594,7 @@
   "privacyWhyTitle": "Why we need it",
   "privacyWhy": "To calculate your nutrition goals, weight suggestions for workouts, statistics and discipline index. We don't use the data for advertising and don't sell it.",
   "privacyPhotosTitle": "Food photos",
-  "privacyPhotos": "A photo goes to the AI service only when you take or choose one. Before sending we remove its location and other metadata. We don't keep photos on the server.",
+  "privacyPhotos": "A photo goes to the AI service Google Gemini only when you take or choose one. Before sending we remove its location and other metadata. We don't keep photos on the server.",
   "privacyOthersTitle": "What others see",
   "privacyOthers": "On the leaderboard others see only your username and discipline index, and only if you agreed to it. You can withdraw at any time.",
   "privacyWhereTitle": "Where the data is",

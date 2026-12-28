@@ -1172,7 +1172,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPhotos =>
-      'A photo goes to the AI service only when you take or choose one. Before sending we remove its location and other metadata. We don\'t keep photos on the server.';
+      'A photo goes to the AI service Google Gemini only when you take or choose one. Before sending we remove its location and other metadata. We don\'t keep photos on the server.';
 
   @override
   String get privacyOthersTitle => 'What others see';

@@ -1173,7 +1173,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get privacyPhotos =>
-      'Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Serverī fotoattēlus neglabājam.';
+      'Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam Google Gemini tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Serverī fotoattēlus neglabājam.';
 
   @override
   String get privacyOthersTitle => 'Ko redz citi';

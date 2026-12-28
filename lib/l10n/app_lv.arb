@@ -649,7 +649,7 @@
   "privacyWhyTitle": "Kāpēc tie vajadzīgi",
   "privacyWhy": "Lai aprēķinātu uztura mērķus, svara ieteikumus treniņiem, statistiku un disciplīnas indeksu. Datus neizmantojam reklāmai un nepārdodam.",
   "privacyPhotosTitle": "Ēdiena fotoattēli",
-  "privacyPhotos": "Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Serverī fotoattēlus neglabājam.",
+  "privacyPhotos": "Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam Google Gemini tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Serverī fotoattēlus neglabājam.",
   "privacyOthersTitle": "Ko redz citi",
   "privacyOthers": "Rezultātu tabulā citi redz tikai lietotājvārdu un disciplīnas indeksu, un tikai tad, ja esi tam piekritis. Piekrišanu vari atsaukt jebkurā brīdī.",
   "privacyWhereTitle": "Kur dati atrodas",

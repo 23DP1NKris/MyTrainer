@@ -578,5 +578,135 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tagline": "Nutrition and training in one place",
+  "signInGoogle": "Continue with Google",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "errTooManyAttempts": "Too many failed attempts. Try again in 15 minutes.",
+  "newPasswordTitle": "New password",
+  "privacyAccept": "I have read and accept the privacy policy.",
+  "privacyRead": "Read the privacy policy",
+  "privacyRequired": "To create an account you must accept the privacy policy.",
+  "privacyTitle": "Privacy policy",
+  "privacyWhatTitle": "What we store",
+  "privacyWhat": "Your email address, username, gender, birth date, height, body weight, activity level and goals, and the food, water and workout entries you add yourself.",
+  "privacyWhyTitle": "Why we need it",
+  "privacyWhy": "To calculate your nutrition goals, weight suggestions for workouts, statistics and discipline index. We don't use the data for advertising and don't sell it.",
+  "privacyPhotosTitle": "Food photos",
+  "privacyPhotos": "A photo goes to the AI service only when you take or choose one. Before sending we remove its location and other metadata. We don't keep photos on the server.",
+  "privacyOthersTitle": "What others see",
+  "privacyOthers": "On the leaderboard others see only your username and discipline index, and only if you agreed to it. You can withdraw at any time.",
+  "privacyWhereTitle": "Where the data is",
+  "privacyWhere": "The data is stored in the Supabase cloud database and on your phone. It is encrypted in transit. We also get product data from Open Food Facts and send it only the barcode.",
+  "privacyRightsTitle": "Your rights",
+  "privacyRights": "You can view and correct your data in the app. When you delete your account in the profile, all your data is removed from the server at once. You also have the right to complain to the Data State Inspectorate of Latvia.",
+  "goalsPageHint": "Past days are judged by the goals that applied then.",
+  "notificationsTitle": "Notifications",
+  "notificationsNone": "No notifications. You'll see here whether your submitted products were approved.",
+  "newCount": "{n} new",
+  "@newCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "roleUser": "User",
+  "moderation": "Moderation",
+  "moderationNone": "No products are waiting for review.",
+  "submittedBy": "Submitted by {name} on {date}",
+  "@submittedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedUser": "deleted user",
+  "warnBarcode": "Barcode is already in the database",
+  "warnDuplicate": "Possible duplicate",
+  "warnEnergy": "Energy doesn't match the nutrients",
+  "noWarnings": "No warnings",
+  "approve": "Approve",
+  "reject": "Reject",
+  "rejectionReason": "Reason for rejection",
+  "productApproved": "Product approved.",
+  "productRejected": "Product rejected.",
+  "errBarcodeExists": "A product with this barcode is already in the database.",
+  "approvedProducts": "Approved products",
+  "pendingProducts": "Waiting for review",
+  "deleteProduct": "Delete product",
+  "deleteProductConfirm": "Delete this product from the database? Entries in users' diaries will stay.",
+  "administration": "Administration",
+  "users": "Users",
+  "searchUsers": "Email or username",
+  "usersNone": "No users match the search.",
+  "role": "Role",
+  "status": "Status",
+  "statusActive": "Active",
+  "statusBlocked": "Blocked",
+  "registeredOn": "Registered {date}",
+  "@registeredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "block": "Block account",
+  "unblock": "Unblock account",
+  "blockReason": "Reason for blocking",
+  "blockReasonHint": "The blocked user will see this text.",
+  "deleteUser": "Delete user",
+  "deleteUserConfirm": "Delete user {name} and all the account’s data? This can’t be undone.",
+  "@deleteUserConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errOwnRole": "You can't remove your own administrator role.",
+  "errExerciseUsed": "The exercise is part of workout programs, so it can't be deleted.",
+  "errNameTaken": "This name is already in use.",
+  "newProgram": "New program",
+  "editProgram": "Edit program",
+  "programName": "Program name",
+  "programDescription": "Description",
+  "programMinutes": "Duration, min",
+  "difficulty": "Difficulty",
+  "programExercises": "Program exercises",
+  "ruleProgramExercises": "a program needs 1 to 15 exercises",
+  "ruleRepsRange": "the lowest number of reps can't exceed the highest",
+  "setsCount": "Sets",
+  "repsFrom": "Reps from",
+  "repsTo": "Reps to",
+  "deleteProgram": "Delete program",
+  "deleteProgramConfirm": "Delete this program? Finished workouts will stay.",
+  "newExercise": "New exercise",
+  "editExercise": "Edit exercise",
+  "exerciseName": "Exercise name",
+  "muscleGroup": "Main muscle group",
+  "exerciseType": "Type",
+  "weightStep": "Weight increase step, kg",
+  "deleteExercise": "Delete exercise",
+  "deleteExerciseConfirm": "Delete this exercise?",
+  "aiLimit": "Daily limit for food recognition",
+  "aiLimitHint": "Requests per user per day. 0 turns the feature off.",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "version": "MyTrainer {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "errExerciseInWorkouts": "The exercise is part of users' finished workouts, so it can't be deleted.",
+  "privacyAgree": "I agree"
 }

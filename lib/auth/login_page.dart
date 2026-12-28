@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 
 import '../common/language_menu.dart';
 import '../common/messages.dart';
+import '../theme/app_theme.dart';
+import '../profile/privacy_page.dart';
 import '../profile/profile_repository.dart';
 import '../profile/validators.dart';
+import 'barbell_header.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -21,7 +24,26 @@ class _LoginPageState extends State<LoginPage> {
   final _password = TextEditingController();
   bool _busy = false;
   bool _showPassword = false;
+  bool _google = false;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.repository.googleEnabled().then((on) {
+      if (mounted && on) setState(() => _google = true);
+    });
+  }
+
+  /// Accepting the policy comes first: signing in may create the account.
+  Future<void> _signInGoogle() async {
+    if (!await askPrivacy(context) || !mounted) return;
+    try {
+      await widget.repository.signInWithGoogle();
+    } catch (e) {
+      if (mounted) setState(() => _error = serverError(context.l10n, e));
+    }
+  }
 
   @override
   void dispose() {
@@ -62,25 +84,28 @@ class _LoginPageState extends State<LoginPage> {
     final l = context.l10n;
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(actions: const [LanguageMenuButton()]),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+      body: SingleChildScrollView(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Stack(children: [
+            const SizedBox(width: double.infinity, child: BarbellHeader()),
+            PositionedDirectional(
+              top: MediaQuery.paddingOf(context).top,
+              end: 4,
+              child: IconTheme(
+                  data: IconThemeData(color: context.colors.onRubber),
+                  child: const LanguageMenuButton()),
+            ),
+          ]),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
             child: Form(
               key: _form,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(Icons.fitness_center, size: 56, color: theme.colorScheme.primary),
-                  const SizedBox(height: 8),
-                  Text(l.appTitle,
-                      textAlign: TextAlign.center, style: theme.textTheme.headlineMedium),
-                  const SizedBox(height: 32),
                   TextFormField(
                     controller: _email,
-                    decoration: InputDecoration(
-                        labelText: l.email, prefixIcon: const Icon(Icons.email_outlined)),
+                    decoration: InputDecoration(labelText: l.email, errorMaxLines: 3),
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email],
                     textInputAction: TextInputAction.next,
@@ -91,8 +116,8 @@ class _LoginPageState extends State<LoginPage> {
                     controller: _password,
                     decoration: InputDecoration(
                       labelText: l.password,
-                      prefixIcon: const Icon(Icons.lock_outline),
                       suffixIcon: IconButton(
+                        tooltip: _showPassword ? l.hidePassword : l.showPassword,
                         icon: Icon(_showPassword ? Icons.visibility_off : Icons.visibility),
                         onPressed: () => setState(() => _showPassword = !_showPassword),
                       ),
@@ -131,11 +156,14 @@ class _LoginPageState extends State<LoginPage> {
                             builder: (_) => RegisterPage(repository: widget.repository))),
                     child: Text(l.noAccount),
                   ),
+                  if (_google)
+                    OutlinedButton(
+                        onPressed: _busy ? null : _signInGoogle, child: Text(l.signInGoogle)),
                 ],
               ),
             ),
           ),
-        ),
+        ]),
       ),
     );
   }

@@ -3,7 +3,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthState;
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthChangeEvent, AuthState;
 
 import '../common/app_scope.dart';
 import '../common/messages.dart';
@@ -17,6 +17,7 @@ import '../profile/profile_repository.dart';
 import '../reminders/reminders.dart';
 import '../shell/app_shell.dart';
 import 'login_page.dart';
+import 'new_password_page.dart';
 
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
@@ -36,7 +37,13 @@ class _AuthGateState extends State<AuthGate> {
   void initState() {
     super.initState();
     _setUser(_repo.currentUser?.id);
-    _sub = _repo.auth.onAuthStateChange.listen((s) => _setUser(s.session?.user.id));
+    _sub = _repo.auth.onAuthStateChange.listen((s) {
+      _setUser(s.session?.user.id);
+      if (s.event == AuthChangeEvent.passwordRecovery) {
+        appNavigatorKey.currentState?.push(
+            MaterialPageRoute<void>(builder: (_) => NewPasswordPage(repository: _repo)));
+      }
+    }, onError: (Object e) => debugPrint('Sign-in link not accepted: $e'));
   }
 
   // Only a different user matters; token refreshes and the re-check of the

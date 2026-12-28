@@ -9,12 +9,16 @@ import 'profile_controller.dart';
 import 'validators.dart';
 
 class ProfileFormPage extends StatefulWidget {
-  const ProfileFormPage({super.key, required this.controller, this.onboarding = false});
+  const ProfileFormPage({super.key, required this.controller, this.onboarding = false, this.onSave});
 
   final ProfileController controller;
 
   /// First fill-in after registration: no way back until it is saved.
   final bool onboarding;
+
+  /// An administrator corrects somebody else's data (FP-62). Body weight is
+  /// the user's own diary, so it isn't shown then.
+  final Future<void> Function(Profile)? onSave;
 
   @override
   State<ProfileFormPage> createState() => _ProfileFormPageState();
@@ -101,8 +105,9 @@ class _ProfileFormPageState extends State<ProfileFormPage> {
         leaderboardConsent: _consent,
         restSeconds: _p.restSeconds,
       );
-      final goalsUpdated =
+      final goalsUpdated = widget.onSave == null &&
           await widget.controller.save(profile, parseWeight(_weight.text)!);
+      await widget.onSave?.call(profile);
       if (!mounted) return;
       if (!widget.onboarding) {
         showSnack(context, goalsUpdated ? l.profileSavedGoalsUpdated : l.profileSaved);
@@ -163,7 +168,6 @@ class _ProfileFormPageState extends State<ProfileFormPage> {
                   controller: _username,
                   decoration: InputDecoration(
                     labelText: l.username,
-                    prefixIcon: const Icon(Icons.alternate_email),
                     errorMaxLines: 3,
                   ),
                   maxLength: 20,
@@ -180,9 +184,9 @@ class _ProfileFormPageState extends State<ProfileFormPage> {
                     SegmentedButton<Gender>(
                       segments: [
                         ButtonSegment(
-                            value: Gender.female, label: Text(l.genderFemale), icon: const Icon(Icons.female)),
+                            value: Gender.female, label: Text(l.genderFemale)),
                         ButtonSegment(
-                            value: Gender.male, label: Text(l.genderMale), icon: const Icon(Icons.male)),
+                            value: Gender.male, label: Text(l.genderMale)),
                       ],
                       selected: {?_gender},
                       emptySelectionAllowed: true,
@@ -199,8 +203,7 @@ class _ProfileFormPageState extends State<ProfileFormPage> {
                   child: InputDecorator(
                     decoration: InputDecoration(
                       labelText: l.birthDate,
-                      prefixIcon: const Icon(Icons.cake_outlined),
-                      border: const OutlineInputBorder(),
+                      suffixIcon: const Icon(Icons.calendar_today_outlined, size: 20),
                       errorText: birthError,
                       errorMaxLines: 3,
                     ),
@@ -224,8 +227,8 @@ class _ProfileFormPageState extends State<ProfileFormPage> {
                         validator: (v) => fieldError(l, l.height, checkIntRange(v ?? '', 100, 250)),
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
+                    if (widget.onSave == null) const SizedBox(width: 12),
+                    if (widget.onSave == null) Expanded(
                       child: TextFormField(
                         controller: _weight,
                         decoration: InputDecoration(

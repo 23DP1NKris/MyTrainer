@@ -2,10 +2,21 @@
 // account actions (FP-11, FP-13, FP-14).
 import 'package:flutter/material.dart';
 
+import '../admin/admin_page.dart';
+import '../common/app_scope.dart';
 import '../common/locale_controller.dart';
 import '../common/messages.dart';
+import '../moderation/moderation_page.dart';
+import '../reminders/reminders.dart';
+import '../reminders/reminders_page.dart';
+import '../shell/app_shell.dart' show navClearance;
+import '../theme/app_theme.dart';
+import '../theme/widgets.dart';
 import 'change_password_page.dart';
+import 'goals_page.dart';
+import 'notifications_page.dart';
 import 'nutrition_calculator.dart';
+import 'privacy_page.dart';
 import 'profile.dart';
 import 'profile_controller.dart';
 import 'profile_form_page.dart';
@@ -19,7 +30,6 @@ class ProfilePage extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.warning_amber_rounded),
         title: Text(l.deleteAccountConfirm),
         content: Text(l.deleteAccountWarning),
         actions: [
@@ -43,208 +53,200 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l.profile),
-        actions: [
-          IconButton(
-            tooltip: l.editProfile,
-            icon: const Icon(Icons.edit_outlined),
-            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => ProfileFormPage(controller: controller))),
-          ),
-        ],
-      ),
-      body: ListenableBuilder(
-        listenable: controller,
-        builder: (context, _) {
-          final data = controller.data!;
-          final p = data.profile;
-          final theme = Theme.of(context);
-          String or(String? v) => v ?? l.notSet;
-          return RefreshIndicator(
+    final c = context.colors;
+    void open(Widget page) =>
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final data = controller.data!;
+        final p = data.profile;
+        final g = data.goals;
+        final reminders = context.data.reminders().where((r) => r.enabled).length;
+        final roleName = switch (p.role) {
+          UserRole.user => null,
+          UserRole.moderator => l.roleModerator,
+          UserRole.admin => l.roleAdmin,
+        };
+        return SafeArea(
+          bottom: false,
+          child: RefreshIndicator(
             onRefresh: controller.load,
             child: ListView(
-              padding: const EdgeInsets.only(bottom: 24),
+              padding: EdgeInsets.fromLTRB(16, 12, 16, navClearance(context)),
               children: [
-                const SizedBox(height: 24),
-                Center(
-                  child: CircleAvatar(
-                    radius: 40,
-                    child: Text(
-                      (p.username ?? '?').characters.first.toUpperCase(),
-                      style: theme.textTheme.headlineMedium,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Center(child: Text(or(p.username), style: theme.textTheme.titleLarge)),
-                Center(child: Text(data.email, style: theme.textTheme.bodyMedium)),
-                if (p.role != UserRole.user)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Center(
-                      child: Chip(
-                        avatar: const Icon(Icons.verified_user_outlined, size: 18),
-                        label: Text(p.role == UserRole.admin ? l.roleAdmin : l.roleModerator),
-                      ),
-                    ),
-                  ),
-                _Section(l.personalData),
-                _Row(Icons.wc, l.gender, p.gender == null ? l.notSet : genderLabel(l, p.gender!)),
-                _Row(
-                  Icons.cake_outlined,
-                  l.birthDate,
-                  p.birthDate == null
-                      ? l.notSet
-                      : '${formatDate(p.birthDate!)} · '
-                          '${l.ageYears(ageOn(p.birthDate!, DateTime.now()))}',
-                ),
-                _Row(Icons.height, l.height,
-                    p.heightCm == null ? l.notSet : '${p.heightCm} ${l.unitCm}'),
-                _Row(Icons.monitor_weight_outlined, l.weight,
-                    data.weightKg == null ? l.notSet : '${formatWeight(context, data.weightKg!)} ${l.unitKg}'),
-                _Row(Icons.directions_run, l.activityLevel,
-                    p.activityLevel == null ? l.notSet : activityLabel(l, p.activityLevel!)),
-                _Row(Icons.flag_outlined, l.weightGoal,
-                    p.weightGoal == null ? l.notSet : goalLabel(l, p.weightGoal!)),
-                _Row(Icons.event_repeat, l.workoutsPerWeek, or(p.workoutsPerWeek?.toString())),
-                _Row(Icons.leaderboard_outlined, l.leaderboardConsent,
-                    p.leaderboardConsent ? l.yes : l.no),
-                _Section(l.nutritionGoals),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: NutritionGoalsCard(goals: data.goals),
+                  padding: const EdgeInsets.only(left: 4),
+                  child: Text(p.username ?? l.notSet, style: context.text.headlineMedium),
                 ),
-                _Section(l.settings),
-                ValueListenableBuilder<Locale>(
-                  valueListenable: appLocale,
-                  builder: (context, locale, _) => ListTile(
-                    leading: const Icon(Icons.language),
-                    title: Text(l.language),
-                    trailing: SegmentedButton<String>(
-                      showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(value: 'lv', label: Text('LV')),
-                        ButtonSegment(value: 'en', label: Text('EN')),
-                      ],
-                      selected: {locale.languageCode},
-                      onSelectionChanged: (s) => appLocale.set(Locale(s.first)),
-                    ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 4, top: 2),
+                  child: Text([data.email, ?roleName].join(' · '), style: context.text.bodySmall),
+                ),
+                SectionTitle(l.nutritionGoals,
+                    trailing: TextButton(
+                        onPressed: () => open(const GoalsPage()), child: Text(l.edit))),
+                Panel(
+                  onTap: () => open(const GoalsPage()),
+                  child: g == null
+                      ? Text(l.nutritionGoalsNone, style: context.text.bodyMedium)
+                      : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('${fmt(context, g.kcal)} kcal',
+                              style: numberStyle(38, color: c.ink)),
+                          const SizedBox(height: 12),
+                          Wrap(spacing: 22, runSpacing: 12, children: [
+                            for (final (label, value, color) in [
+                              (l.protein, '${g.proteinG} g', c.protein),
+                              (l.carbs, '${g.carbsG} g', c.carbs),
+                              (l.fat, '${g.fatG} g', c.fat),
+                              (l.water, '${fmt(context, g.waterMl)} ml', c.water),
+                            ])
+                              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Text(value, style: numberStyle(20, color: c.ink)),
+                                const SizedBox(height: 3),
+                                Container(width: 28, height: 4, color: color),
+                                const SizedBox(height: 3),
+                                Text(label, style: context.text.bodySmall),
+                              ]),
+                          ]),
+                        ]),
+                ),
+                SectionTitle(l.personalData,
+                    trailing: TextButton(
+                        onPressed: () => open(ProfileFormPage(controller: controller)),
+                        child: Text(l.edit))),
+                _Group([
+                  _Value(l.gender, p.gender == null ? l.notSet : genderLabel(l, p.gender!)),
+                  _Value(
+                      l.birthDate,
+                      p.birthDate == null
+                          ? l.notSet
+                          : '${formatDate(p.birthDate!)} · '
+                              '${l.ageYears(ageOn(p.birthDate!, DateTime.now()))}'),
+                  _Value(l.height, p.heightCm == null ? l.notSet : '${p.heightCm} ${l.unitCm}'),
+                  _Value(
+                      l.weight,
+                      data.weightKg == null
+                          ? l.notSet
+                          : '${formatWeight(context, data.weightKg!)} ${l.unitKg}'),
+                  _Value(l.activityLevel,
+                      p.activityLevel == null ? l.notSet : activityLabel(l, p.activityLevel!)),
+                  _Value(l.weightGoal,
+                      p.weightGoal == null ? l.notSet : goalLabel(l, p.weightGoal!)),
+                  _Value(l.workoutsPerWeek, p.workoutsPerWeek?.toString() ?? l.notSet),
+                  _Value(l.leaderboardConsent, p.leaderboardConsent ? l.yes : l.no),
+                ]),
+                if (p.role != UserRole.user) ...[
+                  const SizedBox(height: 24),
+                  _Group([
+                    if (p.role == UserRole.moderator)
+                      _Link(l.moderation, () => open(ModerationPage())),
+                    if (p.role == UserRole.admin)
+                      _Link(l.administration, () => open(AdminPage())),
+                  ]),
+                ],
+                SectionTitle(l.settings),
+                _Group([
+                  _Link(l.reminders, () => open(const RemindersPage()),
+                      value: reminders == 0 ? null : '$reminders'),
+                  _Link(l.notificationsTitle,
+                      () => open(NotificationsPage(repository: NotificationsRepository()))),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 6, 12, 6),
+                    child: Row(children: [
+                      Expanded(child: Text(l.language, style: context.text.bodyLarge)),
+                      ValueListenableBuilder<Locale>(
+                        valueListenable: appLocale,
+                        builder: (context, locale, _) => SegmentedButton<String>(
+                          showSelectedIcon: false,
+                          segments: const [
+                            ButtonSegment(value: 'lv', label: Text('LV')),
+                            ButtonSegment(value: 'en', label: Text('EN')),
+                          ],
+                          selected: {locale.languageCode},
+                          onSelectionChanged: (s) => appLocale.set(Locale(s.first)),
+                        ),
+                      ),
+                    ]),
                   ),
-                ),
-                _Section(l.account),
-                ListTile(
-                  leading: const Icon(Icons.edit_outlined),
-                  title: Text(l.editProfile),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => ProfileFormPage(controller: controller))),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.password),
-                  title: Text(l.changePassword),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                      builder: (_) => ChangePasswordPage(repository: controller.repository))),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.logout),
-                  title: Text(l.signOut),
-                  onTap: controller.repository.signOut,
-                ),
-                ListTile(
-                  leading: Icon(Icons.delete_forever_outlined, color: theme.colorScheme.error),
-                  title: Text(l.deleteAccount, style: TextStyle(color: theme.colorScheme.error)),
-                  onTap: () => _deleteAccount(context),
-                ),
+                ]),
+                SectionTitle(l.account),
+                _Group([
+                  _Link(l.changePassword,
+                      () => open(ChangePasswordPage(repository: controller.repository))),
+                  _Link(l.privacyTitle, () => open(const PrivacyPage())),
+                  _Link(l.signOut, controller.repository.signOut, arrow: false),
+                  _Link(l.deleteAccount, () => _deleteAccount(context),
+                      arrow: false, color: c.error),
+                ]),
               ],
             ),
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// The current daily nutrition goals (FP-15), also used on the home screen.
-class NutritionGoalsCard extends StatelessWidget {
-  const NutritionGoalsCard({super.key, required this.goals});
-  final NutritionGoals? goals;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    final g = goals;
-    if (g == null) {
-      return Card(child: ListTile(title: Text(l.nutritionGoalsNone)));
-    }
-    Widget item(String label, String value) => Expanded(
-          child: Column(
-            children: [
-              Text(value, style: theme.textTheme.titleMedium),
-              const SizedBox(height: 2),
-              Text(label, style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
-            ],
           ),
         );
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            Text(l.kcalValue(g.kcal),
-                style: theme.textTheme.headlineSmall
-                    ?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w600)),
-            Text(l.energy, style: theme.textTheme.bodySmall),
-            const Divider(height: 24),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                item(l.protein, l.gramsValue(g.proteinG)),
-                item(l.carbs, l.gramsValue(g.carbsG)),
-                item(l.fat, l.gramsValue(g.fatG)),
-                item(l.water, l.mlValue(g.waterMl)),
-              ],
-            ),
-          ],
-        ),
-      ),
+      },
     );
   }
 }
 
-class _Section extends StatelessWidget {
-  const _Section(this.title);
-  final String title;
+/// Rows on one surface with lines between them.
+class _Group extends StatelessWidget {
+  const _Group(this.rows);
+  final List<Widget> rows;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 24, 16, 4),
-        child: Text(title,
-            style: Theme.of(context)
-                .textTheme
-                .titleSmall
-                ?.copyWith(color: Theme.of(context).colorScheme.primary)),
+  Widget build(BuildContext context) => Panel(
+        padding: EdgeInsets.zero,
+        child: Column(children: [
+          for (final (i, r) in rows.indexed) ...[
+            if (i > 0) const Divider(indent: 16),
+            r,
+          ],
+        ]),
       );
 }
 
-class _Row extends StatelessWidget {
-  const _Row(this.icon, this.label, this.value);
-  final IconData icon;
+class _Value extends StatelessWidget {
+  const _Value(this.label, this.value);
   final String label;
   final String value;
 
   @override
-  Widget build(BuildContext context) => ListTile(
-        dense: true,
-        leading: Icon(icon),
-        title: Text(label),
-        trailing: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.45),
-          child: Text(value,
-              textAlign: TextAlign.end, style: Theme.of(context).textTheme.bodyLarge),
-        ),
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(children: [
+          Expanded(
+              child: Text(label,
+                  style: context.text.bodyMedium?.copyWith(color: context.colors.muted))),
+          const SizedBox(width: 12),
+          Expanded(
+              child: Text(value, textAlign: TextAlign.end, style: context.text.titleSmall)),
+        ]),
       );
+}
+
+class _Link extends StatelessWidget {
+  const _Link(this.label, this.onTap, {this.value, this.arrow = true, this.color});
+  final String label;
+  final VoidCallback onTap;
+  final String? value;
+  final bool arrow;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 54),
+        padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+        child: Row(children: [
+          Expanded(
+              child: Text(label, style: context.text.bodyLarge?.copyWith(color: color ?? c.ink))),
+          if (value != null) Text(value!, style: numberStyle(18, color: c.muted)),
+          if (arrow) Icon(Icons.chevron_right, color: c.muted),
+        ]),
+      ),
+    );
+  }
 }

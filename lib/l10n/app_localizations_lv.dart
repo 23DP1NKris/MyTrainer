@@ -109,7 +109,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String ageYears(int years) {
-    return '$years g.';
+    return '$years g.';
   }
 
   @override
@@ -1121,4 +1121,307 @@ class AppLocalizationsLv extends AppLocalizations {
   String notifNutritionNoGoal(String done) {
     return 'Pieraksti, ko apēdi! Šodien reģistrētas $done kcal.';
   }
+
+  @override
+  String get tagline => 'Uzturs un treniņi vienuviet';
+
+  @override
+  String get signInGoogle => 'Turpināt ar Google';
+
+  @override
+  String get showPassword => 'Rādīt paroli';
+
+  @override
+  String get hidePassword => 'Slēpt paroli';
+
+  @override
+  String get errTooManyAttempts =>
+      'Pārāk daudz neveiksmīgu mēģinājumu. Mēģiniet vēlreiz pēc 15 minūtēm.';
+
+  @override
+  String get newPasswordTitle => 'Jauna parole';
+
+  @override
+  String get privacyAccept => 'Esmu izlasījis un piekrītu privātuma politikai.';
+
+  @override
+  String get privacyRead => 'Lasīt privātuma politiku';
+
+  @override
+  String get privacyRequired =>
+      'Lai izveidotu kontu, jāpiekrīt privātuma politikai.';
+
+  @override
+  String get privacyTitle => 'Privātuma politika';
+
+  @override
+  String get privacyWhatTitle => 'Kādus datus glabājam';
+
+  @override
+  String get privacyWhat =>
+      'E-pasta adresi, lietotājvārdu, dzimumu, dzimšanas datumu, augumu, ķermeņa svaru, aktivitātes līmeni un mērķus, kā arī uztura, ūdens un treniņu ierakstus, ko pats ievadi.';
+
+  @override
+  String get privacyWhyTitle => 'Kāpēc tie vajadzīgi';
+
+  @override
+  String get privacyWhy =>
+      'Lai aprēķinātu uztura mērķus, svara ieteikumus treniņiem, statistiku un disciplīnas indeksu. Datus neizmantojam reklāmai un nepārdodam.';
+
+  @override
+  String get privacyPhotosTitle => 'Ēdiena fotoattēli';
+
+  @override
+  String get privacyPhotos =>
+      'Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Serverī fotoattēlus neglabājam.';
+
+  @override
+  String get privacyOthersTitle => 'Ko redz citi';
+
+  @override
+  String get privacyOthers =>
+      'Rezultātu tabulā citi redz tikai lietotājvārdu un disciplīnas indeksu, un tikai tad, ja esi tam piekritis. Piekrišanu vari atsaukt jebkurā brīdī.';
+
+  @override
+  String get privacyWhereTitle => 'Kur dati atrodas';
+
+  @override
+  String get privacyWhere =>
+      'Datus glabājam Supabase mākoņa datubāzē un tavā telefonā. Tie tiek pārsūtīti šifrēti. Produktu uzturvērtības iegūstam arī no Open Food Facts; tai nosūtām tikai svītrkodu.';
+
+  @override
+  String get privacyRightsTitle => 'Tavas tiesības';
+
+  @override
+  String get privacyRights =>
+      'Datus vari apskatīt un labot lietotnē. Dzēšot kontu profilā, visi tavi dati no servera tiek izdzēsti uzreiz. Tev ir arī tiesības iesniegt sūdzību Datu valsts inspekcijā.';
+
+  @override
+  String get goalsPageHint =>
+      'Iepriekšējo dienu rezultātus vērtē pēc mērķiem, kas toreiz bija spēkā.';
+
+  @override
+  String get notificationsTitle => 'Paziņojumi';
+
+  @override
+  String get notificationsNone =>
+      'Paziņojumu nav. Šeit uzzināsi, vai tavi iesniegtie produkti ir apstiprināti.';
+
+  @override
+  String newCount(int n) {
+    return '$n jauni';
+  }
+
+  @override
+  String get roleUser => 'Lietotājs';
+
+  @override
+  String get moderation => 'Moderācija';
+
+  @override
+  String get moderationNone => 'Neviens produkts negaida pārbaudi.';
+
+  @override
+  String submittedBy(String name, String date) {
+    return 'Iesniedza $name $date';
+  }
+
+  @override
+  String get deletedUser => 'dzēsts lietotājs';
+
+  @override
+  String get warnBarcode => 'Svītrkods jau ir datubāzē';
+
+  @override
+  String get warnDuplicate => 'Iespējams dublikāts';
+
+  @override
+  String get warnEnergy => 'Enerģētiskā vērtība neatbilst uzturvielām';
+
+  @override
+  String get noWarnings => 'Brīdinājumu nav';
+
+  @override
+  String get approve => 'Apstiprināt';
+
+  @override
+  String get reject => 'Noraidīt';
+
+  @override
+  String get rejectionReason => 'Noraidīšanas iemesls';
+
+  @override
+  String get productApproved => 'Produkts apstiprināts.';
+
+  @override
+  String get productRejected => 'Produkts noraidīts.';
+
+  @override
+  String get errBarcodeExists => 'Produkts ar šo svītrkodu jau ir datubāzē.';
+
+  @override
+  String get approvedProducts => 'Apstiprinātie produkti';
+
+  @override
+  String get pendingProducts => 'Gaida pārbaudi';
+
+  @override
+  String get deleteProduct => 'Dzēst produktu';
+
+  @override
+  String get deleteProductConfirm =>
+      'Vai dzēst šo produktu no datubāzes? Ieraksti lietotāju dienasgrāmatās saglabāsies.';
+
+  @override
+  String get administration => 'Administrēšana';
+
+  @override
+  String get users => 'Lietotāji';
+
+  @override
+  String get searchUsers => 'E-pasts vai lietotājvārds';
+
+  @override
+  String get usersNone => 'Neviens lietotājs neatbilst meklējumam.';
+
+  @override
+  String get role => 'Loma';
+
+  @override
+  String get status => 'Statuss';
+
+  @override
+  String get statusActive => 'Aktīvs';
+
+  @override
+  String get statusBlocked => 'Bloķēts';
+
+  @override
+  String registeredOn(String date) {
+    return 'Reģistrēts $date';
+  }
+
+  @override
+  String get block => 'Bloķēt kontu';
+
+  @override
+  String get unblock => 'Atbloķēt kontu';
+
+  @override
+  String get blockReason => 'Bloķēšanas iemesls';
+
+  @override
+  String get blockReasonHint => 'Šo tekstu redzēs bloķētais lietotājs.';
+
+  @override
+  String get deleteUser => 'Dzēst lietotāju';
+
+  @override
+  String deleteUserConfirm(String name) {
+    return 'Vai dzēst lietotāju $name un visus konta datus? Šo darbību nevar atsaukt.';
+  }
+
+  @override
+  String get errOwnRole => 'Nevar noņemt administratora lomu pašam sev.';
+
+  @override
+  String get errExerciseUsed =>
+      'Vingrinājums ir iekļauts treniņu programmās, tāpēc to nevar dzēst.';
+
+  @override
+  String get errNameTaken => 'Šāds nosaukums jau ir izmantots.';
+
+  @override
+  String get newProgram => 'Jauna programma';
+
+  @override
+  String get editProgram => 'Labot programmu';
+
+  @override
+  String get programName => 'Programmas nosaukums';
+
+  @override
+  String get programDescription => 'Apraksts';
+
+  @override
+  String get programMinutes => 'Ilgums, min';
+
+  @override
+  String get difficulty => 'Grūtības līmenis';
+
+  @override
+  String get programExercises => 'Programmas vingrinājumi';
+
+  @override
+  String get ruleProgramExercises =>
+      'programmā jābūt no 1 līdz 15 vingrinājumiem';
+
+  @override
+  String get ruleRepsRange =>
+      'mazākais atkārtojumu skaits nevar pārsniegt lielāko';
+
+  @override
+  String get setsCount => 'Piegājieni';
+
+  @override
+  String get repsFrom => 'Atk. no';
+
+  @override
+  String get repsTo => 'Atk. līdz';
+
+  @override
+  String get deleteProgram => 'Dzēst programmu';
+
+  @override
+  String get deleteProgramConfirm =>
+      'Vai dzēst šo programmu? Pabeigtie treniņi saglabāsies.';
+
+  @override
+  String get newExercise => 'Jauns vingrinājums';
+
+  @override
+  String get editExercise => 'Labot vingrinājumu';
+
+  @override
+  String get exerciseName => 'Vingrinājuma nosaukums';
+
+  @override
+  String get muscleGroup => 'Galvenā muskuļu grupa';
+
+  @override
+  String get exerciseType => 'Veids';
+
+  @override
+  String get weightStep => 'Svara palielinājuma solis, kg';
+
+  @override
+  String get deleteExercise => 'Dzēst vingrinājumu';
+
+  @override
+  String get deleteExerciseConfirm => 'Vai dzēst šo vingrinājumu?';
+
+  @override
+  String get aiLimit => 'Ēdiena atpazīšanas dienas limits';
+
+  @override
+  String get aiLimitHint =>
+      'Pieprasījumi vienam lietotājam dienā. 0 izslēdz funkciju.';
+
+  @override
+  String get moveUp => 'Pārvietot augstāk';
+
+  @override
+  String get moveDown => 'Pārvietot zemāk';
+
+  @override
+  String version(String v) {
+    return 'MyTrainer $v';
+  }
+
+  @override
+  String get errExerciseInWorkouts =>
+      'Vingrinājums ir lietotāju pabeigtajos treniņos, tāpēc to nevar dzēst.';
+
+  @override
+  String get privacyAgree => 'Piekrītu';
 }

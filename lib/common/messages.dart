@@ -40,6 +40,8 @@ String serverError(AppLocalizations l, Object e) {
       case 'user_already_exists':
       case 'email_exists':
         return l.errTaken;
+      case 'too_many_attempts':
+        return l.errTooManyAttempts;
       case 'email_not_confirmed':
         return l.errEmailNotConfirmed;
     }

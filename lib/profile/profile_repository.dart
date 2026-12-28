@@ -1,10 +1,13 @@
 // Supabase access for the signed-in user's account and profile
 // (FP-01, FP-05, FP-10, FP-11, FP-13, FP-14, FP-15).
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../supabase_config.dart';
 import 'nutrition_calculator.dart';
 import 'profile.dart';
 
@@ -19,8 +22,47 @@ class ProfileRepository {
 
   // ------------------------------------------------------------------ auth
 
-  Future<AuthResponse> signIn(String email, String password) =>
-      _db.auth.signInWithPassword(email: email.trim(), password: password);
+  /// Links in e-mails and the Google sign-in lead back to the app here.
+  static const redirect = 'lv.mytrainer.mytrainer://login';
+
+  /// FP-05. The Edge Function counts failed attempts (FP-08); while it isn't
+  /// deployed the app signs in directly.
+  Future<void> signIn(String email, String password) async {
+    try {
+      final r = await _db.functions.invoke('sign-in',
+          body: {'email': email.trim(), 'password': password}).timeout(const Duration(seconds: 20));
+      await _db.auth.setSession((r.data as Map)['refresh_token'] as String);
+    } on FunctionException catch (e) {
+      final code = e.details is Map ? (e.details as Map)['error'] : null;
+      if (e.status == 404) {
+        await _db.auth.signInWithPassword(email: email.trim(), password: password);
+        return;
+      }
+      throw AuthApiException('', code: code is String ? code : null, statusCode: '${e.status}');
+    }
+  }
+
+  /// FP-06: whether Google sign-in is switched on in the Supabase project.
+  Future<bool> googleEnabled() async {
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 5);
+    try {
+      final request = await client.getUrl(Uri.parse('$supabaseUrl/auth/v1/settings'));
+      request.headers.set('apikey', supabasePublishableKey);
+      final body = await (await request.close()).transform(utf8.decoder).join();
+      return ((jsonDecode(body) as Map)['external'] as Map)['google'] == true;
+    } catch (_) {
+      return false;
+    } finally {
+      client.close();
+    }
+  }
+
+  Future<void> signInWithGoogle() =>
+      _db.auth.signInWithOAuth(OAuthProvider.google, redirectTo: redirect);
+
+  /// After opening the link of FP-10 the user is signed in and sets a password.
+  Future<void> setNewPassword(String password) =>
+      _db.auth.updateUser(UserAttributes(password: password));
 
   /// FP-01. The database trigger creates the profile row with this username.
   Future<AuthResponse> signUp(String email, String password, String username) =>
@@ -28,6 +70,7 @@ class ProfileRepository {
         email: email.trim(),
         password: password,
         data: {'username': username.trim()},
+        emailRedirectTo: redirect,
       );
 
   /// FP-03: username_available() also works before signing in.
@@ -37,7 +80,7 @@ class ProfileRepository {
 
   /// FP-10. Supabase answers the same way whether or not the address exists.
   Future<void> sendPasswordReset(String email) =>
-      _db.auth.resetPasswordForEmail(email.trim());
+      _db.auth.resetPasswordForEmail(email.trim(), redirectTo: redirect);
 
   /// FP-11: checks the current password by signing in with it, then sets the
   /// new one. Throws [AuthException] with code invalid_credentials when the

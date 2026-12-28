@@ -293,7 +293,7 @@ abstract class AppLocalizations {
   /// No description provided for @ageYears.
   ///
   /// In lv, this message translates to:
-  /// **'{years} g.'**
+  /// **'{years} g.'**
   String ageYears(int years);
 
   /// No description provided for @height.
@@ -2071,6 +2071,558 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Pieraksti, ko apēdi! Šodien reģistrētas {done} kcal.'**
   String notifNutritionNoGoal(String done);
+
+  /// No description provided for @tagline.
+  ///
+  /// In lv, this message translates to:
+  /// **'Uzturs un treniņi vienuviet'**
+  String get tagline;
+
+  /// No description provided for @signInGoogle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Turpināt ar Google'**
+  String get signInGoogle;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In lv, this message translates to:
+  /// **'Rādīt paroli'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In lv, this message translates to:
+  /// **'Slēpt paroli'**
+  String get hidePassword;
+
+  /// No description provided for @errTooManyAttempts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pārāk daudz neveiksmīgu mēģinājumu. Mēģiniet vēlreiz pēc 15 minūtēm.'**
+  String get errTooManyAttempts;
+
+  /// No description provided for @newPasswordTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Jauna parole'**
+  String get newPasswordTitle;
+
+  /// No description provided for @privacyAccept.
+  ///
+  /// In lv, this message translates to:
+  /// **'Esmu izlasījis un piekrītu privātuma politikai.'**
+  String get privacyAccept;
+
+  /// No description provided for @privacyRead.
+  ///
+  /// In lv, this message translates to:
+  /// **'Lasīt privātuma politiku'**
+  String get privacyRead;
+
+  /// No description provided for @privacyRequired.
+  ///
+  /// In lv, this message translates to:
+  /// **'Lai izveidotu kontu, jāpiekrīt privātuma politikai.'**
+  String get privacyRequired;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Privātuma politika'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyWhatTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Kādus datus glabājam'**
+  String get privacyWhatTitle;
+
+  /// No description provided for @privacyWhat.
+  ///
+  /// In lv, this message translates to:
+  /// **'E-pasta adresi, lietotājvārdu, dzimumu, dzimšanas datumu, augumu, ķermeņa svaru, aktivitātes līmeni un mērķus, kā arī uztura, ūdens un treniņu ierakstus, ko pats ievadi.'**
+  String get privacyWhat;
+
+  /// No description provided for @privacyWhyTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Kāpēc tie vajadzīgi'**
+  String get privacyWhyTitle;
+
+  /// No description provided for @privacyWhy.
+  ///
+  /// In lv, this message translates to:
+  /// **'Lai aprēķinātu uztura mērķus, svara ieteikumus treniņiem, statistiku un disciplīnas indeksu. Datus neizmantojam reklāmai un nepārdodam.'**
+  String get privacyWhy;
+
+  /// No description provided for @privacyPhotosTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ēdiena fotoattēli'**
+  String get privacyPhotosTitle;
+
+  /// No description provided for @privacyPhotos.
+  ///
+  /// In lv, this message translates to:
+  /// **'Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Serverī fotoattēlus neglabājam.'**
+  String get privacyPhotos;
+
+  /// No description provided for @privacyOthersTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ko redz citi'**
+  String get privacyOthersTitle;
+
+  /// No description provided for @privacyOthers.
+  ///
+  /// In lv, this message translates to:
+  /// **'Rezultātu tabulā citi redz tikai lietotājvārdu un disciplīnas indeksu, un tikai tad, ja esi tam piekritis. Piekrišanu vari atsaukt jebkurā brīdī.'**
+  String get privacyOthers;
+
+  /// No description provided for @privacyWhereTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Kur dati atrodas'**
+  String get privacyWhereTitle;
+
+  /// No description provided for @privacyWhere.
+  ///
+  /// In lv, this message translates to:
+  /// **'Datus glabājam Supabase mākoņa datubāzē un tavā telefonā. Tie tiek pārsūtīti šifrēti. Produktu uzturvērtības iegūstam arī no Open Food Facts; tai nosūtām tikai svītrkodu.'**
+  String get privacyWhere;
+
+  /// No description provided for @privacyRightsTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tavas tiesības'**
+  String get privacyRightsTitle;
+
+  /// No description provided for @privacyRights.
+  ///
+  /// In lv, this message translates to:
+  /// **'Datus vari apskatīt un labot lietotnē. Dzēšot kontu profilā, visi tavi dati no servera tiek izdzēsti uzreiz. Tev ir arī tiesības iesniegt sūdzību Datu valsts inspekcijā.'**
+  String get privacyRights;
+
+  /// No description provided for @goalsPageHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'Iepriekšējo dienu rezultātus vērtē pēc mērķiem, kas toreiz bija spēkā.'**
+  String get goalsPageHint;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Paziņojumi'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Paziņojumu nav. Šeit uzzināsi, vai tavi iesniegtie produkti ir apstiprināti.'**
+  String get notificationsNone;
+
+  /// No description provided for @newCount.
+  ///
+  /// In lv, this message translates to:
+  /// **'{n} jauni'**
+  String newCount(int n);
+
+  /// No description provided for @roleUser.
+  ///
+  /// In lv, this message translates to:
+  /// **'Lietotājs'**
+  String get roleUser;
+
+  /// No description provided for @moderation.
+  ///
+  /// In lv, this message translates to:
+  /// **'Moderācija'**
+  String get moderation;
+
+  /// No description provided for @moderationNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Neviens produkts negaida pārbaudi.'**
+  String get moderationNone;
+
+  /// No description provided for @submittedBy.
+  ///
+  /// In lv, this message translates to:
+  /// **'Iesniedza {name} {date}'**
+  String submittedBy(String name, String date);
+
+  /// No description provided for @deletedUser.
+  ///
+  /// In lv, this message translates to:
+  /// **'dzēsts lietotājs'**
+  String get deletedUser;
+
+  /// No description provided for @warnBarcode.
+  ///
+  /// In lv, this message translates to:
+  /// **'Svītrkods jau ir datubāzē'**
+  String get warnBarcode;
+
+  /// No description provided for @warnDuplicate.
+  ///
+  /// In lv, this message translates to:
+  /// **'Iespējams dublikāts'**
+  String get warnDuplicate;
+
+  /// No description provided for @warnEnergy.
+  ///
+  /// In lv, this message translates to:
+  /// **'Enerģētiskā vērtība neatbilst uzturvielām'**
+  String get warnEnergy;
+
+  /// No description provided for @noWarnings.
+  ///
+  /// In lv, this message translates to:
+  /// **'Brīdinājumu nav'**
+  String get noWarnings;
+
+  /// No description provided for @approve.
+  ///
+  /// In lv, this message translates to:
+  /// **'Apstiprināt'**
+  String get approve;
+
+  /// No description provided for @reject.
+  ///
+  /// In lv, this message translates to:
+  /// **'Noraidīt'**
+  String get reject;
+
+  /// No description provided for @rejectionReason.
+  ///
+  /// In lv, this message translates to:
+  /// **'Noraidīšanas iemesls'**
+  String get rejectionReason;
+
+  /// No description provided for @productApproved.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produkts apstiprināts.'**
+  String get productApproved;
+
+  /// No description provided for @productRejected.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produkts noraidīts.'**
+  String get productRejected;
+
+  /// No description provided for @errBarcodeExists.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produkts ar šo svītrkodu jau ir datubāzē.'**
+  String get errBarcodeExists;
+
+  /// No description provided for @approvedProducts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Apstiprinātie produkti'**
+  String get approvedProducts;
+
+  /// No description provided for @pendingProducts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Gaida pārbaudi'**
+  String get pendingProducts;
+
+  /// No description provided for @deleteProduct.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzēst produktu'**
+  String get deleteProduct;
+
+  /// No description provided for @deleteProductConfirm.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vai dzēst šo produktu no datubāzes? Ieraksti lietotāju dienasgrāmatās saglabāsies.'**
+  String get deleteProductConfirm;
+
+  /// No description provided for @administration.
+  ///
+  /// In lv, this message translates to:
+  /// **'Administrēšana'**
+  String get administration;
+
+  /// No description provided for @users.
+  ///
+  /// In lv, this message translates to:
+  /// **'Lietotāji'**
+  String get users;
+
+  /// No description provided for @searchUsers.
+  ///
+  /// In lv, this message translates to:
+  /// **'E-pasts vai lietotājvārds'**
+  String get searchUsers;
+
+  /// No description provided for @usersNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Neviens lietotājs neatbilst meklējumam.'**
+  String get usersNone;
+
+  /// No description provided for @role.
+  ///
+  /// In lv, this message translates to:
+  /// **'Loma'**
+  String get role;
+
+  /// No description provided for @status.
+  ///
+  /// In lv, this message translates to:
+  /// **'Statuss'**
+  String get status;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In lv, this message translates to:
+  /// **'Aktīvs'**
+  String get statusActive;
+
+  /// No description provided for @statusBlocked.
+  ///
+  /// In lv, this message translates to:
+  /// **'Bloķēts'**
+  String get statusBlocked;
+
+  /// No description provided for @registeredOn.
+  ///
+  /// In lv, this message translates to:
+  /// **'Reģistrēts {date}'**
+  String registeredOn(String date);
+
+  /// No description provided for @block.
+  ///
+  /// In lv, this message translates to:
+  /// **'Bloķēt kontu'**
+  String get block;
+
+  /// No description provided for @unblock.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atbloķēt kontu'**
+  String get unblock;
+
+  /// No description provided for @blockReason.
+  ///
+  /// In lv, this message translates to:
+  /// **'Bloķēšanas iemesls'**
+  String get blockReason;
+
+  /// No description provided for @blockReasonHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šo tekstu redzēs bloķētais lietotājs.'**
+  String get blockReasonHint;
+
+  /// No description provided for @deleteUser.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzēst lietotāju'**
+  String get deleteUser;
+
+  /// No description provided for @deleteUserConfirm.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vai dzēst lietotāju {name} un visus konta datus? Šo darbību nevar atsaukt.'**
+  String deleteUserConfirm(String name);
+
+  /// No description provided for @errOwnRole.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nevar noņemt administratora lomu pašam sev.'**
+  String get errOwnRole;
+
+  /// No description provided for @errExerciseUsed.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vingrinājums ir iekļauts treniņu programmās, tāpēc to nevar dzēst.'**
+  String get errExerciseUsed;
+
+  /// No description provided for @errNameTaken.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šāds nosaukums jau ir izmantots.'**
+  String get errNameTaken;
+
+  /// No description provided for @newProgram.
+  ///
+  /// In lv, this message translates to:
+  /// **'Jauna programma'**
+  String get newProgram;
+
+  /// No description provided for @editProgram.
+  ///
+  /// In lv, this message translates to:
+  /// **'Labot programmu'**
+  String get editProgram;
+
+  /// No description provided for @programName.
+  ///
+  /// In lv, this message translates to:
+  /// **'Programmas nosaukums'**
+  String get programName;
+
+  /// No description provided for @programDescription.
+  ///
+  /// In lv, this message translates to:
+  /// **'Apraksts'**
+  String get programDescription;
+
+  /// No description provided for @programMinutes.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ilgums, min'**
+  String get programMinutes;
+
+  /// No description provided for @difficulty.
+  ///
+  /// In lv, this message translates to:
+  /// **'Grūtības līmenis'**
+  String get difficulty;
+
+  /// No description provided for @programExercises.
+  ///
+  /// In lv, this message translates to:
+  /// **'Programmas vingrinājumi'**
+  String get programExercises;
+
+  /// No description provided for @ruleProgramExercises.
+  ///
+  /// In lv, this message translates to:
+  /// **'programmā jābūt no 1 līdz 15 vingrinājumiem'**
+  String get ruleProgramExercises;
+
+  /// No description provided for @ruleRepsRange.
+  ///
+  /// In lv, this message translates to:
+  /// **'mazākais atkārtojumu skaits nevar pārsniegt lielāko'**
+  String get ruleRepsRange;
+
+  /// No description provided for @setsCount.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piegājieni'**
+  String get setsCount;
+
+  /// No description provided for @repsFrom.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atk. no'**
+  String get repsFrom;
+
+  /// No description provided for @repsTo.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atk. līdz'**
+  String get repsTo;
+
+  /// No description provided for @deleteProgram.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzēst programmu'**
+  String get deleteProgram;
+
+  /// No description provided for @deleteProgramConfirm.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vai dzēst šo programmu? Pabeigtie treniņi saglabāsies.'**
+  String get deleteProgramConfirm;
+
+  /// No description provided for @newExercise.
+  ///
+  /// In lv, this message translates to:
+  /// **'Jauns vingrinājums'**
+  String get newExercise;
+
+  /// No description provided for @editExercise.
+  ///
+  /// In lv, this message translates to:
+  /// **'Labot vingrinājumu'**
+  String get editExercise;
+
+  /// No description provided for @exerciseName.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vingrinājuma nosaukums'**
+  String get exerciseName;
+
+  /// No description provided for @muscleGroup.
+  ///
+  /// In lv, this message translates to:
+  /// **'Galvenā muskuļu grupa'**
+  String get muscleGroup;
+
+  /// No description provided for @exerciseType.
+  ///
+  /// In lv, this message translates to:
+  /// **'Veids'**
+  String get exerciseType;
+
+  /// No description provided for @weightStep.
+  ///
+  /// In lv, this message translates to:
+  /// **'Svara palielinājuma solis, kg'**
+  String get weightStep;
+
+  /// No description provided for @deleteExercise.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzēst vingrinājumu'**
+  String get deleteExercise;
+
+  /// No description provided for @deleteExerciseConfirm.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vai dzēst šo vingrinājumu?'**
+  String get deleteExerciseConfirm;
+
+  /// No description provided for @aiLimit.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ēdiena atpazīšanas dienas limits'**
+  String get aiLimit;
+
+  /// No description provided for @aiLimitHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pieprasījumi vienam lietotājam dienā. 0 izslēdz funkciju.'**
+  String get aiLimitHint;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pārvietot augstāk'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pārvietot zemāk'**
+  String get moveDown;
+
+  /// No description provided for @version.
+  ///
+  /// In lv, this message translates to:
+  /// **'MyTrainer {v}'**
+  String version(String v);
+
+  /// No description provided for @errExerciseInWorkouts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vingrinājums ir lietotāju pabeigtajos treniņos, tāpēc to nevar dzēst.'**
+  String get errExerciseInWorkouts;
+
+  /// No description provided for @privacyAgree.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piekrītu'**
+  String get privacyAgree;
 }
 
 class _AppLocalizationsDelegate

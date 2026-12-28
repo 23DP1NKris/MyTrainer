@@ -1120,4 +1120,307 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifNutritionNoGoal(String done) {
     return 'Log what you ate! $done kcal so far today.';
   }
+
+  @override
+  String get tagline => 'Nutrition and training in one place';
+
+  @override
+  String get signInGoogle => 'Continue with Google';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get errTooManyAttempts =>
+      'Too many failed attempts. Try again in 15 minutes.';
+
+  @override
+  String get newPasswordTitle => 'New password';
+
+  @override
+  String get privacyAccept => 'I have read and accept the privacy policy.';
+
+  @override
+  String get privacyRead => 'Read the privacy policy';
+
+  @override
+  String get privacyRequired =>
+      'To create an account you must accept the privacy policy.';
+
+  @override
+  String get privacyTitle => 'Privacy policy';
+
+  @override
+  String get privacyWhatTitle => 'What we store';
+
+  @override
+  String get privacyWhat =>
+      'Your email address, username, gender, birth date, height, body weight, activity level and goals, and the food, water and workout entries you add yourself.';
+
+  @override
+  String get privacyWhyTitle => 'Why we need it';
+
+  @override
+  String get privacyWhy =>
+      'To calculate your nutrition goals, weight suggestions for workouts, statistics and discipline index. We don\'t use the data for advertising and don\'t sell it.';
+
+  @override
+  String get privacyPhotosTitle => 'Food photos';
+
+  @override
+  String get privacyPhotos =>
+      'A photo goes to the AI service only when you take or choose one. Before sending we remove its location and other metadata. We don\'t keep photos on the server.';
+
+  @override
+  String get privacyOthersTitle => 'What others see';
+
+  @override
+  String get privacyOthers =>
+      'On the leaderboard others see only your username and discipline index, and only if you agreed to it. You can withdraw at any time.';
+
+  @override
+  String get privacyWhereTitle => 'Where the data is';
+
+  @override
+  String get privacyWhere =>
+      'The data is stored in the Supabase cloud database and on your phone. It is encrypted in transit. We also get product data from Open Food Facts and send it only the barcode.';
+
+  @override
+  String get privacyRightsTitle => 'Your rights';
+
+  @override
+  String get privacyRights =>
+      'You can view and correct your data in the app. When you delete your account in the profile, all your data is removed from the server at once. You also have the right to complain to the Data State Inspectorate of Latvia.';
+
+  @override
+  String get goalsPageHint =>
+      'Past days are judged by the goals that applied then.';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsNone =>
+      'No notifications. You\'ll see here whether your submitted products were approved.';
+
+  @override
+  String newCount(int n) {
+    return '$n new';
+  }
+
+  @override
+  String get roleUser => 'User';
+
+  @override
+  String get moderation => 'Moderation';
+
+  @override
+  String get moderationNone => 'No products are waiting for review.';
+
+  @override
+  String submittedBy(String name, String date) {
+    return 'Submitted by $name on $date';
+  }
+
+  @override
+  String get deletedUser => 'deleted user';
+
+  @override
+  String get warnBarcode => 'Barcode is already in the database';
+
+  @override
+  String get warnDuplicate => 'Possible duplicate';
+
+  @override
+  String get warnEnergy => 'Energy doesn\'t match the nutrients';
+
+  @override
+  String get noWarnings => 'No warnings';
+
+  @override
+  String get approve => 'Approve';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get rejectionReason => 'Reason for rejection';
+
+  @override
+  String get productApproved => 'Product approved.';
+
+  @override
+  String get productRejected => 'Product rejected.';
+
+  @override
+  String get errBarcodeExists =>
+      'A product with this barcode is already in the database.';
+
+  @override
+  String get approvedProducts => 'Approved products';
+
+  @override
+  String get pendingProducts => 'Waiting for review';
+
+  @override
+  String get deleteProduct => 'Delete product';
+
+  @override
+  String get deleteProductConfirm =>
+      'Delete this product from the database? Entries in users\' diaries will stay.';
+
+  @override
+  String get administration => 'Administration';
+
+  @override
+  String get users => 'Users';
+
+  @override
+  String get searchUsers => 'Email or username';
+
+  @override
+  String get usersNone => 'No users match the search.';
+
+  @override
+  String get role => 'Role';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get statusBlocked => 'Blocked';
+
+  @override
+  String registeredOn(String date) {
+    return 'Registered $date';
+  }
+
+  @override
+  String get block => 'Block account';
+
+  @override
+  String get unblock => 'Unblock account';
+
+  @override
+  String get blockReason => 'Reason for blocking';
+
+  @override
+  String get blockReasonHint => 'The blocked user will see this text.';
+
+  @override
+  String get deleteUser => 'Delete user';
+
+  @override
+  String deleteUserConfirm(String name) {
+    return 'Delete user $name and all the account’s data? This can’t be undone.';
+  }
+
+  @override
+  String get errOwnRole => 'You can\'t remove your own administrator role.';
+
+  @override
+  String get errExerciseUsed =>
+      'The exercise is part of workout programs, so it can\'t be deleted.';
+
+  @override
+  String get errNameTaken => 'This name is already in use.';
+
+  @override
+  String get newProgram => 'New program';
+
+  @override
+  String get editProgram => 'Edit program';
+
+  @override
+  String get programName => 'Program name';
+
+  @override
+  String get programDescription => 'Description';
+
+  @override
+  String get programMinutes => 'Duration, min';
+
+  @override
+  String get difficulty => 'Difficulty';
+
+  @override
+  String get programExercises => 'Program exercises';
+
+  @override
+  String get ruleProgramExercises => 'a program needs 1 to 15 exercises';
+
+  @override
+  String get ruleRepsRange =>
+      'the lowest number of reps can\'t exceed the highest';
+
+  @override
+  String get setsCount => 'Sets';
+
+  @override
+  String get repsFrom => 'Reps from';
+
+  @override
+  String get repsTo => 'Reps to';
+
+  @override
+  String get deleteProgram => 'Delete program';
+
+  @override
+  String get deleteProgramConfirm =>
+      'Delete this program? Finished workouts will stay.';
+
+  @override
+  String get newExercise => 'New exercise';
+
+  @override
+  String get editExercise => 'Edit exercise';
+
+  @override
+  String get exerciseName => 'Exercise name';
+
+  @override
+  String get muscleGroup => 'Main muscle group';
+
+  @override
+  String get exerciseType => 'Type';
+
+  @override
+  String get weightStep => 'Weight increase step, kg';
+
+  @override
+  String get deleteExercise => 'Delete exercise';
+
+  @override
+  String get deleteExerciseConfirm => 'Delete this exercise?';
+
+  @override
+  String get aiLimit => 'Daily limit for food recognition';
+
+  @override
+  String get aiLimitHint =>
+      'Requests per user per day. 0 turns the feature off.';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
+
+  @override
+  String version(String v) {
+    return 'MyTrainer $v';
+  }
+
+  @override
+  String get errExerciseInWorkouts =>
+      'The exercise is part of users\' finished workouts, so it can\'t be deleted.';
+
+  @override
+  String get privacyAgree => 'I agree';
 }

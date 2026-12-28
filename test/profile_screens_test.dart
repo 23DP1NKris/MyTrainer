@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mytrainer/l10n/app_localizations.dart';
+import 'package:mytrainer/data/app_data.dart';
 import 'package:mytrainer/profile/profile.dart';
 import 'package:mytrainer/profile/profile_controller.dart';
 import 'package:mytrainer/profile/profile_form_page.dart';
 import 'package:mytrainer/profile/profile_page.dart';
 import 'package:mytrainer/profile/profile_repository.dart';
+
+import 'support/sample.dart';
 
 // The screens are only rendered here; no call reaches Supabase.
 ProfileController _controller(ProfileData data) =>
@@ -17,17 +18,9 @@ void _tallScreen(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
-Widget _app(Widget child, String lang) => MaterialApp(
-      locale: Locale(lang),
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: child,
-    );
+late AppData _data;
+
+Widget _app(Widget child, String lang) => app(Scaffold(body: child), _data, lang: lang);
 
 final _complete = ProfileData(
   email: 'anna@example.com',
@@ -47,6 +40,8 @@ final _complete = ProfileData(
 );
 
 void main() {
+  setUp(() async => _data = await emptyData());
+
   testWidgets('profile page shows the data in Latvian', (tester) async {
     _tallScreen(tester);
     await tester.pumpWidget(_app(ProfilePage(controller: _controller(_complete)), 'lv'));
@@ -55,7 +50,7 @@ void main() {
     expect(find.text('Sieviete'), findsOneWidget);
     expect(find.text('62,5 kg'), findsOneWidget);
     expect(find.text('Samazināt svaru'), findsOneWidget);
-    expect(find.text('1800 kcal'), findsOneWidget);
+    expect(find.text('1\u00a0800 kcal'), findsOneWidget);
   });
 
   testWidgets('profile page shows the data in English', (tester) async {

@@ -1,0 +1,12 @@
+project_id = "mytrainer"
+
+# The functions check the user's session themselves (see _shared/server.ts):
+# the gateway's own check doesn't support the new API keys.
+[functions.recognize-food]
+verify_jwt = false
+
+[functions.lookup-barcode]
+verify_jwt = false
+
+[functions.sign-in]
+verify_jwt = false

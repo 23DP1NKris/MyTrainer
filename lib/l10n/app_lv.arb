@@ -32,7 +32,7 @@
   "genderMale": "Vīrietis",
   "genderFemale": "Sieviete",
   "birthDate": "Dzimšanas datums",
-  "ageYears": "{years} g.",
+  "ageYears": "{years} g.",
   "@ageYears": {
     "placeholders": {
       "years": {
@@ -633,5 +633,135 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tagline": "Uzturs un treniņi vienuviet",
+  "signInGoogle": "Turpināt ar Google",
+  "showPassword": "Rādīt paroli",
+  "hidePassword": "Slēpt paroli",
+  "errTooManyAttempts": "Pārāk daudz neveiksmīgu mēģinājumu. Mēģiniet vēlreiz pēc 15 minūtēm.",
+  "newPasswordTitle": "Jauna parole",
+  "privacyAccept": "Esmu izlasījis un piekrītu privātuma politikai.",
+  "privacyRead": "Lasīt privātuma politiku",
+  "privacyRequired": "Lai izveidotu kontu, jāpiekrīt privātuma politikai.",
+  "privacyTitle": "Privātuma politika",
+  "privacyWhatTitle": "Kādus datus glabājam",
+  "privacyWhat": "E-pasta adresi, lietotājvārdu, dzimumu, dzimšanas datumu, augumu, ķermeņa svaru, aktivitātes līmeni un mērķus, kā arī uztura, ūdens un treniņu ierakstus, ko pats ievadi.",
+  "privacyWhyTitle": "Kāpēc tie vajadzīgi",
+  "privacyWhy": "Lai aprēķinātu uztura mērķus, svara ieteikumus treniņiem, statistiku un disciplīnas indeksu. Datus neizmantojam reklāmai un nepārdodam.",
+  "privacyPhotosTitle": "Ēdiena fotoattēli",
+  "privacyPhotos": "Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Serverī fotoattēlus neglabājam.",
+  "privacyOthersTitle": "Ko redz citi",
+  "privacyOthers": "Rezultātu tabulā citi redz tikai lietotājvārdu un disciplīnas indeksu, un tikai tad, ja esi tam piekritis. Piekrišanu vari atsaukt jebkurā brīdī.",
+  "privacyWhereTitle": "Kur dati atrodas",
+  "privacyWhere": "Datus glabājam Supabase mākoņa datubāzē un tavā telefonā. Tie tiek pārsūtīti šifrēti. Produktu uzturvērtības iegūstam arī no Open Food Facts; tai nosūtām tikai svītrkodu.",
+  "privacyRightsTitle": "Tavas tiesības",
+  "privacyRights": "Datus vari apskatīt un labot lietotnē. Dzēšot kontu profilā, visi tavi dati no servera tiek izdzēsti uzreiz. Tev ir arī tiesības iesniegt sūdzību Datu valsts inspekcijā.",
+  "goalsPageHint": "Iepriekšējo dienu rezultātus vērtē pēc mērķiem, kas toreiz bija spēkā.",
+  "notificationsTitle": "Paziņojumi",
+  "notificationsNone": "Paziņojumu nav. Šeit uzzināsi, vai tavi iesniegtie produkti ir apstiprināti.",
+  "newCount": "{n} jauni",
+  "@newCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "roleUser": "Lietotājs",
+  "moderation": "Moderācija",
+  "moderationNone": "Neviens produkts negaida pārbaudi.",
+  "submittedBy": "Iesniedza {name} {date}",
+  "@submittedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deletedUser": "dzēsts lietotājs",
+  "warnBarcode": "Svītrkods jau ir datubāzē",
+  "warnDuplicate": "Iespējams dublikāts",
+  "warnEnergy": "Enerģētiskā vērtība neatbilst uzturvielām",
+  "noWarnings": "Brīdinājumu nav",
+  "approve": "Apstiprināt",
+  "reject": "Noraidīt",
+  "rejectionReason": "Noraidīšanas iemesls",
+  "productApproved": "Produkts apstiprināts.",
+  "productRejected": "Produkts noraidīts.",
+  "errBarcodeExists": "Produkts ar šo svītrkodu jau ir datubāzē.",
+  "approvedProducts": "Apstiprinātie produkti",
+  "pendingProducts": "Gaida pārbaudi",
+  "deleteProduct": "Dzēst produktu",
+  "deleteProductConfirm": "Vai dzēst šo produktu no datubāzes? Ieraksti lietotāju dienasgrāmatās saglabāsies.",
+  "administration": "Administrēšana",
+  "users": "Lietotāji",
+  "searchUsers": "E-pasts vai lietotājvārds",
+  "usersNone": "Neviens lietotājs neatbilst meklējumam.",
+  "role": "Loma",
+  "status": "Statuss",
+  "statusActive": "Aktīvs",
+  "statusBlocked": "Bloķēts",
+  "registeredOn": "Reģistrēts {date}",
+  "@registeredOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "block": "Bloķēt kontu",
+  "unblock": "Atbloķēt kontu",
+  "blockReason": "Bloķēšanas iemesls",
+  "blockReasonHint": "Šo tekstu redzēs bloķētais lietotājs.",
+  "deleteUser": "Dzēst lietotāju",
+  "deleteUserConfirm": "Vai dzēst lietotāju {name} un visus konta datus? Šo darbību nevar atsaukt.",
+  "@deleteUserConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "errOwnRole": "Nevar noņemt administratora lomu pašam sev.",
+  "errExerciseUsed": "Vingrinājums ir iekļauts treniņu programmās, tāpēc to nevar dzēst.",
+  "errNameTaken": "Šāds nosaukums jau ir izmantots.",
+  "newProgram": "Jauna programma",
+  "editProgram": "Labot programmu",
+  "programName": "Programmas nosaukums",
+  "programDescription": "Apraksts",
+  "programMinutes": "Ilgums, min",
+  "difficulty": "Grūtības līmenis",
+  "programExercises": "Programmas vingrinājumi",
+  "ruleProgramExercises": "programmā jābūt no 1 līdz 15 vingrinājumiem",
+  "ruleRepsRange": "mazākais atkārtojumu skaits nevar pārsniegt lielāko",
+  "setsCount": "Piegājieni",
+  "repsFrom": "Atk. no",
+  "repsTo": "Atk. līdz",
+  "deleteProgram": "Dzēst programmu",
+  "deleteProgramConfirm": "Vai dzēst šo programmu? Pabeigtie treniņi saglabāsies.",
+  "newExercise": "Jauns vingrinājums",
+  "editExercise": "Labot vingrinājumu",
+  "exerciseName": "Vingrinājuma nosaukums",
+  "muscleGroup": "Galvenā muskuļu grupa",
+  "exerciseType": "Veids",
+  "weightStep": "Svara palielinājuma solis, kg",
+  "deleteExercise": "Dzēst vingrinājumu",
+  "deleteExerciseConfirm": "Vai dzēst šo vingrinājumu?",
+  "aiLimit": "Ēdiena atpazīšanas dienas limits",
+  "aiLimitHint": "Pieprasījumi vienam lietotājam dienā. 0 izslēdz funkciju.",
+  "moveUp": "Pārvietot augstāk",
+  "moveDown": "Pārvietot zemāk",
+  "version": "MyTrainer {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "errExerciseInWorkouts": "Vingrinājums ir lietotāju pabeigtajos treniņos, tāpēc to nevar dzēst.",
+  "privacyAgree": "Piekrītu"
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../common/language_menu.dart';
 import '../common/messages.dart';
+import '../profile/privacy_page.dart';
 import '../profile/profile_repository.dart';
 import '../profile/validators.dart';
 
@@ -23,6 +24,8 @@ class _RegisterPageState extends State<RegisterPage> {
   final _username = TextEditingController();
   bool _busy = false;
   bool _showPassword = false;
+  bool _privacy = false;
+  bool _submitted = false;
   String? _error;
 
   @override
@@ -35,7 +38,8 @@ class _RegisterPageState extends State<RegisterPage> {
   }
 
   Future<void> _register() async {
-    if (!_form.currentState!.validate()) return;
+    setState(() => _submitted = true);
+    if (!_form.currentState!.validate() || !_privacy) return;
     final l = context.l10n;
     final navigator = Navigator.of(context);
     setState(() {
@@ -110,6 +114,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     labelText: l.password,
                     errorMaxLines: 3,
                     suffixIcon: IconButton(
+                      tooltip: _showPassword ? l.hidePassword : l.showPassword,
                       icon: Icon(_showPassword ? Icons.visibility_off : Icons.visibility),
                       onPressed: () => setState(() => _showPassword = !_showPassword),
                     ),
@@ -128,7 +133,13 @@ class _RegisterPageState extends State<RegisterPage> {
                   validator: (v) =>
                       fieldError(l, l.passwordRepeat, checkPasswordRepeat(v ?? '', _password.text)),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 12),
+                PrivacyCheck(
+                  value: _privacy,
+                  error: _submitted && !_privacy,
+                  onChanged: (v) => setState(() => _privacy = v),
+                ),
+                const SizedBox(height: 16),
                 if (_error != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),

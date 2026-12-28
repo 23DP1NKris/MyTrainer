@@ -1,0 +1,172 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mytrainer/data/app_data.dart';
+import 'package:mytrainer/data/tables.dart';
+import 'package:mytrainer/nutrition/nutrition.dart';
+import 'package:mytrainer/progress/leaderboard.dart';
+import 'package:mytrainer/progress/progress.dart';
+import 'package:mytrainer/progress/progress_page.dart';
+import 'package:mytrainer/progress/trend_chart.dart';
+
+import 'support/render.dart';
+import 'support/sample.dart';
+
+class _Offline extends LeaderboardRepository {
+  @override
+  Future<void> refresh(AppData data, int days) => throw Exception('offline');
+}
+
+class _Online extends LeaderboardRepository {
+  @override
+  Future<void> refresh(AppData data, int days) async {}
+}
+
+Future<void> addBoard(AppData d) => d.setSetting(
+    'leaderboard_7',
+    jsonEncode({
+      'date': '2026-12-17',
+      'own': {'nutrition_pct': 71.4, 'training_pct': 75, 'water_pct': 57.1},
+      'rows': [
+        for (final (i, (n, v, c)) in const [
+          ('janis_sporto', 94, 3),
+          ('ligita.k', 91, 0),
+          ('ROBERTS_90', 88, -2),
+          ('kaspars.fit', 80, 5),
+          ('marta', 76, null),
+          ('anna.b', 70, 4),
+          ('edgars', 61, -1)
+        ].indexed)
+          {'rank': i + 1, 'username': n, 'value': v, 'change': c, 'is_me': n == 'anna.b'}
+      ],
+    }));
+
+/// Thirteen weeks of workouts and weights on top of the nutrition sample.
+Future<AppData> progressData() async {
+  final d = await sampleData();
+  await addCatalog(d);
+  for (var i = 88; i >= 0; i -= 4) {
+    await d.saveWeight(82.4 + i * 0.03 + (i % 3) * 0.2, addDays(d.today, -i));
+  }
+  var n = 0;
+  for (var i = 86; i >= 1; i -= 3) {
+    final at = addDays(d.today, -i).add(const Duration(hours: 18)).toUtc();
+    final id = 'w$i';
+    await d.put(T.workouts, [
+      {
+        'id': id,
+        'program_id': 'p1',
+        'started_at': at.toIso8601String(),
+        'ended_at': at.add(const Duration(hours: 1)).toIso8601String(),
+        'notes': null,
+      }
+    ]);
+    await d.put(T.sets, [
+      for (var s = 1; s <= 6; s++)
+        {
+          'id': '$id-$s',
+          'workout_id': id,
+          'exercise_id': s <= 3 ? 'bench' : 'row',
+          'set_number': s,
+          'weight_kg': 50 + (n ~/ 4) * 2.5,
+          'reps': 8 + n % 3,
+          'rpe': 8,
+          'completed': true,
+        }
+    ]);
+    n++;
+  }
+  await addBoard(d);
+  return d;
+}
+
+void main() {
+  setUpAll(loadFonts);
+
+  test('nice steps', () {
+    expect(niceStep(3), 1);
+    expect(niceStep(7000), 2500);
+    expect(niceStep(1.5), 0.5);
+  });
+
+  test('a second weight on the same day replaces the first (FP-46)', () async {
+    final d = await emptyData();
+    await d.saveWeight(84.1, d.today);
+    final id = d.rows(T.weight).single['id'];
+    await d.saveWeight(83.9, d.today);
+    expect(d.allWeights().single.$2, 83.9);
+    await d.delete(T.weight, d.rows(T.weight).single['measured_on'] as String);
+    await d.saveWeight(83.5, d.today);
+    expect(d.rows(T.weight).single['id'], id);
+  });
+
+  test('average and days on target (IZ-04)', () async {
+    final d = await emptyData();
+    await d.put(T.goals, [
+      {'id': 'g', 'valid_from': '2026-01-01', 'kcal': 2000, 'protein_g': 1, 'carbs_g': 1, 'fat_g': 1, 'water_ml': 2000}
+    ]);
+    Future<void> eat(double kcal, int daysAgo) => d.saveEstimate(
+        name: 'x',
+        grams: 100,
+        nutrients: Nutrients(kcal, 0, 0, 0),
+        meal: Meal.lunch,
+        day: addDays(d.today, -daysAgo));
+    await eat(1000, 0);
+    await eat(800, 0); // 1800 is exactly −10 %
+    await eat(2200, 1); // +10 %
+    await eat(2201, 2);
+    await eat(5000, 7); // outside 7 days
+    final s = d.nutritionStats(StatPeriod.week);
+    expect(s.loggedDays, 3);
+    expect(s.onTarget, 2);
+    expect(s.average.kcal, closeTo(2067, 0.1));
+  });
+
+  test('weekly volume and 1RM by day', () async {
+    final d = await progressData();
+    final v = d.weeklyVolume(StatPeriod.month);
+    expect(v.length, anyOf(5, 6));
+    expect(v.every((w) => w.$1.weekday == 1), isTrue);
+    final m = d.oneRepMaxes('bench', StatPeriod.quarter);
+    expect(m.first.$2, closeTo(50 * (1 + 8 / 30), 0.01));
+    expect(m.length, 29);
+    expect(d.trainedExercises().map((e) => e.id), ['bench', 'row']);
+  });
+
+  testWidgets('statistics screen', (tester) async {
+    final d = await progressData();
+    await show(tester, 'progress_lv',
+        app(Scaffold(body: ProgressPage(repository: _Online())), d),
+        size: const Size(392, 1900));
+    expect(find.byType(TrendChart), findsNWidgets(3));
+    await tester.tapAt(tester.getCenter(find.byType(TrendChart).first));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('statistics fit 360 dp with a 130 % font, dark', (tester) async {
+    final d = await progressData();
+    await show(tester, 'progress_360_130_dark',
+        app(Scaffold(body: ProgressPage(repository: _Online())), d, brightness: Brightness.dark),
+        size: const Size(360, 2300), textScale: 1.3);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('no data: explains instead of drawing', (tester) async {
+    final d = await emptyData();
+    await show(tester, 'progress_empty',
+        app(Scaffold(body: ProgressPage(repository: _Online())), d),
+        size: const Size(392, 1300));
+    expect(find.text('Nepietiek datu diagrammas attēlošanai'), findsNWidgets(3));
+  });
+
+  testWidgets('offline leaderboard shows the saved table and its date', (tester) async {
+    final d = await progressData();
+    await show(tester, 'leaderboard_lv',
+        app(Scaffold(body: ProgressPage(repository: _Offline(), table: true)), d),
+        size: const Size(392, 1100));
+    expect(find.textContaining('interneta savienojums'), findsOneWidget);
+    expect(find.textContaining('17.12.2026'), findsOneWidget);
+  });
+}

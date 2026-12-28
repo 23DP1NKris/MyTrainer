@@ -56,6 +56,8 @@ class AppData extends ChangeNotifier {
     return r == null || r['deleted_at'] != null ? null : r;
   }
 
+  Rec? rowIncludingDeleted(String table, String key) => _tables[table]?[key];
+
   bool get hasUnsent => _dirty.values.any((s) => s.isNotEmpty);
 
   // ---------------------------------------------------------------- writing

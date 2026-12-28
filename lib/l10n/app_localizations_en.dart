@@ -252,17 +252,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordChanged => 'Password changed.';
 
   @override
-  String homeGreeting(String username) {
-    return 'Hi, $username!';
-  }
-
-  @override
-  String get homeTodayGoals => 'Your daily goals';
-
-  @override
-  String get dbDemo => 'Database demo';
-
-  @override
   String errField(String field, String rule) {
     return 'The field “$field” is filled in incorrectly: $rule.';
   }
@@ -930,5 +919,205 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String setsDoneOf(int done, int total) {
     return '$done / $total';
+  }
+
+  @override
+  String get statistics => 'Statistics';
+
+  @override
+  String get leaderboard => 'Leaderboard';
+
+  @override
+  String get disciplineIndex => 'Discipline index';
+
+  @override
+  String get indexNutrition => 'Nutrition';
+
+  @override
+  String get indexTraining => 'Training';
+
+  @override
+  String get indexWater => 'Water';
+
+  @override
+  String get indexPeriod7 => 'Last 7 days';
+
+  @override
+  String get indexPeriod30 => 'Last 30 days';
+
+  @override
+  String get indexSoon =>
+      'Your index will be calculated once you have logged data on at least 3 days.';
+
+  @override
+  String get indexExplained =>
+      '40% nutrition, 40% training, 20% water. Calculated every night.';
+
+  @override
+  String get indexNoChange => 'no change';
+
+  @override
+  String percentValue(int n) {
+    return '$n%';
+  }
+
+  @override
+  String get period7 => '7 days';
+
+  @override
+  String get period30 => '30 days';
+
+  @override
+  String get period90 => '90 days';
+
+  @override
+  String get period12m => '12 months';
+
+  @override
+  String get notEnoughData => 'Not enough data to draw a chart';
+
+  @override
+  String get enterWeight => 'Log weight';
+
+  @override
+  String get weightHistory => 'Weight entries';
+
+  @override
+  String get weightNone => 'No weight logged yet.';
+
+  @override
+  String get weeklyVolume => 'Training volume by week';
+
+  @override
+  String weekOf(String date) {
+    return 'Week of $date';
+  }
+
+  @override
+  String get oneRepMax => 'Estimated one-rep max (1RM)';
+
+  @override
+  String get exercise => 'Exercise';
+
+  @override
+  String get averagePerDay => 'Daily average';
+
+  @override
+  String goalReachedDays(int n, int total) {
+    return 'On target $n of $total days';
+  }
+
+  @override
+  String get averageNone => 'No food logged in this period.';
+
+  @override
+  String get averageOverDays =>
+      'The average covers only days with logged food.';
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get leaderboardEmpty => 'Nobody is on the leaderboard yet.';
+
+  @override
+  String savedTable(String date) {
+    return 'Saved table, $date';
+  }
+
+  @override
+  String calculatedOn(String date) {
+    return 'Calculated $date';
+  }
+
+  @override
+  String get notListed => 'You see your index, but others don\'t.';
+
+  @override
+  String get reminders => 'Reminders';
+
+  @override
+  String get newReminder => 'New reminder';
+
+  @override
+  String get editReminder => 'Edit reminder';
+
+  @override
+  String get remindersNone =>
+      'No reminders yet. They also work offline and stay quiet once you reach the goal.';
+
+  @override
+  String get remindersFull => 'You can have at most 10 reminders.';
+
+  @override
+  String get reminderType => 'Type';
+
+  @override
+  String get remWorkout => 'Workout';
+
+  @override
+  String get remNutrition => 'Food logging';
+
+  @override
+  String get remWater => 'Water';
+
+  @override
+  String get reminderTime => 'Time';
+
+  @override
+  String get reminderFirstTime => 'First reminder';
+
+  @override
+  String get weekdays => 'Days of the week';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get interval => 'Repeat until 22:00 every';
+
+  @override
+  String hoursShort(int n) {
+    return '$n h';
+  }
+
+  @override
+  String everyHours(int n) {
+    return 'every $n h';
+  }
+
+  @override
+  String get ruleWeekday => 'choose at least one day';
+
+  @override
+  String get deleteReminder => 'Delete reminder';
+
+  @override
+  String get msgNotificationsOff =>
+      'Notifications are off. Allow them in the device settings to get reminders.';
+
+  @override
+  String notifWater(String done, String goal) {
+    return 'Time for some water! $done of $goal ml so far today.';
+  }
+
+  @override
+  String notifWaterNoGoal(String done) {
+    return 'Time for some water! $done ml so far today.';
+  }
+
+  @override
+  String notifWorkout(int done, int plan) {
+    return 'Time to train! $done of $plan workouts done this week.';
+  }
+
+  @override
+  String notifNutrition(String done, String goal) {
+    return 'Log what you ate! $done of $goal kcal so far today.';
+  }
+
+  @override
+  String notifNutritionNoGoal(String done) {
+    return 'Log what you ate! $done kcal so far today.';
   }
 }

@@ -104,16 +104,6 @@
   "profileSaved": "Profils saglabāts.",
   "profileSavedGoalsUpdated": "Profils saglabāts. Uztura mērķi pārrēķināti.",
   "passwordChanged": "Parole nomainīta.",
-  "homeGreeting": "Sveiki, {username}!",
-  "@homeGreeting": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "homeTodayGoals": "Tavi dienas mērķi",
-  "dbDemo": "Datubāzes demo",
   "errField": "Lauks “{field}” aizpildīts nepareizi: {rule}.",
   "@errField": {
     "placeholders": {
@@ -488,6 +478,159 @@
       },
       "total": {
         "type": "int"
+      }
+    }
+  },
+  "statistics": "Statistika",
+  "leaderboard": "Rezultātu tabula",
+  "disciplineIndex": "Disciplīnas indekss",
+  "indexNutrition": "Uzturs",
+  "indexTraining": "Treniņi",
+  "indexWater": "Ūdens",
+  "indexPeriod7": "Pēdējās 7 dienas",
+  "indexPeriod30": "Pēdējās 30 dienas",
+  "indexSoon": "Indekss tiks aprēķināts, kad būsiet reģistrējis datus vismaz 3 dienās.",
+  "indexExplained": "40 % uzturs, 40 % treniņi, 20 % ūdens. Aprēķina katru nakti.",
+  "indexNoChange": "bez izmaiņām",
+  "percentValue": "{n} %",
+  "@percentValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "period7": "7 dienas",
+  "period30": "30 dienas",
+  "period90": "90 dienas",
+  "period12m": "12 mēneši",
+  "notEnoughData": "Nepietiek datu diagrammas attēlošanai",
+  "enterWeight": "Ievadīt svaru",
+  "weightHistory": "Svara ieraksti",
+  "weightNone": "Svars vēl nav ievadīts.",
+  "weeklyVolume": "Treniņu apjoms pa nedēļām",
+  "weekOf": "Nedēļa no {date}",
+  "@weekOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "oneRepMax": "Aprēķinātais maksimālais svars (1RM)",
+  "exercise": "Vingrinājums",
+  "averagePerDay": "Vidēji dienā",
+  "goalReachedDays": "Mērķis sasniegts {n} no {total} dienām",
+  "@goalReachedDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "averageNone": "Šajā periodā uzturs nav reģistrēts.",
+  "averageOverDays": "Vidējais rēķināts tikai par dienām ar uztura ierakstiem.",
+  "you": "Jūs",
+  "leaderboardEmpty": "Tabulā vēl nav neviena lietotāja.",
+  "savedTable": "Saglabātā tabula, {date}",
+  "@savedTable": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "calculatedOn": "Aprēķināts {date}",
+  "@calculatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notListed": "Tu redzi savu indeksu, bet citi to neredz.",
+  "reminders": "Atgādinājumi",
+  "newReminder": "Jauns atgādinājums",
+  "editReminder": "Labot atgādinājumu",
+  "remindersNone": "Atgādinājumu vēl nav. Tie darbojas arī bez interneta un netraucē, ja mērķis jau sasniegts.",
+  "remindersFull": "Var būt ne vairāk kā 10 atgādinājumu.",
+  "reminderType": "Veids",
+  "remWorkout": "Treniņš",
+  "remNutrition": "Uztura reģistrēšana",
+  "remWater": "Ūdens",
+  "reminderTime": "Laiks",
+  "reminderFirstTime": "Pirmais paziņojums",
+  "weekdays": "Nedēļas dienas",
+  "everyDay": "Katru dienu",
+  "interval": "Atkārtot līdz 22:00 ik pēc",
+  "hoursShort": "{n} h",
+  "@hoursShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyHours": "ik pēc {n} h",
+  "@everyHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleWeekday": "jāizvēlas vismaz viena diena",
+  "deleteReminder": "Dzēst atgādinājumu",
+  "msgNotificationsOff": "Paziņojumi ir izslēgti. Atļaujiet tos ierīces iestatījumos, lai saņemtu atgādinājumus.",
+  "notifWater": "Laiks padzerties ūdeni! Šodien izdzerti {done} no {goal} ml.",
+  "@notifWater": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifWaterNoGoal": "Laiks padzerties ūdeni! Šodien izdzerti {done} ml.",
+  "@notifWaterNoGoal": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "notifWorkout": "Laiks treniņam! Šonedēļ pabeigti {done} no {plan} treniņiem.",
+  "@notifWorkout": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "plan": {
+        "type": "int"
+      }
+    }
+  },
+  "notifNutrition": "Pieraksti, ko apēdi! Šodien reģistrētas {done} no {goal} kcal.",
+  "@notifNutrition": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNutritionNoGoal": "Pieraksti, ko apēdi! Šodien reģistrētas {done} kcal.",
+  "@notifNutritionNoGoal": {
+    "placeholders": {
+      "done": {
+        "type": "String"
       }
     }
   }

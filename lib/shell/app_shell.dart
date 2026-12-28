@@ -8,6 +8,8 @@ import '../nutrition/nutrition_page.dart';
 import '../nutrition/scan_page.dart';
 import '../profile/profile_page.dart';
 import '../progress/progress_page.dart';
+import '../reminders/notifications.dart';
+import '../reminders/reminders.dart';
 import '../theme/app_theme.dart';
 import '../theme/icons.dart';
 import '../training/training_page.dart';
@@ -24,6 +26,27 @@ class AppShellState extends State<AppShell> {
   late int _tab = widget.initialTab;
   late final Set<int> _opened = {_tab};
   final _nutrition = GlobalKey<NutritionPageState>();
+
+  @override
+  void initState() {
+    super.initState();
+    notifications.opened.addListener(_fromNotification);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _fromNotification());
+  }
+
+  @override
+  void dispose() {
+    notifications.opened.removeListener(_fromNotification);
+    super.dispose();
+  }
+
+  void _fromNotification() {
+    final type = notifications.opened.value;
+    if (type == null || !mounted) return;
+    notifications.opened.value = null;
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    select(type == ReminderType.workout ? 1 : 0);
+  }
 
   void select(int i) => setState(() {
         _tab = i;

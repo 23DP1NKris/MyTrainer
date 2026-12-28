@@ -554,24 +554,6 @@ abstract class AppLocalizations {
   /// **'Parole nomainīta.'**
   String get passwordChanged;
 
-  /// No description provided for @homeGreeting.
-  ///
-  /// In lv, this message translates to:
-  /// **'Sveiki, {username}!'**
-  String homeGreeting(String username);
-
-  /// No description provided for @homeTodayGoals.
-  ///
-  /// In lv, this message translates to:
-  /// **'Tavi dienas mērķi'**
-  String get homeTodayGoals;
-
-  /// No description provided for @dbDemo.
-  ///
-  /// In lv, this message translates to:
-  /// **'Datubāzes demo'**
-  String get dbDemo;
-
   /// No description provided for @errField.
   ///
   /// In lv, this message translates to:
@@ -1747,6 +1729,348 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'{done} / {total}'**
   String setsDoneOf(int done, int total);
+
+  /// No description provided for @statistics.
+  ///
+  /// In lv, this message translates to:
+  /// **'Statistika'**
+  String get statistics;
+
+  /// No description provided for @leaderboard.
+  ///
+  /// In lv, this message translates to:
+  /// **'Rezultātu tabula'**
+  String get leaderboard;
+
+  /// No description provided for @disciplineIndex.
+  ///
+  /// In lv, this message translates to:
+  /// **'Disciplīnas indekss'**
+  String get disciplineIndex;
+
+  /// No description provided for @indexNutrition.
+  ///
+  /// In lv, this message translates to:
+  /// **'Uzturs'**
+  String get indexNutrition;
+
+  /// No description provided for @indexTraining.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņi'**
+  String get indexTraining;
+
+  /// No description provided for @indexWater.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ūdens'**
+  String get indexWater;
+
+  /// No description provided for @indexPeriod7.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pēdējās 7 dienas'**
+  String get indexPeriod7;
+
+  /// No description provided for @indexPeriod30.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pēdējās 30 dienas'**
+  String get indexPeriod30;
+
+  /// No description provided for @indexSoon.
+  ///
+  /// In lv, this message translates to:
+  /// **'Indekss tiks aprēķināts, kad būsiet reģistrējis datus vismaz 3 dienās.'**
+  String get indexSoon;
+
+  /// No description provided for @indexExplained.
+  ///
+  /// In lv, this message translates to:
+  /// **'40 % uzturs, 40 % treniņi, 20 % ūdens. Aprēķina katru nakti.'**
+  String get indexExplained;
+
+  /// No description provided for @indexNoChange.
+  ///
+  /// In lv, this message translates to:
+  /// **'bez izmaiņām'**
+  String get indexNoChange;
+
+  /// No description provided for @percentValue.
+  ///
+  /// In lv, this message translates to:
+  /// **'{n} %'**
+  String percentValue(int n);
+
+  /// No description provided for @period7.
+  ///
+  /// In lv, this message translates to:
+  /// **'7 dienas'**
+  String get period7;
+
+  /// No description provided for @period30.
+  ///
+  /// In lv, this message translates to:
+  /// **'30 dienas'**
+  String get period30;
+
+  /// No description provided for @period90.
+  ///
+  /// In lv, this message translates to:
+  /// **'90 dienas'**
+  String get period90;
+
+  /// No description provided for @period12m.
+  ///
+  /// In lv, this message translates to:
+  /// **'12 mēneši'**
+  String get period12m;
+
+  /// No description provided for @notEnoughData.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nepietiek datu diagrammas attēlošanai'**
+  String get notEnoughData;
+
+  /// No description provided for @enterWeight.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ievadīt svaru'**
+  String get enterWeight;
+
+  /// No description provided for @weightHistory.
+  ///
+  /// In lv, this message translates to:
+  /// **'Svara ieraksti'**
+  String get weightHistory;
+
+  /// No description provided for @weightNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Svars vēl nav ievadīts.'**
+  String get weightNone;
+
+  /// No description provided for @weeklyVolume.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņu apjoms pa nedēļām'**
+  String get weeklyVolume;
+
+  /// No description provided for @weekOf.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nedēļa no {date}'**
+  String weekOf(String date);
+
+  /// No description provided for @oneRepMax.
+  ///
+  /// In lv, this message translates to:
+  /// **'Aprēķinātais maksimālais svars (1RM)'**
+  String get oneRepMax;
+
+  /// No description provided for @exercise.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vingrinājums'**
+  String get exercise;
+
+  /// No description provided for @averagePerDay.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vidēji dienā'**
+  String get averagePerDay;
+
+  /// No description provided for @goalReachedDays.
+  ///
+  /// In lv, this message translates to:
+  /// **'Mērķis sasniegts {n} no {total} dienām'**
+  String goalReachedDays(int n, int total);
+
+  /// No description provided for @averageNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šajā periodā uzturs nav reģistrēts.'**
+  String get averageNone;
+
+  /// No description provided for @averageOverDays.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vidējais rēķināts tikai par dienām ar uztura ierakstiem.'**
+  String get averageOverDays;
+
+  /// No description provided for @you.
+  ///
+  /// In lv, this message translates to:
+  /// **'Jūs'**
+  String get you;
+
+  /// No description provided for @leaderboardEmpty.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tabulā vēl nav neviena lietotāja.'**
+  String get leaderboardEmpty;
+
+  /// No description provided for @savedTable.
+  ///
+  /// In lv, this message translates to:
+  /// **'Saglabātā tabula, {date}'**
+  String savedTable(String date);
+
+  /// No description provided for @calculatedOn.
+  ///
+  /// In lv, this message translates to:
+  /// **'Aprēķināts {date}'**
+  String calculatedOn(String date);
+
+  /// No description provided for @notListed.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tu redzi savu indeksu, bet citi to neredz.'**
+  String get notListed;
+
+  /// No description provided for @reminders.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atgādinājumi'**
+  String get reminders;
+
+  /// No description provided for @newReminder.
+  ///
+  /// In lv, this message translates to:
+  /// **'Jauns atgādinājums'**
+  String get newReminder;
+
+  /// No description provided for @editReminder.
+  ///
+  /// In lv, this message translates to:
+  /// **'Labot atgādinājumu'**
+  String get editReminder;
+
+  /// No description provided for @remindersNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atgādinājumu vēl nav. Tie darbojas arī bez interneta un netraucē, ja mērķis jau sasniegts.'**
+  String get remindersNone;
+
+  /// No description provided for @remindersFull.
+  ///
+  /// In lv, this message translates to:
+  /// **'Var būt ne vairāk kā 10 atgādinājumu.'**
+  String get remindersFull;
+
+  /// No description provided for @reminderType.
+  ///
+  /// In lv, this message translates to:
+  /// **'Veids'**
+  String get reminderType;
+
+  /// No description provided for @remWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņš'**
+  String get remWorkout;
+
+  /// No description provided for @remNutrition.
+  ///
+  /// In lv, this message translates to:
+  /// **'Uztura reģistrēšana'**
+  String get remNutrition;
+
+  /// No description provided for @remWater.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ūdens'**
+  String get remWater;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In lv, this message translates to:
+  /// **'Laiks'**
+  String get reminderTime;
+
+  /// No description provided for @reminderFirstTime.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pirmais paziņojums'**
+  String get reminderFirstTime;
+
+  /// No description provided for @weekdays.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nedēļas dienas'**
+  String get weekdays;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In lv, this message translates to:
+  /// **'Katru dienu'**
+  String get everyDay;
+
+  /// No description provided for @interval.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atkārtot līdz 22:00 ik pēc'**
+  String get interval;
+
+  /// No description provided for @hoursShort.
+  ///
+  /// In lv, this message translates to:
+  /// **'{n} h'**
+  String hoursShort(int n);
+
+  /// No description provided for @everyHours.
+  ///
+  /// In lv, this message translates to:
+  /// **'ik pēc {n} h'**
+  String everyHours(int n);
+
+  /// No description provided for @ruleWeekday.
+  ///
+  /// In lv, this message translates to:
+  /// **'jāizvēlas vismaz viena diena'**
+  String get ruleWeekday;
+
+  /// No description provided for @deleteReminder.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzēst atgādinājumu'**
+  String get deleteReminder;
+
+  /// No description provided for @msgNotificationsOff.
+  ///
+  /// In lv, this message translates to:
+  /// **'Paziņojumi ir izslēgti. Atļaujiet tos ierīces iestatījumos, lai saņemtu atgādinājumus.'**
+  String get msgNotificationsOff;
+
+  /// No description provided for @notifWater.
+  ///
+  /// In lv, this message translates to:
+  /// **'Laiks padzerties ūdeni! Šodien izdzerti {done} no {goal} ml.'**
+  String notifWater(String done, String goal);
+
+  /// No description provided for @notifWaterNoGoal.
+  ///
+  /// In lv, this message translates to:
+  /// **'Laiks padzerties ūdeni! Šodien izdzerti {done} ml.'**
+  String notifWaterNoGoal(String done);
+
+  /// No description provided for @notifWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Laiks treniņam! Šonedēļ pabeigti {done} no {plan} treniņiem.'**
+  String notifWorkout(int done, int plan);
+
+  /// No description provided for @notifNutrition.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pieraksti, ko apēdi! Šodien reģistrētas {done} no {goal} kcal.'**
+  String notifNutrition(String done, String goal);
+
+  /// No description provided for @notifNutritionNoGoal.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pieraksti, ko apēdi! Šodien reģistrētas {done} kcal.'**
+  String notifNutritionNoGoal(String done);
 }
 
 class _AppLocalizationsDelegate

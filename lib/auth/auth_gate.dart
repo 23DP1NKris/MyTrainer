@@ -14,6 +14,7 @@ import '../data/local_store.dart';
 import '../profile/profile_controller.dart';
 import '../profile/profile_form_page.dart';
 import '../profile/profile_repository.dart';
+import '../reminders/reminders.dart';
 import '../shell/app_shell.dart';
 import 'login_page.dart';
 
@@ -29,6 +30,7 @@ class _AuthGateState extends State<AuthGate> {
   late final StreamSubscription<AuthState> _sub;
   ProfileController? _profile;
   String? _userId;
+  ReminderScheduler? _reminders;
 
   @override
   void initState() {
@@ -48,6 +50,8 @@ class _AuthGateState extends State<AuthGate> {
     _userId = id;
     _profile = id == null ? null : (ProfileController(_repo)..load());
     session.set(null, null);
+    _reminders?.stop();
+    _reminders = null;
     if (mounted) setState(() {});
     // Disposed once the screens that listen to them are gone.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -68,6 +72,8 @@ class _AuthGateState extends State<AuthGate> {
     final profile = _profile!..follow(data);
     data.onSynced = profile.refresh;
     session.set(data, profile);
+    _reminders =
+        ReminderScheduler(data, () => profile.data?.profile.workoutsPerWeek ?? 3);
     setState(() {});
     unawaited(data.sync());
   }

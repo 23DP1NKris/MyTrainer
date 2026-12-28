@@ -251,17 +251,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get passwordChanged => 'Parole nomainīta.';
 
   @override
-  String homeGreeting(String username) {
-    return 'Sveiki, $username!';
-  }
-
-  @override
-  String get homeTodayGoals => 'Tavi dienas mērķi';
-
-  @override
-  String get dbDemo => 'Datubāzes demo';
-
-  @override
   String errField(String field, String rule) {
     return 'Lauks “$field” aizpildīts nepareizi: $rule.';
   }
@@ -931,5 +920,205 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String setsDoneOf(int done, int total) {
     return '$done / $total';
+  }
+
+  @override
+  String get statistics => 'Statistika';
+
+  @override
+  String get leaderboard => 'Rezultātu tabula';
+
+  @override
+  String get disciplineIndex => 'Disciplīnas indekss';
+
+  @override
+  String get indexNutrition => 'Uzturs';
+
+  @override
+  String get indexTraining => 'Treniņi';
+
+  @override
+  String get indexWater => 'Ūdens';
+
+  @override
+  String get indexPeriod7 => 'Pēdējās 7 dienas';
+
+  @override
+  String get indexPeriod30 => 'Pēdējās 30 dienas';
+
+  @override
+  String get indexSoon =>
+      'Indekss tiks aprēķināts, kad būsiet reģistrējis datus vismaz 3 dienās.';
+
+  @override
+  String get indexExplained =>
+      '40 % uzturs, 40 % treniņi, 20 % ūdens. Aprēķina katru nakti.';
+
+  @override
+  String get indexNoChange => 'bez izmaiņām';
+
+  @override
+  String percentValue(int n) {
+    return '$n %';
+  }
+
+  @override
+  String get period7 => '7 dienas';
+
+  @override
+  String get period30 => '30 dienas';
+
+  @override
+  String get period90 => '90 dienas';
+
+  @override
+  String get period12m => '12 mēneši';
+
+  @override
+  String get notEnoughData => 'Nepietiek datu diagrammas attēlošanai';
+
+  @override
+  String get enterWeight => 'Ievadīt svaru';
+
+  @override
+  String get weightHistory => 'Svara ieraksti';
+
+  @override
+  String get weightNone => 'Svars vēl nav ievadīts.';
+
+  @override
+  String get weeklyVolume => 'Treniņu apjoms pa nedēļām';
+
+  @override
+  String weekOf(String date) {
+    return 'Nedēļa no $date';
+  }
+
+  @override
+  String get oneRepMax => 'Aprēķinātais maksimālais svars (1RM)';
+
+  @override
+  String get exercise => 'Vingrinājums';
+
+  @override
+  String get averagePerDay => 'Vidēji dienā';
+
+  @override
+  String goalReachedDays(int n, int total) {
+    return 'Mērķis sasniegts $n no $total dienām';
+  }
+
+  @override
+  String get averageNone => 'Šajā periodā uzturs nav reģistrēts.';
+
+  @override
+  String get averageOverDays =>
+      'Vidējais rēķināts tikai par dienām ar uztura ierakstiem.';
+
+  @override
+  String get you => 'Jūs';
+
+  @override
+  String get leaderboardEmpty => 'Tabulā vēl nav neviena lietotāja.';
+
+  @override
+  String savedTable(String date) {
+    return 'Saglabātā tabula, $date';
+  }
+
+  @override
+  String calculatedOn(String date) {
+    return 'Aprēķināts $date';
+  }
+
+  @override
+  String get notListed => 'Tu redzi savu indeksu, bet citi to neredz.';
+
+  @override
+  String get reminders => 'Atgādinājumi';
+
+  @override
+  String get newReminder => 'Jauns atgādinājums';
+
+  @override
+  String get editReminder => 'Labot atgādinājumu';
+
+  @override
+  String get remindersNone =>
+      'Atgādinājumu vēl nav. Tie darbojas arī bez interneta un netraucē, ja mērķis jau sasniegts.';
+
+  @override
+  String get remindersFull => 'Var būt ne vairāk kā 10 atgādinājumu.';
+
+  @override
+  String get reminderType => 'Veids';
+
+  @override
+  String get remWorkout => 'Treniņš';
+
+  @override
+  String get remNutrition => 'Uztura reģistrēšana';
+
+  @override
+  String get remWater => 'Ūdens';
+
+  @override
+  String get reminderTime => 'Laiks';
+
+  @override
+  String get reminderFirstTime => 'Pirmais paziņojums';
+
+  @override
+  String get weekdays => 'Nedēļas dienas';
+
+  @override
+  String get everyDay => 'Katru dienu';
+
+  @override
+  String get interval => 'Atkārtot līdz 22:00 ik pēc';
+
+  @override
+  String hoursShort(int n) {
+    return '$n h';
+  }
+
+  @override
+  String everyHours(int n) {
+    return 'ik pēc $n h';
+  }
+
+  @override
+  String get ruleWeekday => 'jāizvēlas vismaz viena diena';
+
+  @override
+  String get deleteReminder => 'Dzēst atgādinājumu';
+
+  @override
+  String get msgNotificationsOff =>
+      'Paziņojumi ir izslēgti. Atļaujiet tos ierīces iestatījumos, lai saņemtu atgādinājumus.';
+
+  @override
+  String notifWater(String done, String goal) {
+    return 'Laiks padzerties ūdeni! Šodien izdzerti $done no $goal ml.';
+  }
+
+  @override
+  String notifWaterNoGoal(String done) {
+    return 'Laiks padzerties ūdeni! Šodien izdzerti $done ml.';
+  }
+
+  @override
+  String notifWorkout(int done, int plan) {
+    return 'Laiks treniņam! Šonedēļ pabeigti $done no $plan treniņiem.';
+  }
+
+  @override
+  String notifNutrition(String done, String goal) {
+    return 'Pieraksti, ko apēdi! Šodien reģistrētas $done no $goal kcal.';
+  }
+
+  @override
+  String notifNutritionNoGoal(String done) {
+    return 'Pieraksti, ko apēdi! Šodien reģistrētas $done kcal.';
   }
 }

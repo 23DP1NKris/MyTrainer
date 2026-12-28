@@ -170,6 +170,15 @@ class _BeamPainter extends CustomPainter {
       ..color = colors.muted
       ..strokeWidth = 1;
     final steps = (max / minor).floor();
+    var free = double.negativeInfinity;
+    // The last label always fits; one that would touch it is left out.
+    double labelWidth(double v) => (TextPainter(
+            text: TextSpan(text: format(v), style: label),
+            textDirection: TextDirection.ltr,
+            textScaler: scaler)
+          ..layout())
+        .width;
+    final lastLeft = size.width - labelWidth((max / major).floor() * major);
     for (var i = 0; i <= steps; i++) {
       final v = i * minor;
       final isMajor = (v / major - (v / major).round()).abs() < 1e-6;
@@ -183,6 +192,11 @@ class _BeamPainter extends CustomPainter {
             textScaler: scaler)
           ..layout();
         final left = (px - tp.width / 2).clamp(0.0, size.width - tp.width);
+        final isLast = v + major > max + 1e-6;
+        if (left < free + 4 || (!isLast && left + tp.width + 4 > lastLeft && x(max) - px < major / max * size.width + 1)) {
+          continue;
+        }
+        free = left + tp.width;
         tp.paint(canvas, Offset(left, barBottom + 14));
       }
     }
@@ -253,6 +267,25 @@ class NutrientBar extends StatelessWidget {
             ]),
           ),
         ),
+      ]),
+    );
+  }
+}
+
+/// A number with an arrow, e.g. how much an index changed.
+class ChangeMark extends StatelessWidget {
+  const ChangeMark(this.change, {super.key});
+  final int change;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      label: '${change > 0 ? '+' : '−'}${change.abs()}',
+      excludeSemantics: true,
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(change > 0 ? Icons.arrow_upward : Icons.arrow_downward, size: 15, color: c.muted),
+        Text('${change.abs()}', style: numberStyle(17, color: c.muted)),
       ]),
     );
   }

@@ -76,9 +76,6 @@
   "profileSaved": "Profile saved.",
   "profileSavedGoalsUpdated": "Profile saved. Nutrition goals recalculated.",
   "passwordChanged": "Password changed.",
-  "homeGreeting": "Hi, {username}!",
-  "homeTodayGoals": "Your daily goals",
-  "dbDemo": "Database demo",
   "errField": "The field “{field}” is filled in incorrectly: {rule}.",
   "ruleRequired": "this field is required",
   "ruleEmail": "must look like name@domain.com, no spaces, up to 100 characters",
@@ -426,6 +423,159 @@
       },
       "total": {
         "type": "int"
+      }
+    }
+  },
+  "statistics": "Statistics",
+  "leaderboard": "Leaderboard",
+  "disciplineIndex": "Discipline index",
+  "indexNutrition": "Nutrition",
+  "indexTraining": "Training",
+  "indexWater": "Water",
+  "indexPeriod7": "Last 7 days",
+  "indexPeriod30": "Last 30 days",
+  "indexSoon": "Your index will be calculated once you have logged data on at least 3 days.",
+  "indexExplained": "40% nutrition, 40% training, 20% water. Calculated every night.",
+  "indexNoChange": "no change",
+  "percentValue": "{n}%",
+  "@percentValue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "period7": "7 days",
+  "period30": "30 days",
+  "period90": "90 days",
+  "period12m": "12 months",
+  "notEnoughData": "Not enough data to draw a chart",
+  "enterWeight": "Log weight",
+  "weightHistory": "Weight entries",
+  "weightNone": "No weight logged yet.",
+  "weeklyVolume": "Training volume by week",
+  "weekOf": "Week of {date}",
+  "@weekOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "oneRepMax": "Estimated one-rep max (1RM)",
+  "exercise": "Exercise",
+  "averagePerDay": "Daily average",
+  "goalReachedDays": "On target {n} of {total} days",
+  "@goalReachedDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "averageNone": "No food logged in this period.",
+  "averageOverDays": "The average covers only days with logged food.",
+  "you": "You",
+  "leaderboardEmpty": "Nobody is on the leaderboard yet.",
+  "savedTable": "Saved table, {date}",
+  "@savedTable": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "calculatedOn": "Calculated {date}",
+  "@calculatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notListed": "You see your index, but others don't.",
+  "reminders": "Reminders",
+  "newReminder": "New reminder",
+  "editReminder": "Edit reminder",
+  "remindersNone": "No reminders yet. They also work offline and stay quiet once you reach the goal.",
+  "remindersFull": "You can have at most 10 reminders.",
+  "reminderType": "Type",
+  "remWorkout": "Workout",
+  "remNutrition": "Food logging",
+  "remWater": "Water",
+  "reminderTime": "Time",
+  "reminderFirstTime": "First reminder",
+  "weekdays": "Days of the week",
+  "everyDay": "Every day",
+  "interval": "Repeat until 22:00 every",
+  "hoursShort": "{n} h",
+  "@hoursShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "everyHours": "every {n} h",
+  "@everyHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleWeekday": "choose at least one day",
+  "deleteReminder": "Delete reminder",
+  "msgNotificationsOff": "Notifications are off. Allow them in the device settings to get reminders.",
+  "notifWater": "Time for some water! {done} of {goal} ml so far today.",
+  "@notifWater": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifWaterNoGoal": "Time for some water! {done} ml so far today.",
+  "@notifWaterNoGoal": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "notifWorkout": "Time to train! {done} of {plan} workouts done this week.",
+  "@notifWorkout": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "plan": {
+        "type": "int"
+      }
+    }
+  },
+  "notifNutrition": "Log what you ate! {done} of {goal} kcal so far today.",
+  "@notifNutrition": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "notifNutritionNoGoal": "Log what you ate! {done} kcal so far today.",
+  "@notifNutritionNoGoal": {
+    "placeholders": {
+      "done": {
+        "type": "String"
       }
     }
   }

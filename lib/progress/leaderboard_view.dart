@@ -53,9 +53,9 @@ class IndexPanel extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Row(children: [
-                Expanded(flex: 3, child: Text(label, style: context.text.bodyMedium)),
+                Expanded(child: Text(label, style: context.text.bodyMedium)),
+                const SizedBox(width: 8),
                 Expanded(
-                  flex: 5,
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(2),
                     child: LinearProgressIndicator(

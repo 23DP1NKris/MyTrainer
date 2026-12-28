@@ -189,7 +189,9 @@ class _ScanPageState extends State<ScanPage> {
           appBar: AppBar(
             backgroundColor: Colors.black,
             leading: const CloseButton(),
-            title: Text(_barcode ? l.scanTitleBarcode : l.scanTitleFood),
+            title: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(_barcode ? l.scanTitleBarcode : l.scanTitleFood)),
             actions: [
               if (_barcode)
                 IconButton(

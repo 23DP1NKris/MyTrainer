@@ -9,8 +9,11 @@ begin
   if uid is null then raise exception 'Create the user demo@example.com first'; end if;
   if exists (select 1 from public.food_entries where user_id = uid) then return; end if;
 
-  update public.profiles set username = 'demo_user', gender = 'male', birth_date = '2000-05-14',
-    height_cm = 181, activity_level = 'moderate', weight_goal = 'lose', workouts_per_week = 3,
+  -- What the user has already filled in stays.
+  update public.profiles set username = coalesce(username, 'demo_user'),
+    gender = coalesce(gender, 'male'), birth_date = coalesce(birth_date, '2000-05-14'),
+    height_cm = coalesce(height_cm, 181), activity_level = coalesce(activity_level, 'moderate'),
+    weight_goal = coalesce(weight_goal, 'lose'), workouts_per_week = coalesce(workouts_per_week, 3),
     leaderboard_consent = true where id = uid;
   insert into public.nutrition_goals (user_id, kcal, protein_g, carbs_g, fat_g, water_ml, valid_from)
     values (uid, 2200, 150, 250, 70, 2500, today - 30);
@@ -36,7 +39,8 @@ begin
     where (day + make_time(h, 0, 0)) at time zone 'Europe/Riga' <= now() and (d % 4 > 0 or h < 17);
     if d % 5 = 0 then
       insert into public.weight_measurements (user_id, measured_on, weight_kg)
-        values (uid, day, round(82.4 + d * 0.04 + (d % 2) * 0.3, 1));
+        values (uid, day, round(82.4 + d * 0.04 + (d % 2) * 0.3, 1))
+        on conflict do nothing;
     end if;
 
     if d > 0 and d % 7 in (1, 3, 6) then

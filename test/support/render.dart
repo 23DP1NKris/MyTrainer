@@ -1,0 +1,53 @@
+// Renders a screen with real fonts to a PNG in the folder given by
+// --dart-define=SHOTS=…; without it the test only checks the layout.
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const shots = String.fromEnvironment('SHOTS');
+
+Future<void> loadFonts() async {
+  final root = Platform.environment['FLUTTER_ROOT'] ?? 'C:/src/flutter';
+  final dir = '$root/bin/cache/artifacts/material_fonts';
+  Future<void> load(String family, List<String> files) async {
+    final loader = FontLoader(family);
+    for (final f in files) {
+      final file = File('$dir/$f');
+      if (file.existsSync()) {
+        loader.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
+      }
+    }
+    await loader.load();
+  }
+
+  await load('Roboto', ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf']);
+  await load('RobotoCondensed', ['RobotoCondensed-Regular.ttf', 'RobotoCondensed-Bold.ttf']);
+  await load('MaterialIcons', ['MaterialIcons-Regular.otf']);
+}
+
+Future<void> show(WidgetTester tester, String name, Widget app,
+    {Size size = const Size(392, 850), double textScale = 1}) async {
+  tester.view.devicePixelRatio = 2;
+  tester.view.physicalSize = size * 2;
+  tester.platformDispatcher.textScaleFactorTestValue = textScale;
+  addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+  final key = GlobalKey();
+  await tester.pumpWidget(RepaintBoundary(key: key, child: app));
+  await tester.pumpAndSettle();
+  await save(tester, key, name);
+}
+
+Future<void> save(WidgetTester tester, GlobalKey key, String name) async {
+  if (shots.isEmpty) return;
+  final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 2);
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    File('$shots/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+  });
+}

@@ -1,7 +1,6 @@
 {
   "@@locale": "lv",
   "appTitle": "MyTrainer",
-
   "email": "E-pasta adrese",
   "password": "Parole",
   "passwordRepeat": "Paroles atkārtojums",
@@ -16,7 +15,6 @@
   "resetPasswordIntro": "Ievadi savu e-pasta adresi, un mēs nosūtīsim paroles atjaunošanas saiti.",
   "sendResetLink": "Nosūtīt saiti",
   "signUpCheckEmail": "Konts izveidots. Apstiprini e-pasta adresi ar saiti, ko nosūtījām, un tad pieslēdzies.",
-
   "cancel": "Atcelt",
   "save": "Saglabāt",
   "retry": "Mēģināt vēlreiz",
@@ -25,7 +23,6 @@
   "yes": "Jā",
   "no": "Nē",
   "notSet": "Nav norādīts",
-
   "profile": "Profils",
   "editProfile": "Labot profilu",
   "completeProfileTitle": "Aizpildi profilu",
@@ -36,7 +33,13 @@
   "genderFemale": "Sieviete",
   "birthDate": "Dzimšanas datums",
   "ageYears": "{years} g.",
-  "@ageYears": {"placeholders": {"years": {"type": "int"}}},
+  "@ageYears": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
   "height": "Augums",
   "weight": "Ķermeņa svars",
   "activityLevel": "Fiziskās aktivitātes līmenis",
@@ -53,26 +56,41 @@
   "leaderboardConsentHint": "Tavs lietotājvārds un disciplīnas indekss būs redzams citiem lietotājiem.",
   "unitCm": "cm",
   "unitKg": "kg",
-
   "nutritionGoals": "Uztura mērķi",
   "nutritionGoalsNone": "Mērķi tiks aprēķināti pēc profila saglabāšanas.",
   "kcalValue": "{value} kcal",
-  "@kcalValue": {"placeholders": {"value": {"type": "int"}}},
+  "@kcalValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "gramsValue": "{value} g",
-  "@gramsValue": {"placeholders": {"value": {"type": "int"}}},
+  "@gramsValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "mlValue": "{value} ml",
-  "@mlValue": {"placeholders": {"value": {"type": "int"}}},
+  "@mlValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "energy": "Enerģētiskā vērtība",
   "protein": "Olbaltumvielas",
   "carbs": "Ogļhidrāti",
   "fat": "Tauki",
   "water": "Ūdens",
-
   "settings": "Iestatījumi",
   "language": "Valoda",
   "languageLatvian": "Latviešu",
   "languageEnglish": "English",
-
   "account": "Konts",
   "changePassword": "Mainīt paroli",
   "currentPassword": "Pašreizējā parole",
@@ -83,18 +101,30 @@
   "deleteAccountWarning": "Šo darbību nevar atsaukt.",
   "roleModerator": "Moderators",
   "roleAdmin": "Administrators",
-
   "profileSaved": "Profils saglabāts.",
   "profileSavedGoalsUpdated": "Profils saglabāts. Uztura mērķi pārrēķināti.",
   "passwordChanged": "Parole nomainīta.",
-
   "homeGreeting": "Sveiki, {username}!",
-  "@homeGreeting": {"placeholders": {"username": {"type": "String"}}},
+  "@homeGreeting": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "homeTodayGoals": "Tavi dienas mērķi",
   "dbDemo": "Datubāzes demo",
-
   "errField": "Lauks “{field}” aizpildīts nepareizi: {rule}.",
-  "@errField": {"placeholders": {"field": {"type": "String"}, "rule": {"type": "String"}}},
+  "@errField": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
   "ruleRequired": "obligāts lauks",
   "ruleEmail": "jāatbilst formātam vārds@domēns.lv, bez atstarpēm, līdz 100 rakstzīmēm",
   "rulePassword": "8–64 rakstzīmes bez atstarpēm, vismaz viens lielais burts, viens mazais burts un viens cipars",
@@ -102,16 +132,212 @@
   "ruleUsername": "3–20 rakstzīmes; atļauti burti, cipari, punkts un pasvītra",
   "ruleAge": "lietotājam jābūt no 14 līdz 100 gadu vecumam",
   "ruleIntRange": "vesels skaitlis no {min} līdz {max}",
-  "@ruleIntRange": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},
+  "@ruleIntRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "ruleWeight": "skaitlis no 30,0 līdz 300,0 ar ne vairāk kā vienu zīmi aiz komata",
   "ruleCurrentPassword": "parole nav pareiza",
   "errTaken": "Konts ar šādu e-pasta adresi vai lietotājvārdu jau pastāv.",
   "errBadLogin": "Nepareiza e-pasta adrese vai parole.",
   "errBlocked": "Jūsu konts ir bloķēts. Iemesls: {reason}.",
-  "@errBlocked": {"placeholders": {"reason": {"type": "String"}}},
+  "@errBlocked": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "errEmailNotConfirmed": "E-pasta adrese vēl nav apstiprināta. Atver saiti, ko nosūtījām uz tavu e-pastu.",
   "errNoPermission": "Jums nav tiesību veikt šo darbību.",
   "errServer": "Serveris neatbild. Mēģiniet vēlreiz vēlāk.",
   "msgResetSent": "Ja konts ar šo e-pasta adresi pastāv, uz to ir nosūtīta paroles atjaunošanas saite.",
-  "errLoadProfile": "Neizdevās ielādēt profilu."
+  "errLoadProfile": "Neizdevās ielādēt profilu.",
+  "navNutrition": "Uzturs",
+  "navTraining": "Treniņi",
+  "navProgress": "Progress",
+  "navScan": "Fotografēt ēdienu vai skenēt svītrkodu",
+  "offline": "Nav savienojuma. Dati saglabāti telefonā.",
+  "today": "Šodien",
+  "yesterday": "Vakar",
+  "previousDay": "Iepriekšējā diena",
+  "nextDay": "Nākamā diena",
+  "kcalLeft": "kcal atlikušas",
+  "kcalOver": "kcal pārsniegtas",
+  "eatenOfGoal": "{eaten} no {goal} kcal",
+  "@eatenOfGoal": {
+    "placeholders": {
+      "eaten": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "targetZone": "Mērķa zona",
+  "inTargetZone": "Mērķa zonā",
+  "searchProducts": "Meklēt produktu",
+  "scanBarcode": "Skenēt svītrkodu",
+  "mealBreakfast": "Brokastis",
+  "mealLunch": "Pusdienas",
+  "mealDinner": "Vakariņas",
+  "mealSnack": "Uzkodas",
+  "meal": "Ēdienreize",
+  "addTo": "Pievienot: {meal}",
+  "@addTo": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "addProduct": "Pievienot produktu",
+  "addWaterQuick": "+250 ml",
+  "addWaterCustom": "Cits daudzums",
+  "waterEntries": "Ūdens ieraksti",
+  "waterNone": "Šajā dienā ūdens vēl nav reģistrēts.",
+  "amountMl": "Daudzums, ml",
+  "add": "Pievienot",
+  "entryDeleted": "Ieraksts izdzēsts.",
+  "undo": "Atsaukt",
+  "edit": "Labot",
+  "portionsShort": "porc.",
+  "recentProducts": "Nesen lietotie",
+  "recentNone": "Šeit parādīsies produkti, ko esi pievienojis dienasgrāmatai. Sāc ar meklēšanu.",
+  "searchHint": "Nosaukums vai ražotājs",
+  "msgProductNotFound": "Produkts nav atrasts. Vai vēlaties to pievienot?",
+  "msgBarcodeNotFound": "Produkts ar svītrkodu {code} nav atrasts. Pievienojiet to datubāzei.",
+  "@msgBarcodeNotFound": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNeedsInternet": "Šai funkcijai nepieciešams interneta savienojums.",
+  "offlineResults": "Nav interneta. Rāda šajā telefonā lietotos produktus.",
+  "allCategories": "Visas kategorijas",
+  "catDairy": "Piena produkti",
+  "catMeatFish": "Gaļa un zivis",
+  "catGrains": "Graudaugi un maize",
+  "catVegFruit": "Dārzeņi un augļi",
+  "catDrinks": "Dzērieni",
+  "catSweets": "Saldumi un uzkodas",
+  "catReady": "Gatavie ēdieni",
+  "catOther": "Citi",
+  "per100": "100 g",
+  "amount": "Daudzums",
+  "unitG": "g",
+  "unitPortion": "Porcijas ({grams} g)",
+  "@unitPortion": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "addToDiary": "Pievienot dienasgrāmatai",
+  "saveChanges": "Saglabāt izmaiņas",
+  "ruleAmountG": "no 1 līdz 5000 gramiem, ar ne vairāk kā vienu zīmi aiz komata",
+  "ruleAmountPortion": "no 0,5 līdz 20 porcijām, ar ne vairāk kā vienu zīmi aiz komata",
+  "pendingApproval": "Gaida apstiprinājumu",
+  "newProduct": "Jauns produkts",
+  "productName": "Produkta nosaukums",
+  "manufacturer": "Ražotājs",
+  "barcode": "Svītrkods",
+  "category": "Kategorija",
+  "servingSize": "Porcijas lielums, g",
+  "energyKcal": "Enerģētiskā vērtība, kcal",
+  "optionalField": "nav obligāts",
+  "nutritionPer100": "Uzturvērtība 100 gramos",
+  "submitProduct": "Iesniegt pārbaudei",
+  "newProductIntro": "Produktu varēsi lietot uzreiz. Citi to redzēs pēc moderatora pārbaudes.",
+  "errBarcode": "Svītrkods nav derīgs. Pārbaudiet ievadītos ciparus.",
+  "errMacroSum": "Olbaltumvielu, ogļhidrātu un tauku summa nevar pārsniegt 100 g.",
+  "msgProductSubmitted": "Produkts nosūtīts moderatora pārbaudei.",
+  "ruleDecimal": "skaitlis no {min} līdz {max} ar ne vairāk kā vienu zīmi aiz komata",
+  "@ruleDecimal": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleLength": "no {min} līdz {max} rakstzīmēm",
+  "@ruleLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleProductText": "atļauti burti, cipari, atstarpes un simboli , . - % ( )",
+  "scanFood": "Ēdiena foto",
+  "scanTitleFood": "Nofotografē ēdienu no augšas",
+  "scanTitleBarcode": "Tēmē uz svītrkodu",
+  "fromGallery": "Izvēlēties no galerijas",
+  "takePhoto": "Uzņemt fotoattēlu",
+  "enterBarcode": "Ievadīt svītrkodu",
+  "flash": "Zibspuldze",
+  "cameraDenied": "Nav piekļuves kamerai. Atļauj to ierīces iestatījumos.",
+  "openSettings": "Atvērt iestatījumus",
+  "recognising": "Atpazīst ēdienu…",
+  "recognitionTitle": "Ēdiena atpazīšana",
+  "recognisedFood": "Atpazītais ēdiens",
+  "aiConfidence": "MI ticamība: {percent} %",
+  "@aiConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "aiApproximate": "Vērtības ir aptuvenas. Pirms saglabāšanas tās var labot.",
+  "aiLowConfidence": "Novērtējuma ticamība ir zema. Lūdzu, pārbaudiet un labojiet vērtības.",
+  "errNotRecognised": "Ēdienu neizdevās atpazīt. Uzņemiet fotoattēlu vēlreiz vai pievienojiet produktu manuāli.",
+  "errAiLimit": "Sasniegts šodienas ēdiena atpazīšanas limits ({limit}). Mēģiniet rīt.",
+  "@errAiLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "errPhotoFormat": "Fotoattēla formāts nav atbalstīts vai fails ir lielāks par 10 MB.",
+  "aiNotReady": "Ēdiena atpazīšana serverī vēl nav ieslēgta.",
+  "editGoals": "Labot uztura mērķus",
+  "waterGoal": "Ūdens mērķis, ml",
+  "goalsFromMacros": "No uzturvielām: {kcal} kcal",
+  "@goalsFromMacros": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "msgGoalsMismatch": "Uzturvielu kopējā enerģētiskā vērtība ({kcal} kcal) atšķiras no dienas mērķa. Vai tiešām saglabāt?",
+  "@msgGoalsMismatch": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSaved": "Dati saglabāti.",
+  "useCalculated": "Izmantot aprēķinātos",
+  "energyShort": "Enerģija, kcal",
+  "weekdaysShort": "P,O,T,C,Pk,S,Sv"
 }

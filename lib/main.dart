@@ -3,10 +3,12 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'auth/auth_gate.dart';
+import 'common/app_scope.dart';
 import 'common/locale_controller.dart';
 import 'common/navigation.dart';
 import 'l10n/app_localizations.dart';
 import 'supabase_config.dart';
+import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,9 +37,12 @@ class MyApp extends StatelessWidget {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-          inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()),
+        theme: appTheme(Brightness.light),
+        darkTheme: appTheme(Brightness.dark),
+        builder: (context, child) => ListenableBuilder(
+          listenable: session,
+          builder: (context, _) =>
+              AppScope(data: session.data, profile: session.profile, child: child!),
         ),
         home: const AuthGate(),
       ),

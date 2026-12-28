@@ -327,4 +327,345 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get errLoadProfile => 'Neizdevās ielādēt profilu.';
+
+  @override
+  String get navNutrition => 'Uzturs';
+
+  @override
+  String get navTraining => 'Treniņi';
+
+  @override
+  String get navProgress => 'Progress';
+
+  @override
+  String get navScan => 'Fotografēt ēdienu vai skenēt svītrkodu';
+
+  @override
+  String get offline => 'Nav savienojuma. Dati saglabāti telefonā.';
+
+  @override
+  String get today => 'Šodien';
+
+  @override
+  String get yesterday => 'Vakar';
+
+  @override
+  String get previousDay => 'Iepriekšējā diena';
+
+  @override
+  String get nextDay => 'Nākamā diena';
+
+  @override
+  String get kcalLeft => 'kcal atlikušas';
+
+  @override
+  String get kcalOver => 'kcal pārsniegtas';
+
+  @override
+  String eatenOfGoal(String eaten, String goal) {
+    return '$eaten no $goal kcal';
+  }
+
+  @override
+  String get targetZone => 'Mērķa zona';
+
+  @override
+  String get inTargetZone => 'Mērķa zonā';
+
+  @override
+  String get searchProducts => 'Meklēt produktu';
+
+  @override
+  String get scanBarcode => 'Skenēt svītrkodu';
+
+  @override
+  String get mealBreakfast => 'Brokastis';
+
+  @override
+  String get mealLunch => 'Pusdienas';
+
+  @override
+  String get mealDinner => 'Vakariņas';
+
+  @override
+  String get mealSnack => 'Uzkodas';
+
+  @override
+  String get meal => 'Ēdienreize';
+
+  @override
+  String addTo(String meal) {
+    return 'Pievienot: $meal';
+  }
+
+  @override
+  String get addProduct => 'Pievienot produktu';
+
+  @override
+  String get addWaterQuick => '+250 ml';
+
+  @override
+  String get addWaterCustom => 'Cits daudzums';
+
+  @override
+  String get waterEntries => 'Ūdens ieraksti';
+
+  @override
+  String get waterNone => 'Šajā dienā ūdens vēl nav reģistrēts.';
+
+  @override
+  String get amountMl => 'Daudzums, ml';
+
+  @override
+  String get add => 'Pievienot';
+
+  @override
+  String get entryDeleted => 'Ieraksts izdzēsts.';
+
+  @override
+  String get undo => 'Atsaukt';
+
+  @override
+  String get edit => 'Labot';
+
+  @override
+  String get portionsShort => 'porc.';
+
+  @override
+  String get recentProducts => 'Nesen lietotie';
+
+  @override
+  String get recentNone =>
+      'Šeit parādīsies produkti, ko esi pievienojis dienasgrāmatai. Sāc ar meklēšanu.';
+
+  @override
+  String get searchHint => 'Nosaukums vai ražotājs';
+
+  @override
+  String get msgProductNotFound =>
+      'Produkts nav atrasts. Vai vēlaties to pievienot?';
+
+  @override
+  String msgBarcodeNotFound(String code) {
+    return 'Produkts ar svītrkodu $code nav atrasts. Pievienojiet to datubāzei.';
+  }
+
+  @override
+  String get msgNeedsInternet =>
+      'Šai funkcijai nepieciešams interneta savienojums.';
+
+  @override
+  String get offlineResults =>
+      'Nav interneta. Rāda šajā telefonā lietotos produktus.';
+
+  @override
+  String get allCategories => 'Visas kategorijas';
+
+  @override
+  String get catDairy => 'Piena produkti';
+
+  @override
+  String get catMeatFish => 'Gaļa un zivis';
+
+  @override
+  String get catGrains => 'Graudaugi un maize';
+
+  @override
+  String get catVegFruit => 'Dārzeņi un augļi';
+
+  @override
+  String get catDrinks => 'Dzērieni';
+
+  @override
+  String get catSweets => 'Saldumi un uzkodas';
+
+  @override
+  String get catReady => 'Gatavie ēdieni';
+
+  @override
+  String get catOther => 'Citi';
+
+  @override
+  String get per100 => '100 g';
+
+  @override
+  String get amount => 'Daudzums';
+
+  @override
+  String get unitG => 'g';
+
+  @override
+  String unitPortion(int grams) {
+    return 'Porcijas ($grams g)';
+  }
+
+  @override
+  String get addToDiary => 'Pievienot dienasgrāmatai';
+
+  @override
+  String get saveChanges => 'Saglabāt izmaiņas';
+
+  @override
+  String get ruleAmountG =>
+      'no 1 līdz 5000 gramiem, ar ne vairāk kā vienu zīmi aiz komata';
+
+  @override
+  String get ruleAmountPortion =>
+      'no 0,5 līdz 20 porcijām, ar ne vairāk kā vienu zīmi aiz komata';
+
+  @override
+  String get pendingApproval => 'Gaida apstiprinājumu';
+
+  @override
+  String get newProduct => 'Jauns produkts';
+
+  @override
+  String get productName => 'Produkta nosaukums';
+
+  @override
+  String get manufacturer => 'Ražotājs';
+
+  @override
+  String get barcode => 'Svītrkods';
+
+  @override
+  String get category => 'Kategorija';
+
+  @override
+  String get servingSize => 'Porcijas lielums, g';
+
+  @override
+  String get energyKcal => 'Enerģētiskā vērtība, kcal';
+
+  @override
+  String get optionalField => 'nav obligāts';
+
+  @override
+  String get nutritionPer100 => 'Uzturvērtība 100 gramos';
+
+  @override
+  String get submitProduct => 'Iesniegt pārbaudei';
+
+  @override
+  String get newProductIntro =>
+      'Produktu varēsi lietot uzreiz. Citi to redzēs pēc moderatora pārbaudes.';
+
+  @override
+  String get errBarcode =>
+      'Svītrkods nav derīgs. Pārbaudiet ievadītos ciparus.';
+
+  @override
+  String get errMacroSum =>
+      'Olbaltumvielu, ogļhidrātu un tauku summa nevar pārsniegt 100 g.';
+
+  @override
+  String get msgProductSubmitted => 'Produkts nosūtīts moderatora pārbaudei.';
+
+  @override
+  String ruleDecimal(String min, String max) {
+    return 'skaitlis no $min līdz $max ar ne vairāk kā vienu zīmi aiz komata';
+  }
+
+  @override
+  String ruleLength(int min, int max) {
+    return 'no $min līdz $max rakstzīmēm';
+  }
+
+  @override
+  String get ruleProductText =>
+      'atļauti burti, cipari, atstarpes un simboli , . - % ( )';
+
+  @override
+  String get scanFood => 'Ēdiena foto';
+
+  @override
+  String get scanTitleFood => 'Nofotografē ēdienu no augšas';
+
+  @override
+  String get scanTitleBarcode => 'Tēmē uz svītrkodu';
+
+  @override
+  String get fromGallery => 'Izvēlēties no galerijas';
+
+  @override
+  String get takePhoto => 'Uzņemt fotoattēlu';
+
+  @override
+  String get enterBarcode => 'Ievadīt svītrkodu';
+
+  @override
+  String get flash => 'Zibspuldze';
+
+  @override
+  String get cameraDenied =>
+      'Nav piekļuves kamerai. Atļauj to ierīces iestatījumos.';
+
+  @override
+  String get openSettings => 'Atvērt iestatījumus';
+
+  @override
+  String get recognising => 'Atpazīst ēdienu…';
+
+  @override
+  String get recognitionTitle => 'Ēdiena atpazīšana';
+
+  @override
+  String get recognisedFood => 'Atpazītais ēdiens';
+
+  @override
+  String aiConfidence(int percent) {
+    return 'MI ticamība: $percent %';
+  }
+
+  @override
+  String get aiApproximate =>
+      'Vērtības ir aptuvenas. Pirms saglabāšanas tās var labot.';
+
+  @override
+  String get aiLowConfidence =>
+      'Novērtējuma ticamība ir zema. Lūdzu, pārbaudiet un labojiet vērtības.';
+
+  @override
+  String get errNotRecognised =>
+      'Ēdienu neizdevās atpazīt. Uzņemiet fotoattēlu vēlreiz vai pievienojiet produktu manuāli.';
+
+  @override
+  String errAiLimit(String limit) {
+    return 'Sasniegts šodienas ēdiena atpazīšanas limits ($limit). Mēģiniet rīt.';
+  }
+
+  @override
+  String get errPhotoFormat =>
+      'Fotoattēla formāts nav atbalstīts vai fails ir lielāks par 10 MB.';
+
+  @override
+  String get aiNotReady => 'Ēdiena atpazīšana serverī vēl nav ieslēgta.';
+
+  @override
+  String get editGoals => 'Labot uztura mērķus';
+
+  @override
+  String get waterGoal => 'Ūdens mērķis, ml';
+
+  @override
+  String goalsFromMacros(String kcal) {
+    return 'No uzturvielām: $kcal kcal';
+  }
+
+  @override
+  String msgGoalsMismatch(String kcal) {
+    return 'Uzturvielu kopējā enerģētiskā vērtība ($kcal kcal) atšķiras no dienas mērķa. Vai tiešām saglabāt?';
+  }
+
+  @override
+  String get msgSaved => 'Dati saglabāti.';
+
+  @override
+  String get useCalculated => 'Izmantot aprēķinātos';
+
+  @override
+  String get energyShort => 'Enerģija, kcal';
+
+  @override
+  String get weekdaysShort => 'P,O,T,C,Pk,S,Sv';
 }

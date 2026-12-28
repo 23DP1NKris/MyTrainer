@@ -5,12 +5,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthState;
 
+import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../common/navigation.dart';
-import '../home/home_page.dart';
+import '../data/app_data.dart';
+import '../data/backend.dart';
+import '../data/local_store.dart';
 import '../profile/profile_controller.dart';
 import '../profile/profile_form_page.dart';
 import '../profile/profile_repository.dart';
+import '../shell/app_shell.dart';
 import 'login_page.dart';
 
 class AuthGate extends StatefulWidget {
@@ -39,10 +43,33 @@ class _AuthGateState extends State<AuthGate> {
     if (id == _userId) return;
     // Screens opened for the previous user (profile, sign-up) are closed.
     appNavigatorKey.currentState?.popUntil((route) => route.isFirst);
-    _profile?.dispose();
+    final oldProfile = _profile;
+    final oldData = session.data;
     _userId = id;
     _profile = id == null ? null : (ProfileController(_repo)..load());
+    session.set(null, null);
     if (mounted) setState(() {});
+    // Disposed once the screens that listen to them are gone.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      oldProfile?.dispose();
+      oldData?.dispose();
+    });
+    if (id != null) _openData(id);
+  }
+
+  Future<void> _openData(String id) async {
+    final data = AppData(
+        userId: id, store: await SqliteStore.open(id), backend: SupabaseBackend());
+    await data.open();
+    if (!mounted || _userId != id) {
+      data.dispose();
+      return;
+    }
+    final profile = _profile!..follow(data);
+    data.onSynced = profile.refresh;
+    session.set(data, profile);
+    setState(() {});
+    unawaited(data.sync());
   }
 
   @override
@@ -60,7 +87,7 @@ class _AuthGateState extends State<AuthGate> {
       listenable: profile,
       builder: (context, _) {
         final data = profile.data;
-        if (data == null) {
+        if (data == null || (data.isComplete && session.data == null)) {
           return profile.error != null
               ? _LoadError(controller: profile)
               : const Scaffold(body: Center(child: CircularProgressIndicator()));
@@ -71,7 +98,7 @@ class _AuthGateState extends State<AuthGate> {
         if (!data.isComplete) {
           return ProfileFormPage(controller: profile, onboarding: true);
         }
-        return HomePage(controller: profile);
+        return const AppShell();
       },
     );
   }

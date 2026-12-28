@@ -1,5 +1,8 @@
 // Supabase access for the signed-in user's account and profile
 // (FP-01, FP-05, FP-10, FP-11, FP-13, FP-14, FP-15).
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'nutrition_calculator.dart';
@@ -79,9 +82,31 @@ class ProfileRepository {
     final profileRow = results[0]!;
     final weightRow = results[1];
     final goalsRow = results[2];
+    final saved = {
+      'profile': profileRow,
+      'weight': weightRow,
+      'goals': goalsRow,
+      'email': user.email ?? '',
+    };
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('profile_${user.id}', jsonEncode(saved));
+    return _fromSaved(saved);
+  }
+
+  /// The profile as last seen, for starting without internet (FP-55).
+  Future<ProfileData?> loadSaved() async {
+    final id = currentUser?.id;
+    if (id == null) return null;
+    final text = (await SharedPreferences.getInstance()).getString('profile_$id');
+    return text == null ? null : _fromSaved(jsonDecode(text) as Map<String, dynamic>);
+  }
+
+  ProfileData _fromSaved(Map<String, dynamic> s) {
+    final weightRow = s['weight'] as Map<String, dynamic>?;
+    final goalsRow = s['goals'] as Map<String, dynamic>?;
     return ProfileData(
-      profile: Profile.fromRow(profileRow),
-      email: user.email ?? '',
+      profile: Profile.fromRow(s['profile'] as Map<String, dynamic>),
+      email: s['email'] as String,
       weightKg: (weightRow?['weight_kg'] as num?)?.toDouble(),
       goals: goalsRow == null ? null : NutritionGoals.fromRow(goalsRow),
     );

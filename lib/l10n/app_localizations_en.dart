@@ -329,4 +329,344 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errLoadProfile => 'Couldn\'t load your profile.';
+
+  @override
+  String get navNutrition => 'Nutrition';
+
+  @override
+  String get navTraining => 'Training';
+
+  @override
+  String get navProgress => 'Progress';
+
+  @override
+  String get navScan => 'Photograph food or scan a barcode';
+
+  @override
+  String get offline => 'No connection. Data is saved on the phone.';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get previousDay => 'Previous day';
+
+  @override
+  String get nextDay => 'Next day';
+
+  @override
+  String get kcalLeft => 'kcal left';
+
+  @override
+  String get kcalOver => 'kcal over';
+
+  @override
+  String eatenOfGoal(String eaten, String goal) {
+    return '$eaten of $goal kcal';
+  }
+
+  @override
+  String get targetZone => 'Target zone';
+
+  @override
+  String get inTargetZone => 'In the target zone';
+
+  @override
+  String get searchProducts => 'Search products';
+
+  @override
+  String get scanBarcode => 'Scan barcode';
+
+  @override
+  String get mealBreakfast => 'Breakfast';
+
+  @override
+  String get mealLunch => 'Lunch';
+
+  @override
+  String get mealDinner => 'Dinner';
+
+  @override
+  String get mealSnack => 'Snacks';
+
+  @override
+  String get meal => 'Meal';
+
+  @override
+  String addTo(String meal) {
+    return 'Add to $meal';
+  }
+
+  @override
+  String get addProduct => 'Add product';
+
+  @override
+  String get addWaterQuick => '+250 ml';
+
+  @override
+  String get addWaterCustom => 'Other amount';
+
+  @override
+  String get waterEntries => 'Water entries';
+
+  @override
+  String get waterNone => 'No water logged on this day yet.';
+
+  @override
+  String get amountMl => 'Amount, ml';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get entryDeleted => 'Entry deleted.';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get portionsShort => 'serv.';
+
+  @override
+  String get recentProducts => 'Recently used';
+
+  @override
+  String get recentNone =>
+      'Products you add to your diary will show up here. Start with a search.';
+
+  @override
+  String get searchHint => 'Name or manufacturer';
+
+  @override
+  String get msgProductNotFound =>
+      'Product not found. Would you like to add it?';
+
+  @override
+  String msgBarcodeNotFound(String code) {
+    return 'No product with barcode $code was found. Add it to the database.';
+  }
+
+  @override
+  String get msgNeedsInternet => 'This feature needs an internet connection.';
+
+  @override
+  String get offlineResults =>
+      'No internet. Showing products used on this phone.';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get catDairy => 'Dairy';
+
+  @override
+  String get catMeatFish => 'Meat and fish';
+
+  @override
+  String get catGrains => 'Grains and bread';
+
+  @override
+  String get catVegFruit => 'Vegetables and fruit';
+
+  @override
+  String get catDrinks => 'Drinks';
+
+  @override
+  String get catSweets => 'Sweets and snacks';
+
+  @override
+  String get catReady => 'Ready meals';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get per100 => 'Per 100 g';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get unitG => 'g';
+
+  @override
+  String unitPortion(int grams) {
+    return 'Servings ($grams g)';
+  }
+
+  @override
+  String get addToDiary => 'Add to diary';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get ruleAmountG => '1 to 5000 grams, with at most one decimal';
+
+  @override
+  String get ruleAmountPortion =>
+      '0.5 to 20 servings, with at most one decimal';
+
+  @override
+  String get pendingApproval => 'Awaiting approval';
+
+  @override
+  String get newProduct => 'New product';
+
+  @override
+  String get productName => 'Product name';
+
+  @override
+  String get manufacturer => 'Manufacturer';
+
+  @override
+  String get barcode => 'Barcode';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get servingSize => 'Serving size, g';
+
+  @override
+  String get energyKcal => 'Energy, kcal';
+
+  @override
+  String get optionalField => 'optional';
+
+  @override
+  String get nutritionPer100 => 'Nutrition per 100 g';
+
+  @override
+  String get submitProduct => 'Submit for review';
+
+  @override
+  String get newProductIntro =>
+      'You can use the product right away. Others will see it after a moderator has checked it.';
+
+  @override
+  String get errBarcode =>
+      'The barcode is not valid. Check the digits you entered.';
+
+  @override
+  String get errMacroSum =>
+      'Protein, carbohydrates and fat can\'t add up to more than 100 g.';
+
+  @override
+  String get msgProductSubmitted => 'Product sent to a moderator for review.';
+
+  @override
+  String ruleDecimal(String min, String max) {
+    return 'a number from $min to $max with at most one decimal';
+  }
+
+  @override
+  String ruleLength(int min, int max) {
+    return '$min to $max characters';
+  }
+
+  @override
+  String get ruleProductText =>
+      'letters, digits, spaces and the symbols , . - % ( ) are allowed';
+
+  @override
+  String get scanFood => 'Food photo';
+
+  @override
+  String get scanTitleFood => 'Photograph the food from above';
+
+  @override
+  String get scanTitleBarcode => 'Point at the barcode';
+
+  @override
+  String get fromGallery => 'Choose from gallery';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get enterBarcode => 'Enter barcode';
+
+  @override
+  String get flash => 'Flash';
+
+  @override
+  String get cameraDenied =>
+      'No access to the camera. Allow it in the device settings.';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get recognising => 'Recognising the food…';
+
+  @override
+  String get recognitionTitle => 'Food recognition';
+
+  @override
+  String get recognisedFood => 'Recognised food';
+
+  @override
+  String aiConfidence(int percent) {
+    return 'AI confidence: $percent%';
+  }
+
+  @override
+  String get aiApproximate =>
+      'The values are approximate. You can change them before saving.';
+
+  @override
+  String get aiLowConfidence =>
+      'The estimate has low confidence. Please check and correct the values.';
+
+  @override
+  String get errNotRecognised =>
+      'The food could not be recognised. Take the photo again or add a product manually.';
+
+  @override
+  String errAiLimit(String limit) {
+    return 'Today\'s food recognition limit ($limit) has been reached. Try again tomorrow.';
+  }
+
+  @override
+  String get errPhotoFormat =>
+      'The photo format is not supported or the file is larger than 10 MB.';
+
+  @override
+  String get aiNotReady =>
+      'Food recognition is not switched on yet on the server.';
+
+  @override
+  String get editGoals => 'Edit nutrition goals';
+
+  @override
+  String get waterGoal => 'Water goal, ml';
+
+  @override
+  String goalsFromMacros(String kcal) {
+    return 'From macronutrients: $kcal kcal';
+  }
+
+  @override
+  String msgGoalsMismatch(String kcal) {
+    return 'The energy of the macronutrients ($kcal kcal) differs from the daily goal. Save anyway?';
+  }
+
+  @override
+  String get msgSaved => 'Data saved.';
+
+  @override
+  String get useCalculated => 'Use calculated values';
+
+  @override
+  String get energyShort => 'Energy, kcal';
+
+  @override
+  String get weekdaysShort => 'Mo,Tu,We,Th,Fr,Sa,Su';
 }

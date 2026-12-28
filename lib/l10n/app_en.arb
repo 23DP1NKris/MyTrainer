@@ -1,7 +1,6 @@
 {
   "@@locale": "en",
   "appTitle": "MyTrainer",
-
   "email": "Email address",
   "password": "Password",
   "passwordRepeat": "Repeat password",
@@ -16,7 +15,6 @@
   "resetPasswordIntro": "Enter your email address and we'll send you a link to reset your password.",
   "sendResetLink": "Send link",
   "signUpCheckEmail": "Account created. Confirm your email address with the link we sent, then sign in.",
-
   "cancel": "Cancel",
   "save": "Save",
   "retry": "Try again",
@@ -25,7 +23,6 @@
   "yes": "Yes",
   "no": "No",
   "notSet": "Not set",
-
   "profile": "Profile",
   "editProfile": "Edit profile",
   "completeProfileTitle": "Complete your profile",
@@ -52,7 +49,6 @@
   "leaderboardConsentHint": "Other users will see your username and discipline index.",
   "unitCm": "cm",
   "unitKg": "kg",
-
   "nutritionGoals": "Nutrition goals",
   "nutritionGoalsNone": "Your goals will be calculated after you save your profile.",
   "kcalValue": "{value} kcal",
@@ -63,12 +59,10 @@
   "carbs": "Carbohydrates",
   "fat": "Fat",
   "water": "Water",
-
   "settings": "Settings",
   "language": "Language",
   "languageLatvian": "Latviešu",
   "languageEnglish": "English",
-
   "account": "Account",
   "changePassword": "Change password",
   "currentPassword": "Current password",
@@ -79,15 +73,12 @@
   "deleteAccountWarning": "This cannot be undone.",
   "roleModerator": "Moderator",
   "roleAdmin": "Administrator",
-
   "profileSaved": "Profile saved.",
   "profileSavedGoalsUpdated": "Profile saved. Nutrition goals recalculated.",
   "passwordChanged": "Password changed.",
-
   "homeGreeting": "Hi, {username}!",
   "homeTodayGoals": "Your daily goals",
   "dbDemo": "Database demo",
-
   "errField": "The field “{field}” is filled in incorrectly: {rule}.",
   "ruleRequired": "this field is required",
   "ruleEmail": "must look like name@domain.com, no spaces, up to 100 characters",
@@ -105,5 +96,186 @@
   "errNoPermission": "You don't have permission to do this.",
   "errServer": "The server isn't responding. Please try again later.",
   "msgResetSent": "If an account with this email address exists, a password reset link has been sent to it.",
-  "errLoadProfile": "Couldn't load your profile."
+  "errLoadProfile": "Couldn't load your profile.",
+  "navNutrition": "Nutrition",
+  "navTraining": "Training",
+  "navProgress": "Progress",
+  "navScan": "Photograph food or scan a barcode",
+  "offline": "No connection. Data is saved on the phone.",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "previousDay": "Previous day",
+  "nextDay": "Next day",
+  "kcalLeft": "kcal left",
+  "kcalOver": "kcal over",
+  "eatenOfGoal": "{eaten} of {goal} kcal",
+  "@eatenOfGoal": {
+    "placeholders": {
+      "eaten": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "targetZone": "Target zone",
+  "inTargetZone": "In the target zone",
+  "searchProducts": "Search products",
+  "scanBarcode": "Scan barcode",
+  "mealBreakfast": "Breakfast",
+  "mealLunch": "Lunch",
+  "mealDinner": "Dinner",
+  "mealSnack": "Snacks",
+  "meal": "Meal",
+  "addTo": "Add to {meal}",
+  "@addTo": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "addProduct": "Add product",
+  "addWaterQuick": "+250 ml",
+  "addWaterCustom": "Other amount",
+  "waterEntries": "Water entries",
+  "waterNone": "No water logged on this day yet.",
+  "amountMl": "Amount, ml",
+  "add": "Add",
+  "entryDeleted": "Entry deleted.",
+  "undo": "Undo",
+  "edit": "Edit",
+  "portionsShort": "serv.",
+  "recentProducts": "Recently used",
+  "recentNone": "Products you add to your diary will show up here. Start with a search.",
+  "searchHint": "Name or manufacturer",
+  "msgProductNotFound": "Product not found. Would you like to add it?",
+  "msgBarcodeNotFound": "No product with barcode {code} was found. Add it to the database.",
+  "@msgBarcodeNotFound": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNeedsInternet": "This feature needs an internet connection.",
+  "offlineResults": "No internet. Showing products used on this phone.",
+  "allCategories": "All categories",
+  "catDairy": "Dairy",
+  "catMeatFish": "Meat and fish",
+  "catGrains": "Grains and bread",
+  "catVegFruit": "Vegetables and fruit",
+  "catDrinks": "Drinks",
+  "catSweets": "Sweets and snacks",
+  "catReady": "Ready meals",
+  "catOther": "Other",
+  "per100": "Per 100 g",
+  "amount": "Amount",
+  "unitG": "g",
+  "unitPortion": "Servings ({grams} g)",
+  "@unitPortion": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "addToDiary": "Add to diary",
+  "saveChanges": "Save changes",
+  "ruleAmountG": "1 to 5000 grams, with at most one decimal",
+  "ruleAmountPortion": "0.5 to 20 servings, with at most one decimal",
+  "pendingApproval": "Awaiting approval",
+  "newProduct": "New product",
+  "productName": "Product name",
+  "manufacturer": "Manufacturer",
+  "barcode": "Barcode",
+  "category": "Category",
+  "servingSize": "Serving size, g",
+  "energyKcal": "Energy, kcal",
+  "optionalField": "optional",
+  "nutritionPer100": "Nutrition per 100 g",
+  "submitProduct": "Submit for review",
+  "newProductIntro": "You can use the product right away. Others will see it after a moderator has checked it.",
+  "errBarcode": "The barcode is not valid. Check the digits you entered.",
+  "errMacroSum": "Protein, carbohydrates and fat can't add up to more than 100 g.",
+  "msgProductSubmitted": "Product sent to a moderator for review.",
+  "ruleDecimal": "a number from {min} to {max} with at most one decimal",
+  "@ruleDecimal": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleLength": "{min} to {max} characters",
+  "@ruleLength": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleProductText": "letters, digits, spaces and the symbols , . - % ( ) are allowed",
+  "scanFood": "Food photo",
+  "scanTitleFood": "Photograph the food from above",
+  "scanTitleBarcode": "Point at the barcode",
+  "fromGallery": "Choose from gallery",
+  "takePhoto": "Take photo",
+  "enterBarcode": "Enter barcode",
+  "flash": "Flash",
+  "cameraDenied": "No access to the camera. Allow it in the device settings.",
+  "openSettings": "Open settings",
+  "recognising": "Recognising the food…",
+  "recognitionTitle": "Food recognition",
+  "recognisedFood": "Recognised food",
+  "aiConfidence": "AI confidence: {percent}%",
+  "@aiConfidence": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "aiApproximate": "The values are approximate. You can change them before saving.",
+  "aiLowConfidence": "The estimate has low confidence. Please check and correct the values.",
+  "errNotRecognised": "The food could not be recognised. Take the photo again or add a product manually.",
+  "errAiLimit": "Today's food recognition limit ({limit}) has been reached. Try again tomorrow.",
+  "@errAiLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "errPhotoFormat": "The photo format is not supported or the file is larger than 10 MB.",
+  "aiNotReady": "Food recognition is not switched on yet on the server.",
+  "editGoals": "Edit nutrition goals",
+  "waterGoal": "Water goal, ml",
+  "goalsFromMacros": "From macronutrients: {kcal} kcal",
+  "@goalsFromMacros": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "msgGoalsMismatch": "The energy of the macronutrients ({kcal} kcal) differs from the daily goal. Save anyway?",
+  "@msgGoalsMismatch": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSaved": "Data saved.",
+  "useCalculated": "Use calculated values",
+  "energyShort": "Energy, kcal",
+  "weekdaysShort": "Mo,Tu,We,Th,Fr,Sa,Su"
 }

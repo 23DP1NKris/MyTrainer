@@ -679,6 +679,618 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Neizdevās ielādēt profilu.'**
   String get errLoadProfile;
+
+  /// No description provided for @navNutrition.
+  ///
+  /// In lv, this message translates to:
+  /// **'Uzturs'**
+  String get navNutrition;
+
+  /// No description provided for @navTraining.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņi'**
+  String get navTraining;
+
+  /// No description provided for @navProgress.
+  ///
+  /// In lv, this message translates to:
+  /// **'Progress'**
+  String get navProgress;
+
+  /// No description provided for @navScan.
+  ///
+  /// In lv, this message translates to:
+  /// **'Fotografēt ēdienu vai skenēt svītrkodu'**
+  String get navScan;
+
+  /// No description provided for @offline.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nav savienojuma. Dati saglabāti telefonā.'**
+  String get offline;
+
+  /// No description provided for @today.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šodien'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vakar'**
+  String get yesterday;
+
+  /// No description provided for @previousDay.
+  ///
+  /// In lv, this message translates to:
+  /// **'Iepriekšējā diena'**
+  String get previousDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nākamā diena'**
+  String get nextDay;
+
+  /// No description provided for @kcalLeft.
+  ///
+  /// In lv, this message translates to:
+  /// **'kcal atlikušas'**
+  String get kcalLeft;
+
+  /// No description provided for @kcalOver.
+  ///
+  /// In lv, this message translates to:
+  /// **'kcal pārsniegtas'**
+  String get kcalOver;
+
+  /// No description provided for @eatenOfGoal.
+  ///
+  /// In lv, this message translates to:
+  /// **'{eaten} no {goal} kcal'**
+  String eatenOfGoal(String eaten, String goal);
+
+  /// No description provided for @targetZone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Mērķa zona'**
+  String get targetZone;
+
+  /// No description provided for @inTargetZone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Mērķa zonā'**
+  String get inTargetZone;
+
+  /// No description provided for @searchProducts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Meklēt produktu'**
+  String get searchProducts;
+
+  /// No description provided for @scanBarcode.
+  ///
+  /// In lv, this message translates to:
+  /// **'Skenēt svītrkodu'**
+  String get scanBarcode;
+
+  /// No description provided for @mealBreakfast.
+  ///
+  /// In lv, this message translates to:
+  /// **'Brokastis'**
+  String get mealBreakfast;
+
+  /// No description provided for @mealLunch.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pusdienas'**
+  String get mealLunch;
+
+  /// No description provided for @mealDinner.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vakariņas'**
+  String get mealDinner;
+
+  /// No description provided for @mealSnack.
+  ///
+  /// In lv, this message translates to:
+  /// **'Uzkodas'**
+  String get mealSnack;
+
+  /// No description provided for @meal.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ēdienreize'**
+  String get meal;
+
+  /// No description provided for @addTo.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievienot: {meal}'**
+  String addTo(String meal);
+
+  /// No description provided for @addProduct.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievienot produktu'**
+  String get addProduct;
+
+  /// No description provided for @addWaterQuick.
+  ///
+  /// In lv, this message translates to:
+  /// **'+250 ml'**
+  String get addWaterQuick;
+
+  /// No description provided for @addWaterCustom.
+  ///
+  /// In lv, this message translates to:
+  /// **'Cits daudzums'**
+  String get addWaterCustom;
+
+  /// No description provided for @waterEntries.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ūdens ieraksti'**
+  String get waterEntries;
+
+  /// No description provided for @waterNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šajā dienā ūdens vēl nav reģistrēts.'**
+  String get waterNone;
+
+  /// No description provided for @amountMl.
+  ///
+  /// In lv, this message translates to:
+  /// **'Daudzums, ml'**
+  String get amountMl;
+
+  /// No description provided for @add.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievienot'**
+  String get add;
+
+  /// No description provided for @entryDeleted.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ieraksts izdzēsts.'**
+  String get entryDeleted;
+
+  /// No description provided for @undo.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atsaukt'**
+  String get undo;
+
+  /// No description provided for @edit.
+  ///
+  /// In lv, this message translates to:
+  /// **'Labot'**
+  String get edit;
+
+  /// No description provided for @portionsShort.
+  ///
+  /// In lv, this message translates to:
+  /// **'porc.'**
+  String get portionsShort;
+
+  /// No description provided for @recentProducts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nesen lietotie'**
+  String get recentProducts;
+
+  /// No description provided for @recentNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šeit parādīsies produkti, ko esi pievienojis dienasgrāmatai. Sāc ar meklēšanu.'**
+  String get recentNone;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nosaukums vai ražotājs'**
+  String get searchHint;
+
+  /// No description provided for @msgProductNotFound.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produkts nav atrasts. Vai vēlaties to pievienot?'**
+  String get msgProductNotFound;
+
+  /// No description provided for @msgBarcodeNotFound.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produkts ar svītrkodu {code} nav atrasts. Pievienojiet to datubāzei.'**
+  String msgBarcodeNotFound(String code);
+
+  /// No description provided for @msgNeedsInternet.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šai funkcijai nepieciešams interneta savienojums.'**
+  String get msgNeedsInternet;
+
+  /// No description provided for @offlineResults.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nav interneta. Rāda šajā telefonā lietotos produktus.'**
+  String get offlineResults;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In lv, this message translates to:
+  /// **'Visas kategorijas'**
+  String get allCategories;
+
+  /// No description provided for @catDairy.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piena produkti'**
+  String get catDairy;
+
+  /// No description provided for @catMeatFish.
+  ///
+  /// In lv, this message translates to:
+  /// **'Gaļa un zivis'**
+  String get catMeatFish;
+
+  /// No description provided for @catGrains.
+  ///
+  /// In lv, this message translates to:
+  /// **'Graudaugi un maize'**
+  String get catGrains;
+
+  /// No description provided for @catVegFruit.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dārzeņi un augļi'**
+  String get catVegFruit;
+
+  /// No description provided for @catDrinks.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzērieni'**
+  String get catDrinks;
+
+  /// No description provided for @catSweets.
+  ///
+  /// In lv, this message translates to:
+  /// **'Saldumi un uzkodas'**
+  String get catSweets;
+
+  /// No description provided for @catReady.
+  ///
+  /// In lv, this message translates to:
+  /// **'Gatavie ēdieni'**
+  String get catReady;
+
+  /// No description provided for @catOther.
+  ///
+  /// In lv, this message translates to:
+  /// **'Citi'**
+  String get catOther;
+
+  /// No description provided for @per100.
+  ///
+  /// In lv, this message translates to:
+  /// **'100 g'**
+  String get per100;
+
+  /// No description provided for @amount.
+  ///
+  /// In lv, this message translates to:
+  /// **'Daudzums'**
+  String get amount;
+
+  /// No description provided for @unitG.
+  ///
+  /// In lv, this message translates to:
+  /// **'g'**
+  String get unitG;
+
+  /// No description provided for @unitPortion.
+  ///
+  /// In lv, this message translates to:
+  /// **'Porcijas ({grams} g)'**
+  String unitPortion(int grams);
+
+  /// No description provided for @addToDiary.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievienot dienasgrāmatai'**
+  String get addToDiary;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In lv, this message translates to:
+  /// **'Saglabāt izmaiņas'**
+  String get saveChanges;
+
+  /// No description provided for @ruleAmountG.
+  ///
+  /// In lv, this message translates to:
+  /// **'no 1 līdz 5000 gramiem, ar ne vairāk kā vienu zīmi aiz komata'**
+  String get ruleAmountG;
+
+  /// No description provided for @ruleAmountPortion.
+  ///
+  /// In lv, this message translates to:
+  /// **'no 0,5 līdz 20 porcijām, ar ne vairāk kā vienu zīmi aiz komata'**
+  String get ruleAmountPortion;
+
+  /// No description provided for @pendingApproval.
+  ///
+  /// In lv, this message translates to:
+  /// **'Gaida apstiprinājumu'**
+  String get pendingApproval;
+
+  /// No description provided for @newProduct.
+  ///
+  /// In lv, this message translates to:
+  /// **'Jauns produkts'**
+  String get newProduct;
+
+  /// No description provided for @productName.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produkta nosaukums'**
+  String get productName;
+
+  /// No description provided for @manufacturer.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ražotājs'**
+  String get manufacturer;
+
+  /// No description provided for @barcode.
+  ///
+  /// In lv, this message translates to:
+  /// **'Svītrkods'**
+  String get barcode;
+
+  /// No description provided for @category.
+  ///
+  /// In lv, this message translates to:
+  /// **'Kategorija'**
+  String get category;
+
+  /// No description provided for @servingSize.
+  ///
+  /// In lv, this message translates to:
+  /// **'Porcijas lielums, g'**
+  String get servingSize;
+
+  /// No description provided for @energyKcal.
+  ///
+  /// In lv, this message translates to:
+  /// **'Enerģētiskā vērtība, kcal'**
+  String get energyKcal;
+
+  /// No description provided for @optionalField.
+  ///
+  /// In lv, this message translates to:
+  /// **'nav obligāts'**
+  String get optionalField;
+
+  /// No description provided for @nutritionPer100.
+  ///
+  /// In lv, this message translates to:
+  /// **'Uzturvērtība 100 gramos'**
+  String get nutritionPer100;
+
+  /// No description provided for @submitProduct.
+  ///
+  /// In lv, this message translates to:
+  /// **'Iesniegt pārbaudei'**
+  String get submitProduct;
+
+  /// No description provided for @newProductIntro.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produktu varēsi lietot uzreiz. Citi to redzēs pēc moderatora pārbaudes.'**
+  String get newProductIntro;
+
+  /// No description provided for @errBarcode.
+  ///
+  /// In lv, this message translates to:
+  /// **'Svītrkods nav derīgs. Pārbaudiet ievadītos ciparus.'**
+  String get errBarcode;
+
+  /// No description provided for @errMacroSum.
+  ///
+  /// In lv, this message translates to:
+  /// **'Olbaltumvielu, ogļhidrātu un tauku summa nevar pārsniegt 100 g.'**
+  String get errMacroSum;
+
+  /// No description provided for @msgProductSubmitted.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produkts nosūtīts moderatora pārbaudei.'**
+  String get msgProductSubmitted;
+
+  /// No description provided for @ruleDecimal.
+  ///
+  /// In lv, this message translates to:
+  /// **'skaitlis no {min} līdz {max} ar ne vairāk kā vienu zīmi aiz komata'**
+  String ruleDecimal(String min, String max);
+
+  /// No description provided for @ruleLength.
+  ///
+  /// In lv, this message translates to:
+  /// **'no {min} līdz {max} rakstzīmēm'**
+  String ruleLength(int min, int max);
+
+  /// No description provided for @ruleProductText.
+  ///
+  /// In lv, this message translates to:
+  /// **'atļauti burti, cipari, atstarpes un simboli , . - % ( )'**
+  String get ruleProductText;
+
+  /// No description provided for @scanFood.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ēdiena foto'**
+  String get scanFood;
+
+  /// No description provided for @scanTitleFood.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nofotografē ēdienu no augšas'**
+  String get scanTitleFood;
+
+  /// No description provided for @scanTitleBarcode.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tēmē uz svītrkodu'**
+  String get scanTitleBarcode;
+
+  /// No description provided for @fromGallery.
+  ///
+  /// In lv, this message translates to:
+  /// **'Izvēlēties no galerijas'**
+  String get fromGallery;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In lv, this message translates to:
+  /// **'Uzņemt fotoattēlu'**
+  String get takePhoto;
+
+  /// No description provided for @enterBarcode.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ievadīt svītrkodu'**
+  String get enterBarcode;
+
+  /// No description provided for @flash.
+  ///
+  /// In lv, this message translates to:
+  /// **'Zibspuldze'**
+  String get flash;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nav piekļuves kamerai. Atļauj to ierīces iestatījumos.'**
+  String get cameraDenied;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atvērt iestatījumus'**
+  String get openSettings;
+
+  /// No description provided for @recognising.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atpazīst ēdienu…'**
+  String get recognising;
+
+  /// No description provided for @recognitionTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ēdiena atpazīšana'**
+  String get recognitionTitle;
+
+  /// No description provided for @recognisedFood.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atpazītais ēdiens'**
+  String get recognisedFood;
+
+  /// No description provided for @aiConfidence.
+  ///
+  /// In lv, this message translates to:
+  /// **'MI ticamība: {percent} %'**
+  String aiConfidence(int percent);
+
+  /// No description provided for @aiApproximate.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vērtības ir aptuvenas. Pirms saglabāšanas tās var labot.'**
+  String get aiApproximate;
+
+  /// No description provided for @aiLowConfidence.
+  ///
+  /// In lv, this message translates to:
+  /// **'Novērtējuma ticamība ir zema. Lūdzu, pārbaudiet un labojiet vērtības.'**
+  String get aiLowConfidence;
+
+  /// No description provided for @errNotRecognised.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ēdienu neizdevās atpazīt. Uzņemiet fotoattēlu vēlreiz vai pievienojiet produktu manuāli.'**
+  String get errNotRecognised;
+
+  /// No description provided for @errAiLimit.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sasniegts šodienas ēdiena atpazīšanas limits ({limit}). Mēģiniet rīt.'**
+  String errAiLimit(String limit);
+
+  /// No description provided for @errPhotoFormat.
+  ///
+  /// In lv, this message translates to:
+  /// **'Fotoattēla formāts nav atbalstīts vai fails ir lielāks par 10 MB.'**
+  String get errPhotoFormat;
+
+  /// No description provided for @aiNotReady.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ēdiena atpazīšana serverī vēl nav ieslēgta.'**
+  String get aiNotReady;
+
+  /// No description provided for @editGoals.
+  ///
+  /// In lv, this message translates to:
+  /// **'Labot uztura mērķus'**
+  String get editGoals;
+
+  /// No description provided for @waterGoal.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ūdens mērķis, ml'**
+  String get waterGoal;
+
+  /// No description provided for @goalsFromMacros.
+  ///
+  /// In lv, this message translates to:
+  /// **'No uzturvielām: {kcal} kcal'**
+  String goalsFromMacros(String kcal);
+
+  /// No description provided for @msgGoalsMismatch.
+  ///
+  /// In lv, this message translates to:
+  /// **'Uzturvielu kopējā enerģētiskā vērtība ({kcal} kcal) atšķiras no dienas mērķa. Vai tiešām saglabāt?'**
+  String msgGoalsMismatch(String kcal);
+
+  /// No description provided for @msgSaved.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dati saglabāti.'**
+  String get msgSaved;
+
+  /// No description provided for @useCalculated.
+  ///
+  /// In lv, this message translates to:
+  /// **'Izmantot aprēķinātos'**
+  String get useCalculated;
+
+  /// No description provided for @energyShort.
+  ///
+  /// In lv, this message translates to:
+  /// **'Enerģija, kcal'**
+  String get energyShort;
+
+  /// No description provided for @weekdaysShort.
+  ///
+  /// In lv, this message translates to:
+  /// **'P,O,T,C,Pk,S,Sv'**
+  String get weekdaysShort;
 }
 
 class _AppLocalizationsDelegate

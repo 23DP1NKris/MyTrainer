@@ -1424,4 +1424,34 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get privacyAgree => 'Piekrītu';
+
+  @override
+  String get sourcesTitle => 'Licences un avoti';
+
+  @override
+  String get sourcesProductsTitle => 'Produktu dati';
+
+  @override
+  String get sourcesProducts =>
+      'Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.';
+
+  @override
+  String get sourcesDesignTitle => 'Fonts un ikonas';
+
+  @override
+  String get sourcesDesign =>
+      'Fonts Sofia Sans, SIL Open Font License 1.1. Ikonas Material Icons, Apache License 2.0.';
+
+  @override
+  String get sourcesCodeTitle => 'Programmatūra';
+
+  @override
+  String get sourcesCode =>
+      'Lietotne izmanto atvērtā koda bibliotēkas. Svītrkodus nolasa Google ML Kit.';
+
+  @override
+  String get sourcesAll => 'Visu licenču teksti';
+
+  @override
+  String get fromOpenFoodFacts => 'Dati: Open Food Facts, ODbL';
 }

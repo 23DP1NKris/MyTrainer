@@ -1423,4 +1423,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyAgree => 'I agree';
+
+  @override
+  String get sourcesTitle => 'Licences and sources';
+
+  @override
+  String get sourcesProductsTitle => 'Product data';
+
+  @override
+  String get sourcesProducts =>
+      'Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.';
+
+  @override
+  String get sourcesDesignTitle => 'Font and icons';
+
+  @override
+  String get sourcesDesign =>
+      'The Sofia Sans font, SIL Open Font License 1.1. Material Icons, Apache License 2.0.';
+
+  @override
+  String get sourcesCodeTitle => 'Software';
+
+  @override
+  String get sourcesCode =>
+      'The app uses open-source libraries. Barcodes are read by Google ML Kit.';
+
+  @override
+  String get sourcesAll => 'All licence texts';
+
+  @override
+  String get fromOpenFoodFacts => 'Data: Open Food Facts, ODbL';
 }

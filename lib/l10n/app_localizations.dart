@@ -2623,6 +2623,60 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Piekrītu'**
   String get privacyAgree;
+
+  /// No description provided for @sourcesTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Licences un avoti'**
+  String get sourcesTitle;
+
+  /// No description provided for @sourcesProductsTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produktu dati'**
+  String get sourcesProductsTitle;
+
+  /// No description provided for @sourcesProducts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.'**
+  String get sourcesProducts;
+
+  /// No description provided for @sourcesDesignTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Fonts un ikonas'**
+  String get sourcesDesignTitle;
+
+  /// No description provided for @sourcesDesign.
+  ///
+  /// In lv, this message translates to:
+  /// **'Fonts Sofia Sans, SIL Open Font License 1.1. Ikonas Material Icons, Apache License 2.0.'**
+  String get sourcesDesign;
+
+  /// No description provided for @sourcesCodeTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Programmatūra'**
+  String get sourcesCodeTitle;
+
+  /// No description provided for @sourcesCode.
+  ///
+  /// In lv, this message translates to:
+  /// **'Lietotne izmanto atvērtā koda bibliotēkas. Svītrkodus nolasa Google ML Kit.'**
+  String get sourcesCode;
+
+  /// No description provided for @sourcesAll.
+  ///
+  /// In lv, this message translates to:
+  /// **'Visu licenču teksti'**
+  String get sourcesAll;
+
+  /// No description provided for @fromOpenFoodFacts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dati: Open Food Facts, ODbL'**
+  String get fromOpenFoodFacts;
 }
 
 class _AppLocalizationsDelegate

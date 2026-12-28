@@ -3,8 +3,8 @@
 import 'package:flutter/material.dart';
 
 /// Font families in one place, so they can be swapped together.
-const bodyFont = 'Roboto';
-const numberFont = 'RobotoCondensed';
+const bodyFont = 'SofiaSans';
+const numberFont = 'SofiaSansExtraCondensed';
 
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
@@ -106,7 +106,7 @@ TextStyle numberStyle(double size, {Color? color, FontWeight weight = FontWeight
       fontFamily: numberFont,
       fontSize: size,
       height: 1.05,
-      letterSpacing: 0,
+      letterSpacing: -0.02 * size,
       fontWeight: weight,
       color: color,
       fontFeatures: const [FontFeature.tabularFigures()],
@@ -153,12 +153,12 @@ ThemeData appTheme(Brightness brightness) {
     headlineMedium: t(28, FontWeight.w700, height: 1.15),
     headlineSmall: t(23, FontWeight.w700, height: 1.2),
     titleLarge: t(20, FontWeight.w700, height: 1.25),
-    titleMedium: t(16, FontWeight.w600),
-    titleSmall: t(14, FontWeight.w600),
+    titleMedium: t(16, FontWeight.w700),
+    titleSmall: t(14, FontWeight.w700),
     bodyLarge: t(16, FontWeight.w400),
     bodyMedium: t(14, FontWeight.w400),
     bodySmall: t(13, FontWeight.w400, color: c.muted),
-    labelLarge: t(15, FontWeight.w600),
+    labelLarge: t(15, FontWeight.w700),
     labelMedium: t(13, FontWeight.w500),
     labelSmall: t(12, FontWeight.w500),
   );

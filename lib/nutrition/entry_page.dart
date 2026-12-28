@@ -158,6 +158,8 @@ class _EntryPageState extends State<EntryPage> {
         Text(_p.name, style: context.text.headlineSmall),
         if ((_p.manufacturer ?? '').isNotEmpty)
           Text(_p.manufacturer!, style: context.text.bodySmall),
+        if (_p.row['source'] == 'open_food_facts')
+          Text(l.fromOpenFoodFacts, style: context.text.bodySmall),
         const SizedBox(height: 16),
         Panel(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

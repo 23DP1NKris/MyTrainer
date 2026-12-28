@@ -85,10 +85,15 @@ flutter:
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/to/asset-from-package
 
-  # Numbers. Android phones don't have this family under a common name.
+  # The font licence, shown on the licences page.
+  assets:
+    - assets/fonts/OFL.txt
+
+  # Variable fonts: one file holds every weight.
   fonts:
-    - family: RobotoCondensed
+    - family: SofiaSans
       fonts:
-        - asset: assets/fonts/RobotoCondensed-Regular.ttf
-        - asset: assets/fonts/RobotoCondensed-Bold.ttf
-          weight: 700
+        - asset: assets/fonts/SofiaSans.ttf
+    - family: SofiaSansExtraCondensed
+      fonts:
+        - asset: assets/fonts/SofiaSansExtraCondensed.ttf

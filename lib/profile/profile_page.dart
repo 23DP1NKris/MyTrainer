@@ -17,6 +17,7 @@ import 'goals_page.dart';
 import 'notifications_page.dart';
 import 'nutrition_calculator.dart';
 import 'privacy_page.dart';
+import 'sources_page.dart';
 import 'profile.dart';
 import 'profile_controller.dart';
 import 'profile_form_page.dart';
@@ -175,6 +176,7 @@ class ProfilePage extends StatelessWidget {
                   _Link(l.changePassword,
                       () => open(ChangePasswordPage(repository: controller.repository))),
                   _Link(l.privacyTitle, () => open(const PrivacyPage())),
+                  _Link(l.sourcesTitle, () => open(const SourcesPage())),
                   _Link(l.signOut, controller.repository.signOut, arrow: false),
                   _Link(l.deleteAccount, () => _deleteAccount(context),
                       arrow: false, color: c.error),

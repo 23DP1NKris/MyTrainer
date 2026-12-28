@@ -763,5 +763,14 @@
     }
   },
   "errExerciseInWorkouts": "Vingrinājums ir lietotāju pabeigtajos treniņos, tāpēc to nevar dzēst.",
-  "privacyAgree": "Piekrītu"
+  "privacyAgree": "Piekrītu",
+  "sourcesTitle": "Licences un avoti",
+  "sourcesProductsTitle": "Produktu dati",
+  "sourcesProducts": "Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.",
+  "sourcesDesignTitle": "Fonts un ikonas",
+  "sourcesDesign": "Fonts Sofia Sans, SIL Open Font License 1.1. Ikonas Material Icons, Apache License 2.0.",
+  "sourcesCodeTitle": "Programmatūra",
+  "sourcesCode": "Lietotne izmanto atvērtā koda bibliotēkas. Svītrkodus nolasa Google ML Kit.",
+  "sourcesAll": "Visu licenču teksti",
+  "fromOpenFoodFacts": "Dati: Open Food Facts, ODbL"
 }

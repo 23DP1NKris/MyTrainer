@@ -15,6 +15,7 @@ import 'package:mytrainer/profile/profile.dart';
 import 'package:mytrainer/profile/profile_controller.dart';
 import 'package:mytrainer/profile/profile_page.dart';
 import 'package:mytrainer/profile/profile_repository.dart';
+import 'package:mytrainer/profile/sources_page.dart';
 import 'package:mytrainer/training/training.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
@@ -123,6 +124,13 @@ void main() {
     await show(tester, 'profile_360_130', app(Scaffold(body: ProfilePage(controller: c)), d),
         size: const Size(360, 1900), textScale: 1.3);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('sources credit Open Food Facts and the font', (tester) async {
+    final d = await emptyData();
+    await show(tester, 'sources_lv', app(const SourcesPage(), d));
+    expect(find.textContaining('openfoodfacts.org'), findsOneWidget);
+    expect(find.textContaining('SIL Open Font License'), findsOneWidget);
   });
 
   testWidgets('goals: PZ-02 when the nutrients do not add up, then saved (FP-16)', (tester) async {

@@ -16,7 +16,7 @@ Future<void> loadFonts() async {
   Future<void> load(String family, List<String> files) async {
     final loader = FontLoader(family);
     for (final f in files) {
-      final file = File('$dir/$f');
+      final file = File(f.contains('/') ? f : '$dir/$f');
       if (file.existsSync()) {
         loader.addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
       }
@@ -24,8 +24,8 @@ Future<void> loadFonts() async {
     await loader.load();
   }
 
-  await load('Roboto', ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf']);
-  await load('RobotoCondensed', ['RobotoCondensed-Regular.ttf', 'RobotoCondensed-Bold.ttf']);
+  await load('SofiaSans', ['assets/fonts/SofiaSans.ttf']);
+  await load('SofiaSansExtraCondensed', ['assets/fonts/SofiaSansExtraCondensed.ttf']);
   await load('MaterialIcons', ['MaterialIcons-Regular.otf']);
 }
 

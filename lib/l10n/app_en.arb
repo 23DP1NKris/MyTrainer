@@ -708,5 +708,14 @@
     }
   },
   "errExerciseInWorkouts": "The exercise is part of users' finished workouts, so it can't be deleted.",
-  "privacyAgree": "I agree"
+  "privacyAgree": "I agree",
+  "sourcesTitle": "Licences and sources",
+  "sourcesProductsTitle": "Product data",
+  "sourcesProducts": "Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.",
+  "sourcesDesignTitle": "Font and icons",
+  "sourcesDesign": "The Sofia Sans font, SIL Open Font License 1.1. Material Icons, Apache License 2.0.",
+  "sourcesCodeTitle": "Software",
+  "sourcesCode": "The app uses open-source libraries. Barcodes are read by Google ML Kit.",
+  "sourcesAll": "All licence texts",
+  "fromOpenFoodFacts": "Data: Open Food Facts, ODbL"
 }

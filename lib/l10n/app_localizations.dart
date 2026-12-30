@@ -2641,7 +2641,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourcesProducts.
   ///
   /// In lv, this message translates to:
-  /// **'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem, bet ātrās ēdināšanas produktu dati ir no McDonald\'s, Burger King, Hesburger un KFC mājaslapām Latvijā. Lietotne nav saistīta ar šiem uzņēmumiem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.'**
+  /// **'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem, bet ātrās ēdināšanas produktu dati ir no McDonald\'s, Burger King, Hesburger un KFC mājaslapām Latvijā. Lietotne nav saistīta ar šiem uzņēmumiem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License. Bieži lietotu produktu bez zīmola uzturvērtības ņemtas no ASV Lauksaimniecības departamenta datubāzes FoodData Central, kas ir publiski brīvi pieejama (CC0).'**
   String get sourcesProducts;
 
   /// No description provided for @sourcesDesignTitle.
@@ -2793,6 +2793,60 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Šīs vērtības ir precīzākas nekā aplēse no foto.'**
   String get productFoundHint;
+
+  /// No description provided for @notifOffer.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vai atgādināt par ēdienreizēm, ūdeni un treniņiem? Laikus vari mainīt jebkurā brīdī.'**
+  String get notifOffer;
+
+  /// No description provided for @notifBlocked.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atgādinājumi ir iestatīti, bet tālrunis tos nerāda, jo paziņojumi nav atļauti.'**
+  String get notifBlocked;
+
+  /// No description provided for @notifTurnOn.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ieslēgt'**
+  String get notifTurnOn;
+
+  /// No description provided for @notifAllow.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atļaut paziņojumus'**
+  String get notifAllow;
+
+  /// No description provided for @notifNotNow.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ne tagad'**
+  String get notifNotNow;
+
+  /// No description provided for @remindersSuggested.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievienot ieteiktos'**
+  String get remindersSuggested;
+
+  /// No description provided for @notifTest.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nosūtīt izmēģinājuma paziņojumu'**
+  String get notifTest;
+
+  /// No description provided for @notifTestText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Paziņojumi darbojas.'**
+  String get notifTestText;
+
+  /// No description provided for @notifAutostart.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ja atgādinājumi nepienāk, kad lietotne ir aizvērta, ierīces iestatījumos atļauj MyTrainer automātisko palaišanu. Tas bieži vajadzīgs Xiaomi, Redmi un POCO tālruņos.'**
+  String get notifAutostart;
 }
 
 class _AppLocalizationsDelegate

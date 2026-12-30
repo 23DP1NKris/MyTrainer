@@ -13,6 +13,7 @@ import 'nutrition.dart';
 Future<void> showWaterSheet(BuildContext context, DateTime day) => showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       builder: (_) => _WaterSheet(day: day),
     );
 

@@ -14,6 +14,7 @@ import '../data/local_store.dart';
 import '../profile/profile_controller.dart';
 import '../profile/profile_form_page.dart';
 import '../profile/profile_repository.dart';
+import '../profile/notifications_page.dart';
 import '../reminders/reminders.dart';
 import '../shell/app_shell.dart';
 import 'login_page.dart';
@@ -57,6 +58,7 @@ class _AuthGateState extends State<AuthGate> {
     _userId = id;
     _profile = id == null ? null : (ProfileController(_repo)..load());
     session.set(null, null);
+    unreadMessages.value = 0;
     _reminders?.stop();
     _reminders = null;
     if (mounted) setState(() {});
@@ -77,7 +79,10 @@ class _AuthGateState extends State<AuthGate> {
       return;
     }
     final profile = _profile!..follow(data);
-    data.onSynced = profile.refresh;
+    data.onSynced = () async {
+      await profile.refresh();
+      await checkMessages(data);
+    };
     session.set(data, profile);
     _reminders =
         ReminderScheduler(data, () => profile.data?.profile.workoutsPerWeek ?? 3);

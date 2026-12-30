@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../common/language_menu.dart';
 import '../common/messages.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../profile/privacy_page.dart';
 import '../profile/profile_repository.dart';
 import '../profile/validators.dart';
@@ -97,7 +98,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ]),
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
+            padding: pagePadding(context, top: 24, bottom: 24),
             child: Form(
               key: _form,
               child: Column(

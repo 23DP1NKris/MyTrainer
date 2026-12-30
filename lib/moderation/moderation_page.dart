@@ -264,7 +264,7 @@ class _ReviewPageState extends State<ReviewPage> {
     return Scaffold(
       appBar: AppBar(title: Text(widget.item.product.name)),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding: pagePadding(context, top: 4, bottom: 24),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (!widget.approved) ...[
             Panel(child: _ProductSummary(widget.item, pending: true)),

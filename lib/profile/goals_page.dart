@@ -5,6 +5,7 @@ import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../nutrition/nutrition.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart' show fmt;
 import 'nutrition_calculator.dart';
 import 'profile.dart';
@@ -120,7 +121,7 @@ class _GoalsPageState extends State<GoalsPage> {
       body: Form(
         key: _form,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: pagePadding(context, top: 8, bottom: 24),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             field(_kcal, l.energyKcal, 1000, 6000),
             field(_protein, '${l.protein}, ${l.unitG}', 0, 400, c.protein),

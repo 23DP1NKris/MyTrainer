@@ -1432,7 +1432,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourcesProducts =>
-      'Some product names, nutrition values and weights come from the Rimi and Barbora online shops, and fast food data comes from the Latvian websites of McDonald\'s, Burger King, Hesburger and KFC. The app is not connected with these companies, and the data may be out of date, so check the packaging. Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.';
+      'Some product names, nutrition values and weights come from the Rimi and Barbora online shops, and fast food data comes from the Latvian websites of McDonald\'s, Burger King, Hesburger and KFC. The app is not connected with these companies, and the data may be out of date, so check the packaging. Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License. Values of common foods without a brand come from FoodData Central, the U.S. Department of Agriculture\'s database, which is in the public domain (CC0).';
 
   @override
   String get sourcesDesignTitle => 'Font and icons';
@@ -1520,4 +1520,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get productFoundHint =>
       'These values are more exact than an estimate from a photo.';
+
+  @override
+  String get notifOffer =>
+      'Want reminders for meals, water and workouts? You can change the times whenever you like.';
+
+  @override
+  String get notifBlocked =>
+      'Your reminders are set, but the phone doesn\'t show them because notifications aren\'t allowed.';
+
+  @override
+  String get notifTurnOn => 'Turn on';
+
+  @override
+  String get notifAllow => 'Allow notifications';
+
+  @override
+  String get notifNotNow => 'Not now';
+
+  @override
+  String get remindersSuggested => 'Add the suggested ones';
+
+  @override
+  String get notifTest => 'Send a test notification';
+
+  @override
+  String get notifTestText => 'Notifications are working.';
+
+  @override
+  String get notifAutostart =>
+      'If reminders don\'t arrive while the app is closed, allow Autostart for MyTrainer in the device settings. Xiaomi, Redmi and POCO phones often need this.';
 }

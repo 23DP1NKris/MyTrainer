@@ -11,6 +11,7 @@ import '../moderation/moderation_page.dart' show confirm, loadError;
 import '../nutrition/labels.dart' show parseIn;
 import '../profile/validators.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import '../training/catalog_names.dart';
 import '../training/exercise_picker.dart';
@@ -118,7 +119,7 @@ class _ExerciseFormPageState extends State<ExerciseFormPage> with _CatalogSaving
       body: Form(
         key: _form,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: pagePadding(context, top: 8, bottom: 24),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             TextFormField(
               controller: _name,
@@ -289,7 +290,7 @@ class _ProgramFormPageState extends State<ProgramFormPage> with _CatalogSaving {
       body: Form(
         key: _form,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: pagePadding(context, top: 8, bottom: 24),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             TextFormField(
               controller: _name,

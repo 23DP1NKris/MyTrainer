@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../common/messages.dart';
 import '../profile/profile_repository.dart';
 import '../profile/validators.dart';
+import '../theme/layout.dart';
 
 class NewPasswordPage extends StatefulWidget {
   const NewPasswordPage({super.key, required this.repository});
@@ -49,7 +50,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
       appBar: AppBar(title: Text(l.newPasswordTitle)),
       body: Form(
         key: _form,
-        child: ListView(padding: const EdgeInsets.all(16), children: [
+        child: ListView(padding: pagePadding(context, top: 16, bottom: 16), children: [
           TextFormField(
             controller: _password,
             obscureText: true,

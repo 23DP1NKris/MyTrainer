@@ -7,6 +7,7 @@ import '../common/messages.dart';
 import '../data/app_data.dart';
 import '../data/local_store.dart';
 import '../data/tables.dart';
+import '../reminders/reminder_card.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
@@ -16,6 +17,7 @@ import 'nutrition.dart';
 import 'product_search_page.dart';
 import 'scan_page.dart';
 import 'water_sheet.dart';
+import 'basic_foods.dart';
 
 class NutritionPage extends StatefulWidget {
   const NutritionPage({super.key});
@@ -51,6 +53,7 @@ class NutritionPageState extends State<NutritionPage> {
             _DayHeader(day: day, today: data.today, onChange: _show),
             _WeekStrip(day: day, data: data, onSelect: _show),
             const SizedBox(height: 12),
+            const ReminderCard(),
             _EnergyPanel(summary: s),
             const SizedBox(height: 8),
             _WaterPanel(summary: s, day: day, enabled: editable),
@@ -397,7 +400,7 @@ class _EntryRow extends StatelessWidget {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(entry['name'] as String, style: context.text.bodyLarge),
+              Text(foodName(context, entry['name'] as String), style: context.text.bodyLarge),
               Text('$amount ${portion ? l.portionsShort : l.unitG}', style: context.text.bodySmall),
             ]),
           ),

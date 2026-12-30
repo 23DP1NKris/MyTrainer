@@ -16,6 +16,7 @@ import 'nutrition.dart';
 import 'product_form_page.dart';
 import 'product_repository.dart';
 import 'scan_page.dart';
+import 'basic_foods.dart';
 
 Future<void> openSearch(BuildContext context, {required DateTime day, Meal? meal}) =>
     Navigator.of(context).push(MaterialPageRoute(
@@ -72,7 +73,9 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
         .recentProducts()
         .where((p) =>
             (_category == null || p.category == _category) &&
-            matchesWords('${p.name} ${p.manufacturer ?? ''}', words))
+            matchesWords(
+                '${p.name} ${p.manufacturer ?? ''} ${(basicFoods[p.name] ?? const []).join(' ')}',
+                words))
         .toList();
     try {
       final server = await _repo.search(words, _category);
@@ -193,7 +196,7 @@ class _ProductRow extends StatelessWidget {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(p.name, style: context.text.bodyLarge),
+              Text(foodName(context, p.name), style: context.text.bodyLarge),
               if (sub.isNotEmpty) Text(sub, style: context.text.bodySmall),
             ]),
           ),

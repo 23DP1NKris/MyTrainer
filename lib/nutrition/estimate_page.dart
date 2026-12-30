@@ -16,6 +16,7 @@ import 'labels.dart';
 import 'nutrition.dart';
 import 'nutrition_page.dart';
 import 'product_repository.dart';
+import 'basic_foods.dart';
 
 class EstimatePage extends StatefulWidget {
   const EstimatePage(
@@ -248,7 +249,7 @@ class _EstimatePageState extends State<EstimatePage> {
                 for (final p in _found)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    title: Text(p.name),
+                    title: Text(foodName(context, p.name)),
                     subtitle: (p.manufacturer ?? '').isEmpty ? null : Text(p.manufacturer!),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(

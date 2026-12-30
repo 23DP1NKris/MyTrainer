@@ -1433,7 +1433,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get sourcesProducts =>
-      'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem, bet ātrās ēdināšanas produktu dati ir no McDonald\'s, Burger King, Hesburger un KFC mājaslapām Latvijā. Lietotne nav saistīta ar šiem uzņēmumiem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.';
+      'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem, bet ātrās ēdināšanas produktu dati ir no McDonald\'s, Burger King, Hesburger un KFC mājaslapām Latvijā. Lietotne nav saistīta ar šiem uzņēmumiem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License. Bieži lietotu produktu bez zīmola uzturvērtības ņemtas no ASV Lauksaimniecības departamenta datubāzes FoodData Central, kas ir publiski brīvi pieejama (CC0).';
 
   @override
   String get sourcesDesignTitle => 'Fonts un ikonas';
@@ -1521,4 +1521,34 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get productFoundHint =>
       'Šīs vērtības ir precīzākas nekā aplēse no foto.';
+
+  @override
+  String get notifOffer =>
+      'Vai atgādināt par ēdienreizēm, ūdeni un treniņiem? Laikus vari mainīt jebkurā brīdī.';
+
+  @override
+  String get notifBlocked =>
+      'Atgādinājumi ir iestatīti, bet tālrunis tos nerāda, jo paziņojumi nav atļauti.';
+
+  @override
+  String get notifTurnOn => 'Ieslēgt';
+
+  @override
+  String get notifAllow => 'Atļaut paziņojumus';
+
+  @override
+  String get notifNotNow => 'Ne tagad';
+
+  @override
+  String get remindersSuggested => 'Pievienot ieteiktos';
+
+  @override
+  String get notifTest => 'Nosūtīt izmēģinājuma paziņojumu';
+
+  @override
+  String get notifTestText => 'Paziņojumi darbojas.';
+
+  @override
+  String get notifAutostart =>
+      'Ja atgādinājumi nepienāk, kad lietotne ir aizvērta, ierīces iestatījumos atļauj MyTrainer automātisko palaišanu. Tas bieži vajadzīgs Xiaomi, Redmi un POCO tālruņos.';
 }

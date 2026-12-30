@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mytrainer/data/app_data.dart';
+import 'package:mytrainer/data/local_store.dart';
 import 'package:mytrainer/data/tables.dart';
 import 'package:mytrainer/l10n/app_localizations.dart';
 import 'package:mytrainer/nutrition/nutrition.dart';
 import 'package:mytrainer/reminders/notifications.dart';
+import 'package:mytrainer/profile/notifications_page.dart';
+import 'package:mytrainer/reminders/reminder_card.dart';
 import 'package:mytrainer/reminders/reminders.dart';
 import 'package:mytrainer/reminders/reminders_page.dart';
 
@@ -14,6 +17,29 @@ import 'support/sample.dart';
 class _Denied extends Notifications {
   @override
   Future<bool> askPermission() async => false;
+}
+
+class _Phone extends Notifications {
+  bool on = false;
+  final shown = <String>[];
+
+  @override
+  Future<bool?> get allowed async => on;
+  @override
+  Future<bool> askPermission() async => on = true;
+  @override
+  Future<void> showTest(String text, String channel) async => shown.add(text);
+  @override
+  Future<void> showMessage(String text, String channel) async => shown.add(text);
+}
+
+class _Inbox extends NotificationsRepository {
+  List<Rec> items = [
+    {'id': 'b', 'text': 'Jūsu pievienotais produkts "Kefīrs" ir apstiprināts.', 'is_read': false},
+    {'id': 'a', 'text': 'Vecāks', 'is_read': false},
+  ];
+  @override
+  Future<List<Rec>> unread() async => items;
 }
 
 const all = {1, 2, 3, 4, 5, 6, 7};
@@ -92,6 +118,63 @@ void main() {
     final p = plan(d);
     expect(p, hasLength(400));
     expect(p.map((x) => x.id).toSet(), hasLength(400));
+  });
+
+  test('suggested reminders follow the planned workouts and pass the limit', () {
+    var n = 0;
+    final r = suggestedReminders(() => '${n++}', 4);
+    expect(r, hasLength(lessThanOrEqualTo(maxReminders)));
+    expect(r.map((x) => x.id).toSet(), hasLength(r.length));
+    expect(r.singleWhere((x) => x.type == ReminderType.workout).weekdays, {1, 2, 4, 5});
+    expect(r.first.times, [600, 780, 960, 1140, 1320]);
+    for (var w = 1; w <= 7; w++) {
+      final days = suggestedReminders(() => '', w).singleWhere((x) => x.type == ReminderType.workout);
+      expect(days.weekdays, hasLength(w));
+    }
+  });
+
+  test("a moderator's decision is shown on the phone once", () async {
+    final phone = _Phone();
+    notifications = phone;
+    addTearDown(() => notifications = Notifications());
+    final d = await emptyData();
+    final inbox = _Inbox();
+    await checkMessages(d, inbox);
+    await checkMessages(d, inbox);
+    expect(phone.shown, hasLength(1));
+    expect(phone.shown.single, contains('Kefīrs'));
+    expect(unreadMessages.value, 2);
+    inbox.items = [];
+    await checkMessages(d, inbox);
+    expect(unreadMessages.value, 0);
+  });
+
+  testWidgets('the card asks for permission and adds reminders', (tester) async {
+    final phone = _Phone();
+    notifications = phone;
+    addTearDown(() => notifications = Notifications());
+    final d = await withGoal();
+    await show(tester, 'reminder_card', app(const Scaffold(body: ReminderCard()), d));
+    await tester.tap(find.byType(FilledButton));
+    await tester.pumpAndSettle();
+    expect(d.reminders(), hasLength(4));
+    expect(find.byType(FilledButton), findsNothing);
+    // Reminders are set but the phone blocks them.
+    phone.on = false;
+    await show(tester, 'reminder_card_blocked', app(ReminderCard(key: UniqueKey()), d));
+    await tester.tap(find.byType(TextButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextButton), findsNothing);
+  });
+
+  testWidgets('the test button shows a notification', (tester) async {
+    final phone = _Phone();
+    notifications = phone;
+    addTearDown(() => notifications = Notifications());
+    await show(tester, 'reminders_empty', app(const RemindersPage(), await withGoal()));
+    await tester.tap(find.text(l.notifTest));
+    await tester.pumpAndSettle();
+    expect(phone.shown, [l.notifTestText]);
   });
 
   testWidgets('list and form', (tester) async {

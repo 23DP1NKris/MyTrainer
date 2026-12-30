@@ -146,6 +146,7 @@ class WorkoutDetailPage extends StatelessWidget {
   Future<void> _edit(BuildContext context, Rec set) => showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
         builder: (_) => _EditSet(set: set),
       );
 }

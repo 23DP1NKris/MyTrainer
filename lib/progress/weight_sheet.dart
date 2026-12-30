@@ -16,6 +16,7 @@ import '../nutrition/nutrition.dart' show Diary;
 Future<void> showWeightSheet(BuildContext context) => showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       builder: (_) => const _WeightSheet(),
     );
 

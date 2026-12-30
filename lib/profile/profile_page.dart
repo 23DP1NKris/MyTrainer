@@ -150,8 +150,12 @@ class ProfilePage extends StatelessWidget {
                 _Group([
                   _Link(l.reminders, () => open(const RemindersPage()),
                       value: reminders == 0 ? null : '$reminders'),
-                  _Link(l.notificationsTitle,
-                      () => open(NotificationsPage(repository: NotificationsRepository()))),
+                  ValueListenableBuilder(
+                    valueListenable: unreadMessages,
+                    builder: (context, n, _) => _Link(l.notificationsTitle,
+                        () => open(NotificationsPage(repository: NotificationsRepository())),
+                        value: n == 0 ? null : '$n'),
+                  ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 6, 12, 6),
                     child: Row(children: [

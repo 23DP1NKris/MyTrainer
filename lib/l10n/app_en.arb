@@ -711,7 +711,7 @@
   "privacyAgree": "I agree",
   "sourcesTitle": "Licences and sources",
   "sourcesProductsTitle": "Product data",
-  "sourcesProducts": "Some product names, nutrition values and weights come from the Rimi and Barbora online shops, and fast food data comes from the Latvian websites of McDonald's, Burger King, Hesburger and KFC. The app is not connected with these companies, and the data may be out of date, so check the packaging. Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.",
+  "sourcesProducts": "Some product names, nutrition values and weights come from the Rimi and Barbora online shops, and fast food data comes from the Latvian websites of McDonald's, Burger King, Hesburger and KFC. The app is not connected with these companies, and the data may be out of date, so check the packaging. Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License. Values of common foods without a brand come from FoodData Central, the U.S. Department of Agriculture's database, which is in the public domain (CC0).",
   "sourcesDesignTitle": "Font and icons",
   "sourcesDesign": "The Sofia Sans font, SIL Open Font License 1.1. Material Icons, Apache License 2.0.",
   "sourcesCodeTitle": "Software",
@@ -767,5 +767,14 @@
   "eatenAll": "All of it",
   "recognisedItems": "What is in the photo",
   "productFound": "Found in the product list",
-  "productFoundHint": "These values are more exact than an estimate from a photo."
+  "productFoundHint": "These values are more exact than an estimate from a photo.",
+  "notifOffer": "Want reminders for meals, water and workouts? You can change the times whenever you like.",
+  "notifBlocked": "Your reminders are set, but the phone doesn't show them because notifications aren't allowed.",
+  "notifTurnOn": "Turn on",
+  "notifAllow": "Allow notifications",
+  "notifNotNow": "Not now",
+  "remindersSuggested": "Add the suggested ones",
+  "notifTest": "Send a test notification",
+  "notifTestText": "Notifications are working.",
+  "notifAutostart": "If reminders don't arrive while the app is closed, allow Autostart for MyTrainer in the device settings. Xiaomi, Redmi and POCO phones often need this."
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../common/messages.dart';
 import '../data/local_store.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'entry_page.dart';
 import 'nutrition.dart';
@@ -61,7 +62,7 @@ class _ProductFormPageState extends State<ProductFormPage> {
     return Scaffold(
       appBar: AppBar(title: Text(l.newProduct)),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding: pagePadding(context, top: 4, bottom: 24),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (widget.notice != null) ...[
             Panel(child: Text(widget.notice!, style: context.text.bodyLarge)),

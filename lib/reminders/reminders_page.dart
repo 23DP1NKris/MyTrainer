@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'notifications.dart';
+import 'reminder_card.dart';
 import 'reminders.dart';
 
 String reminderLabel(AppLocalizations l, ReminderType t) => switch (t) {
@@ -43,7 +44,35 @@ class RemindersPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.reminders)),
       body: ListView(padding: pagePadding(context, top: 4, bottom: 24), children: [
-        if (all.isEmpty) EmptyState(text: l.remindersNone),
+        NotificationsAllowed(
+          builder: (context, allowed, refresh) => allowed != false || all.isEmpty
+              ? const SizedBox.shrink()
+              : Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Panel(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(l.notifBlocked, style: context.text.bodyLarge),
+                      const SizedBox(height: 10),
+                      FilledButton(
+                        onPressed: () async {
+                          await askForNotifications(context);
+                          refresh();
+                        },
+                        child: Text(l.notifAllow),
+                      ),
+                    ]),
+                  ),
+                ),
+        ),
+        if (all.isEmpty)
+          EmptyState(
+            text: l.remindersNone,
+            action: l.remindersSuggested,
+            onAction: () async {
+              await addSuggestedReminders(context);
+              if (context.mounted) await askForNotifications(context);
+            },
+          ),
         for (final r in all)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -81,6 +110,26 @@ class RemindersPage extends StatelessWidget {
               ]),
             ),
           ),
+        const SizedBox(height: 12),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: () async {
+              if (await askForNotifications(context)) {
+                await notifications.showTest(l.notifTestText, l.reminders);
+              }
+            },
+            child: Text(l.notifTest),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 4, 12, 0),
+          child: Text(l.notifAutostart, style: context.text.bodySmall),
+        ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(onPressed: openAppSettings, child: Text(l.openSettings)),
+        ),
       ]),
       bottomNavigationBar: SafeArea(
         minimum: rowPadding(context, top: 8, bottom: 16),
@@ -120,7 +169,6 @@ class _ReminderFormPageState extends State<ReminderFormPage> {
       setState(() => _dayError = true);
       return;
     }
-    final l = context.l10n;
     final data = context.dataNow;
     final nav = Navigator.of(context);
     await data.saveReminder(Reminder(
@@ -132,26 +180,8 @@ class _ReminderFormPageState extends State<ReminderFormPage> {
       enabled: widget.reminder?.enabled ?? true,
     ));
     // FP-54: the reminder is saved either way.
-    final allowed = await notifications.askPermission();
-    if (!mounted) return;
-    if (!allowed) {
-      await showDialog<void>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          content: Text(l.msgNotificationsOff),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.close)),
-            FilledButton(
-                onPressed: () {
-                  Navigator.pop(ctx);
-                  openAppSettings();
-                },
-                child: Text(l.openSettings)),
-          ],
-        ),
-      );
-    }
-    nav.pop();
+    if (mounted) await askForNotifications(context);
+    if (mounted) nav.pop();
   }
 
   @override

@@ -423,7 +423,7 @@
   "privacyAgree": "Принимаю",
   "sourcesTitle": "Лицензии и источники",
   "sourcesProductsTitle": "Данные о продуктах",
-  "sourcesProducts": "Часть названий продуктов, данных о пищевой ценности и массе взята из интернет-магазинов Rimi и Barbora, а данные о фастфуде — с латвийских сайтов McDonald's, Burger King, Hesburger и KFC. Приложение не связано с этими компаниями, а данные могли устареть, поэтому проверяйте упаковку. Часть данных о продуктах взята из Open Food Facts (openfoodfacts.org). База данных доступна по лицензии Open Database License (ODbL), её содержимое — по Database Contents License.",
+  "sourcesProducts": "Часть названий продуктов, данных о пищевой ценности и массе взята из интернет-магазинов Rimi и Barbora, а данные о фастфуде — с латвийских сайтов McDonald's, Burger King, Hesburger и KFC. Приложение не связано с этими компаниями, а данные могли устареть, поэтому проверяйте упаковку. Часть данных о продуктах взята из Open Food Facts (openfoodfacts.org). База данных доступна по лицензии Open Database License (ODbL), её содержимое — по Database Contents License. Пищевая ценность распространённых продуктов без марки взята из базы FoodData Central Министерства сельского хозяйства США, которая находится в общественном достоянии (CC0).",
   "sourcesDesignTitle": "Шрифт и иконки",
   "sourcesDesign": "Шрифт Sofia Sans, SIL Open Font License 1.1. Иконки Material Icons, Apache License 2.0.",
   "sourcesCodeTitle": "Программное обеспечение",
@@ -448,5 +448,14 @@
   "eatenAll": "Всё",
   "recognisedItems": "Что на фото",
   "productFound": "Найдено в списке продуктов",
-  "productFoundHint": "Эти значения точнее, чем оценка по фото."
+  "productFoundHint": "Эти значения точнее, чем оценка по фото.",
+  "notifOffer": "Напоминать о приёмах пищи, воде и тренировках? Время можно изменить в любой момент.",
+  "notifBlocked": "Напоминания настроены, но телефон их не показывает, потому что уведомления не разрешены.",
+  "notifTurnOn": "Включить",
+  "notifAllow": "Разрешить уведомления",
+  "notifNotNow": "Не сейчас",
+  "remindersSuggested": "Добавить рекомендуемые",
+  "notifTest": "Отправить пробное уведомление",
+  "notifTestText": "Уведомления работают.",
+  "notifAutostart": "Если напоминания не приходят, когда приложение закрыто, разрешите MyTrainer автозапуск в настройках устройства. Это часто нужно на телефонах Xiaomi, Redmi и POCO."
 }

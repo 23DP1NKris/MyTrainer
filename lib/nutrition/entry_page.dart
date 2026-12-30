@@ -12,6 +12,7 @@ import 'estimate_page.dart';
 import 'labels.dart';
 import 'nutrition.dart';
 import 'nutrition_page.dart';
+import 'basic_foods.dart';
 
 Future<void> openProduct(BuildContext context, Product p,
         {required DateTime day, required Meal meal, bool replace = false}) {
@@ -156,7 +157,7 @@ class _EntryPageState extends State<EntryPage> {
         ],
       ),
       body: ListView(padding: pagePadding(context, top: 8, bottom: 24), children: [
-        Text(_p.name, style: context.text.headlineSmall),
+        Text(foodName(context, _p.name), style: context.text.headlineSmall),
         if ((_p.manufacturer ?? '').isNotEmpty)
           Text(_p.manufacturer!, style: context.text.bodySmall),
         if (_p.row['source'] == 'open_food_facts')

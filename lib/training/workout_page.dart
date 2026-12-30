@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../data/app_data.dart';
+import '../l10n/app_localizations.dart';
 import '../reminders/notifications.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
@@ -71,8 +72,19 @@ class _WorkoutPageState extends State<WorkoutPage> {
       }
     });
     if (s.done) {
-      unawaited(notifications.scheduleRest(_w!.restUntil!, l.restOver, l.restOverText, l.restChannel));
+      unawaited(_scheduleRest(_w!.restUntil!, l));
     }
+  }
+
+  Future<void> _scheduleRest(DateTime until, AppLocalizations l) async {
+    // Asked once, when the first rest starts and it is clear what it is for.
+    const asked = 'rest_permission_asked';
+    if (_data.setting(asked) == null) {
+      await _data.setSetting(asked, '1');
+      await notifications.askPermission();
+      if (!mounted || _w?.restUntil != until) return;
+    }
+    await notifications.scheduleRest(until, l.restOver, l.restOverText, l.restChannel);
   }
 
   void _stopRest() {

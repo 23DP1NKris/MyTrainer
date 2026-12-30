@@ -6,6 +6,7 @@ import '../common/messages.dart';
 import '../data/app_data.dart';
 import '../nutrition/nutrition_page.dart';
 import '../nutrition/scan_page.dart';
+import '../profile/notifications_page.dart';
 import '../profile/profile_page.dart';
 import '../progress/progress_page.dart';
 import '../reminders/notifications.dart';
@@ -45,7 +46,13 @@ class AppShellState extends State<AppShell> {
     if (type == null || !mounted) return;
     notifications.opened.value = null;
     Navigator.of(context).popUntil((r) => r.isFirst);
-    select(type == ReminderType.workout ? 1 : 0);
+    if (type == Notifications.messages) {
+      select(3);
+      Navigator.of(context).push(MaterialPageRoute<void>(
+          builder: (_) => NotificationsPage(repository: NotificationsRepository())));
+      return;
+    }
+    select(type == ReminderType.workout.name ? 1 : 0);
   }
 
   void select(int i) => setState(() {
@@ -80,15 +87,18 @@ class AppShellState extends State<AppShell> {
               ),
             ),
           Expanded(
-            child: MediaQuery.removePadding(
-              context: context,
-              removeTop: offline,
-              child: IndexedStack(index: _tab, children: [
-                NutritionPage(key: _nutrition),
-                page(1, const TrainingPage()),
-                page(2, const ProgressPage()),
-                page(3, ProfilePage(controller: AppScope.of(context).profile!)),
-              ]),
+            // The scaffold's own context: its bottom space includes the bar.
+            child: Builder(
+              builder: (context) => MediaQuery.removePadding(
+                context: context,
+                removeTop: offline,
+                child: IndexedStack(index: _tab, children: [
+                  NutritionPage(key: _nutrition),
+                  page(1, const TrainingPage()),
+                  page(2, const ProgressPage()),
+                  page(3, ProfilePage(controller: AppScope.of(context).profile!)),
+                ]),
+              ),
             ),
           ),
         ]),
@@ -134,7 +144,13 @@ class _NavBar extends StatelessWidget {
             onTap: () => onSelect(i),
             radius: 40,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              GlyphIcon(g, color: color, filled: on),
+              i == 3
+                  ? ValueListenableBuilder(
+                      valueListenable: unreadMessages,
+                      builder: (_, n, child) => Badge(isLabelVisible: n > 0, child: child),
+                      child: GlyphIcon(g, color: color, filled: on),
+                    )
+                  : GlyphIcon(g, color: color, filled: on),
               const SizedBox(height: 4),
               Text(label,
                   maxLines: 1,

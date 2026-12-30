@@ -766,7 +766,7 @@
   "privacyAgree": "Piekrītu",
   "sourcesTitle": "Licences un avoti",
   "sourcesProductsTitle": "Produktu dati",
-  "sourcesProducts": "Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem, bet ātrās ēdināšanas produktu dati ir no McDonald's, Burger King, Hesburger un KFC mājaslapām Latvijā. Lietotne nav saistīta ar šiem uzņēmumiem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.",
+  "sourcesProducts": "Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem, bet ātrās ēdināšanas produktu dati ir no McDonald's, Burger King, Hesburger un KFC mājaslapām Latvijā. Lietotne nav saistīta ar šiem uzņēmumiem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License. Bieži lietotu produktu bez zīmola uzturvērtības ņemtas no ASV Lauksaimniecības departamenta datubāzes FoodData Central, kas ir publiski brīvi pieejama (CC0).",
   "sourcesDesignTitle": "Fonts un ikonas",
   "sourcesDesign": "Fonts Sofia Sans, SIL Open Font License 1.1. Ikonas Material Icons, Apache License 2.0.",
   "sourcesCodeTitle": "Programmatūra",
@@ -822,5 +822,14 @@
   "eatenAll": "Visu",
   "recognisedItems": "Kas ir fotoattēlā",
   "productFound": "Atrasts produktu sarakstā",
-  "productFoundHint": "Šīs vērtības ir precīzākas nekā aplēse no foto."
+  "productFoundHint": "Šīs vērtības ir precīzākas nekā aplēse no foto.",
+  "notifOffer": "Vai atgādināt par ēdienreizēm, ūdeni un treniņiem? Laikus vari mainīt jebkurā brīdī.",
+  "notifBlocked": "Atgādinājumi ir iestatīti, bet tālrunis tos nerāda, jo paziņojumi nav atļauti.",
+  "notifTurnOn": "Ieslēgt",
+  "notifAllow": "Atļaut paziņojumus",
+  "notifNotNow": "Ne tagad",
+  "remindersSuggested": "Pievienot ieteiktos",
+  "notifTest": "Nosūtīt izmēģinājuma paziņojumu",
+  "notifTestText": "Paziņojumi darbojas.",
+  "notifAutostart": "Ja atgādinājumi nepienāk, kad lietotne ir aizvērta, ierīces iestatījumos atļauj MyTrainer automātisko palaišanu. Tas bieži vajadzīgs Xiaomi, Redmi un POCO tālruņos."
 }

@@ -1443,7 +1443,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sourcesProducts =>
-      'Часть названий продуктов, данных о пищевой ценности и массе взята из интернет-магазинов Rimi и Barbora, а данные о фастфуде — с латвийских сайтов McDonald\'s, Burger King, Hesburger и KFC. Приложение не связано с этими компаниями, а данные могли устареть, поэтому проверяйте упаковку. Часть данных о продуктах взята из Open Food Facts (openfoodfacts.org). База данных доступна по лицензии Open Database License (ODbL), её содержимое — по Database Contents License.';
+      'Часть названий продуктов, данных о пищевой ценности и массе взята из интернет-магазинов Rimi и Barbora, а данные о фастфуде — с латвийских сайтов McDonald\'s, Burger King, Hesburger и KFC. Приложение не связано с этими компаниями, а данные могли устареть, поэтому проверяйте упаковку. Часть данных о продуктах взята из Open Food Facts (openfoodfacts.org). База данных доступна по лицензии Open Database License (ODbL), её содержимое — по Database Contents License. Пищевая ценность распространённых продуктов без марки взята из базы FoodData Central Министерства сельского хозяйства США, которая находится в общественном достоянии (CC0).';
 
   @override
   String get sourcesDesignTitle => 'Шрифт и иконки';
@@ -1530,4 +1530,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get productFoundHint => 'Эти значения точнее, чем оценка по фото.';
+
+  @override
+  String get notifOffer =>
+      'Напоминать о приёмах пищи, воде и тренировках? Время можно изменить в любой момент.';
+
+  @override
+  String get notifBlocked =>
+      'Напоминания настроены, но телефон их не показывает, потому что уведомления не разрешены.';
+
+  @override
+  String get notifTurnOn => 'Включить';
+
+  @override
+  String get notifAllow => 'Разрешить уведомления';
+
+  @override
+  String get notifNotNow => 'Не сейчас';
+
+  @override
+  String get remindersSuggested => 'Добавить рекомендуемые';
+
+  @override
+  String get notifTest => 'Отправить пробное уведомление';
+
+  @override
+  String get notifTestText => 'Уведомления работают.';
+
+  @override
+  String get notifAutostart =>
+      'Если напоминания не приходят, когда приложение закрыто, разрешите MyTrainer автозапуск в настройках устройства. Это часто нужно на телефонах Xiaomi, Redmi и POCO.';
 }

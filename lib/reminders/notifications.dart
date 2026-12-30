@@ -14,14 +14,19 @@ Notifications notifications = Notifications();
 
 class Notifications {
   static const _restId = 1;
+  static const _testId = 2;
+  static const _messageId = 3;
+
+  /// What a tap on a moderator's decision opens.
+  static const messages = 'messages';
 
   final _plugin = FlutterLocalNotificationsPlugin();
 
-  /// The kind of reminder the user tapped; the app opens its section (IZ-07).
-  final opened = ValueNotifier<ReminderType?>(null);
+  /// What the user tapped: the name of a [ReminderType] or [messages]. The app
+  /// opens its section (IZ-07).
+  final opened = ValueNotifier<String?>(null);
 
-  void _open(String? payload) =>
-      opened.value = ReminderType.values.asNameMap()[payload] ?? opened.value;
+  void _open(String? payload) => opened.value = payload ?? opened.value;
 
   Future<bool>? _ready;
 
@@ -57,8 +62,32 @@ class Notifications {
   Future<bool> askPermission() async =>
       await _init() && (await _android?.requestNotificationsPermission() ?? false);
 
-  Future<bool> get allowed async =>
-      await _init() && (await _android?.areNotificationsEnabled() ?? false);
+  /// Null where the app can't show notifications at all.
+  Future<bool?> get allowed async =>
+      await _init() ? await _android?.areNotificationsEnabled() ?? false : null;
+
+  Future<void> _show(int id, String text, String channelId, String channel, [String? payload]) async {
+    if (!await _init()) return;
+    try {
+      await _plugin.show(
+        id: id,
+        title: 'MyTrainer',
+        body: text,
+        payload: payload,
+        notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails(channelId, channel,
+                importance: Importance.high, priority: Priority.high)),
+      );
+    } on PlatformException catch (e) {
+      debugPrint('Notification not shown: ${e.code}');
+    }
+  }
+
+  Future<void> showTest(String text, String channel) =>
+      _show(_testId, text, 'reminders', channel);
+
+  Future<void> showMessage(String text, String channel) =>
+      _show(_messageId, text, 'messages', channel, messages);
 
   Future<void> scheduleRest(DateTime at, String title, String text, String channel) => schedule(
       _restId,
@@ -113,7 +142,7 @@ class Notifications {
     if (!await _init()) return;
     final before = _scheduled ??= {
       for (final p in await _plugin.pendingNotificationRequests())
-        if (p.id != _restId) p.id: p.body ?? '',
+        if (p.id >= firstReminderId) p.id: p.body ?? '',
     };
     final wanted = {for (final p in plan) p.id: p};
     for (final id in before.keys.toList()) {

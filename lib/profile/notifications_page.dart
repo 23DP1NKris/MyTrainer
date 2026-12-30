@@ -2,9 +2,12 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../common/locale_controller.dart';
 import '../common/messages.dart';
+import '../data/app_data.dart';
 import '../data/local_store.dart';
 import '../l10n/app_localizations.dart';
+import '../reminders/notifications.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
@@ -20,6 +23,23 @@ String notificationText(AppLocalizations l, String text) {
   return text;
 }
 
+/// Shown as a mark on the profile tab.
+final unreadMessages = ValueNotifier(0);
+
+/// After a sync: counts unread messages and shows new ones on the phone.
+Future<void> checkMessages(AppData data, [NotificationsRepository? repository]) async {
+  const seen = 'message_shown';
+  final unread = await (repository ?? NotificationsRepository()).unread();
+  unreadMessages.value = unread.length;
+  if (unread.isEmpty) return;
+  // The newest comes first; several at once are one notification.
+  final newest = unread.first;
+  if (data.setting(seen) == newest['id']) return;
+  await data.setSetting(seen, newest['id'] as String);
+  final l = lookupAppLocalizations(appLocale.value);
+  await notifications.showMessage(notificationText(l, newest['text'] as String), l.notificationsTitle);
+}
+
 class NotificationsRepository {
   NotificationsRepository([this._client]);
   final SupabaseClient? _client;
@@ -31,6 +51,14 @@ class NotificationsRepository {
       .select()
       .order('created_at', ascending: false)
       .limit(100)
+      .timeout(_limit);
+
+  Future<List<Rec>> unread() => _db
+      .from('notifications')
+      .select()
+      .eq('is_read', false)
+      .order('created_at', ascending: false)
+      .limit(20)
       .timeout(_limit);
 
   Future<void> markRead() =>
@@ -67,6 +95,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
         _failed = false;
       });
       if (items.any((n) => n['is_read'] == false)) await widget.repository.markRead();
+      unreadMessages.value = 0;
     } catch (_) {
       if (mounted && _items == null) setState(() => _failed = true);
     }

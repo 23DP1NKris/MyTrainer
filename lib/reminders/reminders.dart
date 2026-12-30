@@ -77,6 +77,26 @@ String timeText(int minutes) =>
 
 const maxReminders = 10;
 
+/// Smaller numbers belong to the app's other notifications.
+const firstReminderId = 100;
+
+/// A start for users without reminders: two meals, water every three hours and
+/// as many training days as planned.
+List<Reminder> suggestedReminders(String Function() newId, int workoutsPerWeek) {
+  const everyDay = {1, 2, 3, 4, 5, 6, 7};
+  const days = [
+    {3}, {1, 4}, {1, 3, 5}, {1, 2, 4, 5}, {1, 2, 3, 4, 5}, {1, 2, 3, 4, 5, 6}, everyDay, //
+  ];
+  Reminder r(ReminderType type, int hour, Set<int> weekdays, [int? interval]) => Reminder(
+      id: newId(), type: type, minutes: hour * 60, weekdays: weekdays, intervalHours: interval);
+  return [
+    r(ReminderType.water, 10, everyDay, 3),
+    r(ReminderType.nutrition, 13, everyDay),
+    r(ReminderType.workout, 18, days[(workoutsPerWeek - 1).clamp(0, 6)]),
+    r(ReminderType.nutrition, 20, everyDay),
+  ];
+}
+
 class PlannedNotification {
   const PlannedNotification(this.at, this.type, this.text);
   final DateTime at;
@@ -84,7 +104,7 @@ class PlannedNotification {
   final String text;
 
   /// The same moment and kind always get the same number.
-  int get id => 100 + (at.millisecondsSinceEpoch ~/ 60000 * 3 + type.index) % 0x3fffffff;
+  int get id => firstReminderId + (at.millisecondsSinceEpoch ~/ 60000 * 3 + type.index) % 0x3fffffff;
 }
 
 extension Reminders on AppData {

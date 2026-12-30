@@ -230,6 +230,56 @@ mcdonald|mcdonald|макдон,макдак
 hesburger|hesburger|хесбург,гесбург
 burger king|burger king|бургер кинг
 kfc|kfc|кфс
+selerij|celery,celeriac|сельдер
+redis|radish|редис
+racen|turnip|репа
+kali|swede,rutabaga|брюкв
+puravi,puravs|leek|порей
+sipolloki|spring onion,scallion,chive|зеленый лук
+spargel|asparagus|спарж
+ingver|ginger|имбир
+petersil|parsley|петрушк
+rukol|rocket,arugula|руккол
+lapu kapost|kale|кале
+briseles|brussels,sprout|брюссел
+kolrab|kohlrabi|кольраб
+skabet,skabeti kapost|sauerkraut|квашен
+marinet|pickled,marinated|маринован,солен
+gailen|chanterelle|лисичк
+batat|sweet potato|батат
+biezen,biezeni|mashed,mash,puree|пюре
+granatabol|pomegranate|гранат
+hurma|persimmon|хурм
+vige,viges|fig|инжир
+papaij|papaya|папай
+pomelo|pomelo|помело
+laim|lime|лайм
+nektarin|nectarine|нектарин
+kazen|blackberry,blackberries|ежевик
+janog|red currant,redcurrant|красная смородин
+erkskog|gooseberry,gooseberries|крыжовник
+grub|barley|перлов
+bulgur|bulgur|булгур
+kuskus|couscous|кускус
+kvinoj|quinoa|киноа
+pita|pita|пита
+grauzdet|toasted,toast|тост,поджарен
+kultenis|scrambled|болтун
+mocarel|mozzarella|моцарел
+linsekl|flax,flaxseed,linseed|льна
+cia|chia|чиа
+oliv|olive|олив
+raps|rapeseed,canola|рапс
+varit|boiled,cooked|варен,отварн
+cept,krasni cept|fried,baked,roasted,roast,grilled|жарен,запечен,печен
+svaig|fresh,raw|свеж,сырой,сырая
+saldet|frozen|заморож
+kupinat|smoked|копчен
+balt|white|бел
+melna,melnais,melnie|black|черн
+sarkan|red|красн
+zala,zalie,zalas|green|зелен
+dzelten|yellow|желт
 bezglut|gluten free|без глютен,безглютен
 bezlaktoz|lactose free|безлактоз
 vegan,augu|vegan,plant|веган,растител

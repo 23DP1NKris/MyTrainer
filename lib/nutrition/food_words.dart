@@ -187,6 +187,13 @@ kola,cola|cola,coke|кола
 dzerien|drink,beverage|напит
 tej,teja|tea|чай
 kafij|coffee|кофе
+latte|latte|латте
+cappuccino,kapucin|cappuccino|капучин
+espresso|espresso|эспрессо
+americano|americano|американо
+fanta|fanta|фант
+sprite|sprite|спрайт
+pepsi|pepsi|пепси
 kvas|kvass|квас
 alus|beer|пиво
 vins,vina|wine|вино
@@ -196,19 +203,29 @@ zup|soup|суп,борщ
 bors|borscht|борщ
 buljon|broth,stock|бульон
 burger|burger,hamburger|бургер,гамбургер
+cizburger,siera burger,cheeseburger|cheeseburger|чизбургер
+big mac|big mac|биг мак,бигмак
+whopper|whopper|воппер
+mcchicken|mcchicken|макчикен
+mcflurry|mcflurry|макфлурри
 hotdog|hot dog,hotdog|хот-дог,хотдог
 pica,pitsa|pizza|пицц
 kebab|kebab,doner|кебаб,шаурм
 sasl|shashlik,skewer|шашлык
 suši,susi|sushi|суши,ролл
-nageti,naget|nugget|наггетс
+nageti,naget,nugget,mcnugget|nugget,mcnugget|наггетс
 sviestmaiz|sandwich|бутерброд,сэндвич
-sparnin|wing|крыл
+sparnin|wing,chicken wing,hot wing|крыл,куриные крыл
 fileja,filej|fillet,breast|филе,грудк
 kruskal|cutlet meat,brisket|грудинк
 kokteil|milkshake,shake,cocktail|коктейл
 desert|dessert,pudding|десерт
 puding|pudding|пудинг
+barbekj,bbq|barbecue,bbq|барбекю
+brokast|breakfast|завтрак
+braunij,brownie|brownie|брауни
+tiramisu|tiramisu|тирамису
+piena kokteil,saldejuma kokteil|milkshake,milk shake|молочный коктейл
 mcdonald|mcdonald|макдон,макдак
 hesburger|hesburger|хесбург,гесбург
 burger king|burger king|бургер кинг
@@ -248,9 +265,22 @@ List<List<String>> searchWords(String query) {
         continue;
       }
     }
-    words.add([typed[i], ..._related(typed[i])]);
+    words.add({typed[i], ..._related(typed[i]), ..._latin(typed[i])}.take(40).toList());
   }
   return words;
+}
+
+/// Brands keep their Latin name on the package: "сельга" is Selga.
+List<String> _latin(String word) {
+  const from = 'абвгдезийклмнопрстуфхцчшщыэюяж';
+  const to = 'abvgdeziiklmnoprstufhccssieuaz';
+  if (word.length < 4 || !from.contains(word[0])) return const [];
+  return [
+    [
+      for (final c in word.split(''))
+        if (from.contains(c)) to[from.indexOf(c)] else if (c != 'ь' && c != 'ъ') c,
+    ].join()
+  ];
 }
 
 List<String> _related(String word, {bool pair = false}) {

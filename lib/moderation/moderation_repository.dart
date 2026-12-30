@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/local_store.dart';
 import '../nutrition/product_repository.dart';
+import '../nutrition/food_words.dart';
 import '../nutrition/nutrition.dart';
 
 /// One row of IZ-06.
@@ -41,7 +42,7 @@ class ModerationRepository {
     ];
   }
 
-  Future<List<Product>> approved(String query) => ProductRepository(_client).search(query, null);
+  Future<List<Product>> approved(String query) => ProductRepository(_client).search(searchWords(query), null);
 
   /// Changes data and, with [status], decides about the product.
   Future<void> save(String id, Rec fields, {String? status, String? reason}) async {

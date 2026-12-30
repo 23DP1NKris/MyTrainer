@@ -8,6 +8,7 @@ import '../nutrition/entry_page.dart' show DayField;
 import '../profile/profile.dart';
 import '../profile/validators.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'progress.dart';
 import '../nutrition/nutrition.dart' show Diary;
@@ -51,7 +52,7 @@ class _WeightSheetState extends State<_WeightSheet> {
     final data = context.data;
     final all = data.allWeights().reversed.toList();
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
+      padding: sheetPadding(context),
       child: SafeArea(
         child: Column(
             mainAxisSize: MainAxisSize.min,

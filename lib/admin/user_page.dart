@@ -8,6 +8,7 @@ import '../profile/profile_controller.dart';
 import '../profile/profile_form_page.dart';
 import '../profile/profile_repository.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'admin_page.dart' show roleLabel;
 import 'admin_repository.dart';
@@ -116,7 +117,7 @@ class _UserPageState extends State<UserPage> {
           ? EmptyState(text: loadError(l, _error!), action: l.retry, onAction: _load)
           : p == null
               ? const Center(child: CircularProgressIndicator())
-              : ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
+              : ListView(padding: pagePadding(context, top: 0, bottom: 24), children: [
                   Text('${widget.user.email}\n${l.registeredOn(formatDate(widget.user.createdAt))}',
                       style: context.text.bodyMedium),
                   SectionTitle(l.role),

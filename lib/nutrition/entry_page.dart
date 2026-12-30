@@ -6,6 +6,7 @@ import '../common/messages.dart';
 import '../data/local_store.dart';
 import '../data/tables.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'estimate_page.dart';
 import 'labels.dart';
@@ -154,12 +155,13 @@ class _EntryPageState extends State<EntryPage> {
             ),
         ],
       ),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
+      body: ListView(padding: pagePadding(context, top: 8, bottom: 24), children: [
         Text(_p.name, style: context.text.headlineSmall),
         if ((_p.manufacturer ?? '').isNotEmpty)
           Text(_p.manufacturer!, style: context.text.bodySmall),
         if (_p.row['source'] == 'open_food_facts')
           Text(l.fromOpenFoodFacts, style: context.text.bodySmall),
+        if (_p.weightEstimated) Text(l.weightEstimated, style: context.text.bodySmall),
         const SizedBox(height: 16),
         Panel(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -200,7 +202,9 @@ class _EntryPageState extends State<EntryPage> {
           SegmentedButton<bool>(
             showSelectedIcon: false,
             segments: [
-              ButtonSegment(value: true, label: Text(l.unitPortion(_p.servingG!))),
+              ButtonSegment(value: true, label: Text(_p.weightEstimated
+                      ? l.unitPortionAbout(_p.servingG!)
+                      : l.unitPortion(_p.servingG!))),
               ButtonSegment(value: false, label: Text(l.unitG)),
             ],
             selected: {_portions},

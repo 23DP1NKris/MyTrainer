@@ -8,8 +8,8 @@ import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../data/app_data.dart';
 import '../nutrition/nutrition.dart';
-import '../shell/app_shell.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'leaderboard.dart';
 import 'leaderboard_view.dart';
@@ -65,7 +65,7 @@ class _ProgressPageState extends State<ProgressPage> {
       child: RefreshIndicator(
         onRefresh: () => Future.wait([data.sync(), _refresh()]),
         child: ListView(
-          padding: EdgeInsets.fromLTRB(16, 12, 16, navClearance(context)),
+          padding: pagePadding(context, top: 12),
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 4, bottom: 12),
@@ -137,7 +137,7 @@ class _ProgressPageState extends State<ProgressPage> {
 
     Widget line(String label, List<Point> p) => p.length < 2
         ? Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: EdgeInsets.only(top: p.isEmpty ? 0 : 8),
             child: Text(l.notEnoughData, style: context.text.bodySmall))
         : TrendChart(points: p, from: from, to: data.today, label: label);
 
@@ -147,25 +147,16 @@ class _ProgressPageState extends State<ProgressPage> {
         onTap: () => setState(() => _table = true),
       ),
       const SizedBox(height: 12),
-      SizedBox(
-        height: MediaQuery.textScalerOf(context).scale(16) + 34,
-        child: ListView(scrollDirection: Axis.horizontal, children: [
-          for (final p in StatPeriod.values)
-            Padding(
-              padding: const EdgeInsets.only(right: 6),
-              child: ChoiceChip(
-                label: Text(switch (p) {
-                  StatPeriod.week => l.period7,
-                  StatPeriod.month => l.period30,
-                  StatPeriod.quarter => l.period90,
-                  StatPeriod.year => l.period12m,
-                }),
-                labelStyle: TextStyle(color: p == _period ? c.surface : c.ink),
-                selected: p == _period,
-                onSelected: (_) => setState(() => _period = p),
-              ),
-            ),
-        ]),
+      ChoiceRow<StatPeriod>(
+        values: StatPeriod.values,
+        selected: _period,
+        label: (p) => switch (p) {
+          StatPeriod.week => l.period7,
+          StatPeriod.month => l.period30,
+          StatPeriod.quarter => l.period90,
+          StatPeriod.year => l.period12m,
+        },
+        onSelected: (p) => setState(() => _period = p),
       ),
       SectionTitle(l.weight,
           trailing: TextButton.icon(

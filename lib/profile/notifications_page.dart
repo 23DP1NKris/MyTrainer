@@ -6,6 +6,7 @@ import '../common/messages.dart';
 import '../data/local_store.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 
 final _approved = RegExp(r'^Jūsu pievienotais produkts "(.*)" ir apstiprināts\.$', dotAll: true);
@@ -92,7 +93,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
           ? EmptyState(text: l.msgNeedsInternet, action: l.retry, onAction: _load)
           : items == null
               ? const Center(child: CircularProgressIndicator())
-              : ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+              : ListView(padding: pagePadding(context, top: 4, bottom: 24), children: [
                   if (items.isEmpty) EmptyState(text: l.notificationsNone),
                   for (final n in items)
                     Padding(

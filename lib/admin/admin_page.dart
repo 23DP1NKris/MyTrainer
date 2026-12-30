@@ -11,6 +11,7 @@ import '../moderation/moderation_page.dart' show loadError;
 import '../profile/profile.dart';
 import '../profile/validators.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import '../training/catalog_names.dart';
 import '../training/labels.dart';
@@ -44,7 +45,7 @@ class _AdminPageState extends State<AdminPage> {
     final c = context.colors;
     return Scaffold(
       appBar: AppBar(title: Text(l.administration)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+      body: ListView(padding: pagePadding(context, top: 4, bottom: 24), children: [
         Wrap(spacing: 6, children: [
           for (final (i, label)
               in [l.users, l.programs, l.exercisesTitle, l.settings].indexed)

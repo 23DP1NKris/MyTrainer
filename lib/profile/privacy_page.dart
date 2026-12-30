@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../common/messages.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 
 /// Provisional: the mailbox works once the domain is registered.
 const contactEmail = 'privacy@mytrainerapp.club';
@@ -15,7 +16,7 @@ class PrivacyPage extends StatelessWidget {
     final l = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l.privacyTitle)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 32), children: [
+      body: ListView(padding: pagePadding(context, top: 4, bottom: 32), children: [
         for (final (title, text) in [
           (l.privacyWhatTitle, l.privacyWhat),
           (l.privacyWhyTitle, l.privacyWhy),

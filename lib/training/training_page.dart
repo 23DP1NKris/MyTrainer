@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../nutrition/nutrition.dart';
-import '../shell/app_shell.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'catalog_names.dart';
 import 'history_page.dart';
@@ -42,7 +42,7 @@ class _TrainingPageState extends State<TrainingPage> {
       child: RefreshIndicator(
         onRefresh: data.sync,
         child: ListView(
-          padding: EdgeInsets.fromLTRB(16, 12, 16, navClearance(context)),
+          padding: pagePadding(context, top: 12),
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 4, bottom: 12),
@@ -75,20 +75,11 @@ class _TrainingPageState extends State<TrainingPage> {
                 style: OutlinedButton.styleFrom(backgroundColor: c.surface),
               ),
             SectionTitle(l.programs),
-            SizedBox(
-              height: MediaQuery.textScalerOf(context).scale(16) + 34,
-              child: ListView(scrollDirection: Axis.horizontal, children: [
-                for (final d in [null, ...Difficulty.values])
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: ChoiceChip(
-                      label: Text(d == null ? l.allLevels : difficultyLabel(l, d)),
-                      labelStyle: TextStyle(color: d == _difficulty ? c.surface : c.ink),
-                      selected: d == _difficulty,
-                      onSelected: (_) => setState(() => _difficulty = d),
-                    ),
-                  ),
-              ]),
+            ChoiceRow<Difficulty?>(
+              values: const [null, ...Difficulty.values],
+              selected: _difficulty,
+              label: (d) => d == null ? l.allLevels : difficultyLabel(l, d),
+              onSelected: (d) => setState(() => _difficulty = d),
             ),
             const SizedBox(height: 8),
             if (programs.isEmpty)

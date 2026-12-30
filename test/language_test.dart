@@ -85,7 +85,7 @@ class _Board extends LeaderboardRepository {
 
 class _Search extends ProductRepository {
   @override
-  Future<List<Product>> search(String query, ProductCategory? category) async => [oats, kefir];
+  Future<List<Product>> search(List<List<String>> words, ProductCategory? category) async => [oats, kefir];
 }
 
 class _Messages extends NotificationsRepository {
@@ -196,6 +196,27 @@ void main() {
             size: Size(360, name == 'progress' ? 2400 : 1700), textScale: 1.3);
         expect(tester.takeException(), isNull);
         expect(_foreign(tester, lang), isEmpty);
+      });
+    }
+  }
+
+  // Small phone, phone with a system bar, landscape with a cutout and a tablet.
+  for (final (label, size, insets) in [
+    ('small', const Size(320, 568), EdgeInsets.zero),
+    ('phone', const Size(412, 915), const EdgeInsets.only(top: 32, bottom: 48)),
+    ('landscape', const Size(780, 360), const EdgeInsets.only(left: 44, bottom: 24)),
+    ('tablet', const Size(1024, 1366), const EdgeInsets.only(top: 24, bottom: 20)),
+  ]) {
+    for (final MapEntry(key: name, value: page) in screens.entries) {
+      testWidgets('$name fits $label', (tester) async {
+        final d = name == 'progress' || name == 'leaderboard' ? await progressData() : await _data();
+        await addBoard(d);
+        const ratio = 2.0; // what show() uses
+        tester.view.padding = tester.view.viewPadding = FakeViewPadding(
+            left: insets.left * ratio, top: insets.top * ratio, bottom: insets.bottom * ratio);
+        addTearDown(tester.view.reset);
+        await show(tester, 'fit_${label}_$name', app(page(d), d, lang: 'lv'), size: size);
+        expect(tester.takeException(), isNull);
       });
     }
   }

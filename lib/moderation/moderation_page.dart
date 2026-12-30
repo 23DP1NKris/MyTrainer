@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../nutrition/labels.dart';
 import '../nutrition/product_form.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'moderation_repository.dart';
 
@@ -75,7 +76,7 @@ class _ModerationPageState extends State<ModerationPage> {
       appBar: AppBar(title: Text(l.moderation)),
       body: RefreshIndicator(
         onRefresh: _load,
-        child: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+        child: ListView(padding: pagePadding(context, top: 4, bottom: 24), children: [
           Wrap(spacing: 6, children: [
             for (final (v, label) in [(false, l.pendingProducts), (true, l.approvedProducts)])
               ChoiceChip(

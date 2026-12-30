@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'catalog_names.dart';
 import 'labels.dart';
@@ -28,7 +29,6 @@ class _ExercisePickerState extends State<ExercisePicker> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final c = context.colors;
     final found = context.data
         .findExercises(_query, _muscle, (name) => catalogText(context, name))
         .where((e) => !widget.exclude.contains(e.id))
@@ -37,7 +37,7 @@ class _ExercisePickerState extends State<ExercisePicker> {
       appBar: AppBar(title: Text(l.exercisesTitle)),
       body: Column(children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          padding: rowPadding(context, top: 4, bottom: 8),
           child: TextField(
             maxLength: 50,
             decoration: InputDecoration(
@@ -45,28 +45,15 @@ class _ExercisePickerState extends State<ExercisePicker> {
             onChanged: (v) => setState(() => _query = v),
           ),
         ),
-        SizedBox(
-          height: MediaQuery.textScalerOf(context).scale(16) + 34,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              for (final m in [null, ...MuscleGroup.values])
-                Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: ChoiceChip(
-                    label: Text(m == null ? l.allMuscles : muscleLabel(l, m)),
-                    labelStyle: TextStyle(color: m == _muscle ? c.surface : c.ink),
-                    selected: m == _muscle,
-                    onSelected: (_) => setState(() => _muscle = m),
-                  ),
-                ),
-            ],
-          ),
+        ChoiceRow<MuscleGroup?>(
+          values: const [null, ...MuscleGroup.values],
+          selected: _muscle,
+          label: (m) => m == null ? l.allMuscles : muscleLabel(l, m),
+          onSelected: (m) => setState(() => _muscle = m),
         ),
         const SizedBox(height: 8),
         Expanded(
-          child: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
+          child: ListView(padding: pagePadding(context, top: 0, bottom: 24), children: [
             if (found.isEmpty) EmptyState(text: l.exerciseNotFound),
             Panel(
               padding: EdgeInsets.zero,

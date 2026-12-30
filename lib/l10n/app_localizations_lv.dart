@@ -1173,7 +1173,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get privacyPhotos =>
-      'Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam Claude (uzņēmums Anthropic) tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Mūsu serverī fotoattēlus neglabājam; Anthropic tos parasti izdzēš 30 dienu laikā.';
+      'Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam Claude (uzņēmums Anthropic) tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Mūsu serverī fotoattēlus neglabājam; Anthropic tos parasti izdzēš 30 dienu laikā. Ja pievieno piezīmi par ēdienu, nosūtām arī to.';
 
   @override
   String get privacyOthersTitle => 'Ko redz citi';
@@ -1433,7 +1433,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get sourcesProducts =>
-      'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem. Lietotne nav saistīta ar šiem veikaliem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.';
+      'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem, bet ātrās ēdināšanas produktu dati ir no McDonald\'s, Burger King, Hesburger un KFC mājaslapām Latvijā. Lietotne nav saistīta ar šiem uzņēmumiem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.';
 
   @override
   String get sourcesDesignTitle => 'Fonts un ikonas';
@@ -1487,4 +1487,38 @@ class AppLocalizationsLv extends AppLocalizations {
   String notifRejected(String name, String reason) {
     return 'Tavs produkts \"$name\" ir noraidīts. Iemesls: $reason';
   }
+
+  @override
+  String get kcalPerPortion => 'kcal porcijā';
+
+  @override
+  String unitPortionAbout(int grams) {
+    return 'Porcijas (≈$grams g)';
+  }
+
+  @override
+  String get weightEstimated =>
+      'Ražotājs nenorāda porcijas svaru, tāpēc grami ir aptuveni. Vienas porcijas uzturvērtība ir no ražotāja.';
+
+  @override
+  String get photoNote => 'Piezīme par ēdienu (nav obligāta)';
+
+  @override
+  String get photoNoteHint => 'Piem., puse porcijas, cepts sviestā';
+
+  @override
+  String get eatenPart => 'Cik daudz apēdi?';
+
+  @override
+  String get eatenAll => 'Visu';
+
+  @override
+  String get recognisedItems => 'Kas ir fotoattēlā';
+
+  @override
+  String get productFound => 'Atrasts produktu sarakstā';
+
+  @override
+  String get productFoundHint =>
+      'Šīs vērtības ir precīzākas nekā aplēse no foto.';
 }

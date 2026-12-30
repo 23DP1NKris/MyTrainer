@@ -6,6 +6,7 @@ import '../common/messages.dart';
 import '../data/local_store.dart';
 import '../profile/validators.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'catalog_names.dart';
 import 'labels.dart';
@@ -93,7 +94,7 @@ class WorkoutDetailPage extends StatelessWidget {
         .difference(DateTime.parse(w['started_at'] as String));
     return Scaffold(
       appBar: AppBar(title: Text(formatDate(startOf(w)))),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
+      body: ListView(padding: pagePadding(context, top: 0, bottom: 24), children: [
         Text(workoutName(context, data, w['program_id'] as String?),
             style: context.text.headlineSmall),
         Text(
@@ -193,7 +194,7 @@ class _EditSetState extends State<_EditSet> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
+      padding: sheetPadding(context),
       child: SafeArea(
         child: Column(
             mainAxisSize: MainAxisSize.min,

@@ -11,11 +11,47 @@ import 'nutrition.dart';
 
 /// IZ-03.
 class FoodEstimate {
-  const FoodEstimate(this.name, this.grams, this.nutrients, this.confidence);
+  const FoodEstimate(this.name, this.grams, this.nutrients, this.confidence,
+      {this.items = const [], this.product = ''});
+
+  factory FoodEstimate.fromReply(Rec r) {
+    FoodItem item(Rec r) {
+      double n(String k) => (r[k] as num).toDouble();
+      return FoodItem(r['name'] as String, n('grams'),
+          Nutrients(n('kcal'), n('protein_g'), n('carbs_g'), n('fat_g')));
+    }
+
+    final whole = item(r);
+    return FoodEstimate(
+      whole.name,
+      whole.grams,
+      whole.nutrients,
+      // The server gives 0 to 100.
+      (r['confidence'] as num) / 100,
+      items: [for (final i in r['items'] as List? ?? const []) item(Map<String, dynamic>.from(i as Map))],
+      product: r['product'] as String? ?? '',
+    );
+  }
+
   final String name;
   final double grams;
   final Nutrients nutrients;
+
+  /// 0 to 1.
   final double confidence;
+
+  /// The foods the total is made of.
+  final List<FoodItem> items;
+
+  /// Brand and name when a package or a chain's product was recognised.
+  final String product;
+}
+
+class FoodItem {
+  const FoodItem(this.name, this.grams, this.nutrients);
+  final String name;
+  final double grams;
+  final Nutrients nutrients;
 }
 
 enum ScanProblem { notRecognised, limit, notReady, server }
@@ -32,9 +68,9 @@ class ProductRepository {
   SupabaseClient get _db => _client ?? Supabase.instance.client;
 
   /// FP-17: at most 30 approved products, matching names first.
-  Future<List<Product>> search(String query, ProductCategory? category) async {
-    final rows = await _db.rpc('search_products', params: {
-      'p_query': query,
+  Future<List<Product>> search(List<List<String>> words, ProductCategory? category) async {
+    final rows = await _db.rpc('find_products', params: {
+      'p_words': [for (final w in words) w.join('|')],
       'p_category': category?.db,
     }).timeout(const Duration(seconds: 15));
     return [for (final r in rows as List) Product.fromRow(r as Rec)];
@@ -73,15 +109,13 @@ class ProductRepository {
   }
 
   /// FP-23. [jpeg] is already reduced and has no metadata.
-  Future<FoodEstimate> recognise(Uint8List jpeg, String language) async {
-    final r = await _call('recognize-food', {'image': base64Encode(jpeg), 'language': language});
-    double n(String k) => (r[k] as num).toDouble();
-    return FoodEstimate(
-      r['name'] as String,
-      n('grams'),
-      Nutrients(n('kcal'), n('protein_g'), n('carbs_g'), n('fat_g')),
-      n('confidence'),
-    );
+  Future<FoodEstimate> recognise(Uint8List jpeg, String language, [String note = '']) async {
+    final r = await _call('recognize-food', {
+      'image': base64Encode(jpeg),
+      'language': language,
+      'note': note,
+    });
+    return FoodEstimate.fromReply(r);
   }
 
   Future<Rec> _call(String function, Rec body) async {

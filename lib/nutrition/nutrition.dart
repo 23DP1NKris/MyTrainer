@@ -80,6 +80,9 @@ class Product {
   final String status;
   final Rec row;
 
+  /// The maker gives values for a portion but not its weight.
+  bool get weightEstimated => row['weight_estimated'] == true && servingG != null;
+
   factory Product.fromRow(Rec r) => Product(
         id: r['id'] as String,
         name: r['name'] as String,
@@ -264,8 +267,8 @@ Map<String, double> _values(Nutrients n) =>
 /// Search ignores case and diacritics ("kefirs" finds "Kefīrs"), like
 /// normalize_text() in the database.
 String normalizeText(String s) {
-  const from = 'āčēģīķļņōŗšūž';
-  const to = 'acegiklnorsuz';
+  const from = 'āčēģīķļņōŗšūžё';
+  const to = 'acegiklnorsuzе';
   final b = StringBuffer();
   for (final c in s.toLowerCase().split('')) {
     final i = from.indexOf(c);

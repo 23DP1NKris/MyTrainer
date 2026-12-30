@@ -1,6 +1,6 @@
 // FP-23: a photo of a meal becomes a nutrition estimate. The photo isn't kept.
 import { activeUser, admin, client, fail, reply, serve } from '../_shared/server.ts';
-import { outputText, prompt, readEstimate, schema } from '../_shared/estimate.ts';
+import { outputText, prompt, readEstimate, readNote, schema } from '../_shared/estimate.ts';
 
 const model = Deno.env.get('CLAUDE_MODEL') ?? 'claude-haiku-5-5';
 
@@ -43,13 +43,13 @@ serve(async (req, body) => {
       },
       body: JSON.stringify({
         model,
-        max_tokens: 2000, // includes the model's thinking
+        max_tokens: 3000, // includes the model's thinking
         output_config: { effort: 'low', format: { type: 'json_schema', schema } },
         messages: [{
           role: 'user',
           content: [
             { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } },
-            { type: 'text', text: prompt(String(body.language)) },
+            { type: 'text', text: prompt(String(body.language), readNote(body.note)) },
           ],
         }],
       }),

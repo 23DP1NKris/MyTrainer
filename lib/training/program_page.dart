@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'catalog_names.dart';
 import 'labels.dart';
@@ -22,7 +23,7 @@ class ProgramPage extends StatelessWidget {
     if (p == null) return Scaffold(appBar: AppBar(), body: EmptyState(text: l.programsNone));
     return Scaffold(
       appBar: AppBar(),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
+      body: ListView(padding: pagePadding(context, top: 0, bottom: 24), children: [
         Text(catalogText(context, p.name), style: context.text.headlineMedium),
         const SizedBox(height: 4),
         Text('${difficultyLabel(l, p.difficulty)} · ${l.minutesShort(p.minutes)}',
@@ -59,7 +60,7 @@ class ProgramPage extends StatelessWidget {
         ),
       ]),
       bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        minimum: rowPadding(context, top: 8, bottom: 16),
         child: FilledButton(
             onPressed: () => startWorkout(context, p), child: Text(l.startWorkout)),
       ),

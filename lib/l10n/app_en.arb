@@ -594,7 +594,7 @@
   "privacyWhyTitle": "Why we need it",
   "privacyWhy": "To calculate your nutrition goals, weight suggestions for workouts, statistics and discipline index. We don't use the data for advertising and don't sell it.",
   "privacyPhotosTitle": "Food photos",
-  "privacyPhotos": "A photo goes to the AI service Claude, made by Anthropic, only when you take or choose one. Before sending we remove its location and other metadata. We don't keep photos on our server; Anthropic normally deletes them within 30 days.",
+  "privacyPhotos": "A photo goes to the AI service Claude, made by Anthropic, only when you take or choose one. Before sending we remove its location and other metadata. We don't keep photos on our server; Anthropic normally deletes them within 30 days. If you add a note about the food, we send that too.",
   "privacyOthersTitle": "What others see",
   "privacyOthers": "On the leaderboard others see only your username and discipline index, and only if you agreed to it. You can withdraw at any time.",
   "privacyWhereTitle": "Where the data is",
@@ -711,7 +711,7 @@
   "privacyAgree": "I agree",
   "sourcesTitle": "Licences and sources",
   "sourcesProductsTitle": "Product data",
-  "sourcesProducts": "Some product names, nutrition values and weights come from the Rimi and Barbora online shops. The app is not connected with these shops, and the data may be out of date, so check the packaging. Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.",
+  "sourcesProducts": "Some product names, nutrition values and weights come from the Rimi and Barbora online shops, and fast food data comes from the Latvian websites of McDonald's, Burger King, Hesburger and KFC. The app is not connected with these companies, and the data may be out of date, so check the packaging. Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.",
   "sourcesDesignTitle": "Font and icons",
   "sourcesDesign": "The Sofia Sans font, SIL Open Font License 1.1. Material Icons, Apache License 2.0.",
   "sourcesCodeTitle": "Software",
@@ -750,5 +750,22 @@
         "type": "String"
       }
     }
-  }
+  },
+  "kcalPerPortion": "kcal per portion",
+  "unitPortionAbout": "Portions (≈{grams} g)",
+  "@unitPortionAbout": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "weightEstimated": "The maker doesn't state the portion's weight, so the grams are approximate. The values for one portion are the maker's own.",
+  "photoNote": "Note about the food (optional)",
+  "photoNoteHint": "E.g. half a portion, fried in butter",
+  "eatenPart": "How much did you eat?",
+  "eatenAll": "All of it",
+  "recognisedItems": "What is in the photo",
+  "productFound": "Found in the product list",
+  "productFoundHint": "These values are more exact than an estimate from a photo."
 }

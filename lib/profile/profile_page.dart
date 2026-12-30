@@ -9,8 +9,8 @@ import '../common/messages.dart';
 import '../moderation/moderation_page.dart';
 import '../reminders/reminders.dart';
 import '../reminders/reminders_page.dart';
-import '../shell/app_shell.dart' show navClearance;
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'change_password_page.dart';
 import 'goals_page.dart';
@@ -74,7 +74,7 @@ class ProfilePage extends StatelessWidget {
           child: RefreshIndicator(
             onRefresh: controller.load,
             child: ListView(
-              padding: EdgeInsets.fromLTRB(16, 12, 16, navClearance(context)),
+              padding: pagePadding(context, top: 12),
               children: [
                 Padding(
                   padding: const EdgeInsets.only(left: 4),

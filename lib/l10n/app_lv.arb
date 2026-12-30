@@ -649,7 +649,7 @@
   "privacyWhyTitle": "Kāpēc tie vajadzīgi",
   "privacyWhy": "Lai aprēķinātu uztura mērķus, svara ieteikumus treniņiem, statistiku un disciplīnas indeksu. Datus neizmantojam reklāmai un nepārdodam.",
   "privacyPhotosTitle": "Ēdiena fotoattēli",
-  "privacyPhotos": "Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam Claude (uzņēmums Anthropic) tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Mūsu serverī fotoattēlus neglabājam; Anthropic tos parasti izdzēš 30 dienu laikā.",
+  "privacyPhotos": "Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam Claude (uzņēmums Anthropic) tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Mūsu serverī fotoattēlus neglabājam; Anthropic tos parasti izdzēš 30 dienu laikā. Ja pievieno piezīmi par ēdienu, nosūtām arī to.",
   "privacyOthersTitle": "Ko redz citi",
   "privacyOthers": "Rezultātu tabulā citi redz tikai lietotājvārdu un disciplīnas indeksu, un tikai tad, ja esi tam piekritis. Piekrišanu vari atsaukt jebkurā brīdī.",
   "privacyWhereTitle": "Kur dati atrodas",
@@ -766,7 +766,7 @@
   "privacyAgree": "Piekrītu",
   "sourcesTitle": "Licences un avoti",
   "sourcesProductsTitle": "Produktu dati",
-  "sourcesProducts": "Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem. Lietotne nav saistīta ar šiem veikaliem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.",
+  "sourcesProducts": "Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem, bet ātrās ēdināšanas produktu dati ir no McDonald's, Burger King, Hesburger un KFC mājaslapām Latvijā. Lietotne nav saistīta ar šiem uzņēmumiem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.",
   "sourcesDesignTitle": "Fonts un ikonas",
   "sourcesDesign": "Fonts Sofia Sans, SIL Open Font License 1.1. Ikonas Material Icons, Apache License 2.0.",
   "sourcesCodeTitle": "Programmatūra",
@@ -805,5 +805,22 @@
         "type": "String"
       }
     }
-  }
+  },
+  "kcalPerPortion": "kcal porcijā",
+  "unitPortionAbout": "Porcijas (≈{grams} g)",
+  "@unitPortionAbout": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
+  "weightEstimated": "Ražotājs nenorāda porcijas svaru, tāpēc grami ir aptuveni. Vienas porcijas uzturvērtība ir no ražotāja.",
+  "photoNote": "Piezīme par ēdienu (nav obligāta)",
+  "photoNoteHint": "Piem., puse porcijas, cepts sviestā",
+  "eatenPart": "Cik daudz apēdi?",
+  "eatenAll": "Visu",
+  "recognisedItems": "Kas ir fotoattēlā",
+  "productFound": "Atrasts produktu sarakstā",
+  "productFoundHint": "Šīs vērtības ir precīzākas nekā aplēse no foto."
 }

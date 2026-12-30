@@ -7,9 +7,11 @@ import 'package:flutter/material.dart';
 import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'entry_page.dart';
 import 'labels.dart';
+import 'food_words.dart';
 import 'nutrition.dart';
 import 'product_form_page.dart';
 import 'product_repository.dart';
@@ -65,15 +67,15 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
     List<Product> found;
     var offline = false;
     // The user's own products that still wait for approval, and used ones.
-    final n = normalizeText(q);
+    final words = searchWords(q);
     final local = context.dataNow
         .recentProducts()
         .where((p) =>
             (_category == null || p.category == _category) &&
-            normalizeText('${p.name} ${p.manufacturer ?? ''}').contains(n))
+            matchesWords('${p.name} ${p.manufacturer ?? ''}', words))
         .toList();
     try {
-      final server = await _repo.search(q, _category);
+      final server = await _repo.search(words, _category);
       final ids = {for (final p in server) p.id};
       found = [...local.where((p) => p.status == 'pending' && !ids.contains(p.id)), ...server];
     } catch (_) {
@@ -99,7 +101,7 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
       appBar: AppBar(title: Text(l.addTo(mealLabel(l, widget.meal)))),
       body: Column(children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          padding: rowPadding(context, top: 4, bottom: 8),
           child: TextField(
             controller: _query,
             autofocus: true,
@@ -120,34 +122,20 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
             onSubmitted: (_) => _search(),
           ),
         ),
-        SizedBox(
-          height: MediaQuery.textScalerOf(context).scale(16) + 34,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              for (final c in [null, ...ProductCategory.values])
-                Padding(
-                  padding: const EdgeInsets.only(right: 6),
-                  child: ChoiceChip(
-                    label: Text(c == null ? l.allCategories : categoryLabel(l, c)),
-                    selected: _category == c,
-                    labelStyle: TextStyle(
-                        color: _category == c ? context.colors.surface : context.colors.ink),
-                    onSelected: (_) {
-                      setState(() => _category = c);
-                      _search();
-                    },
-                  ),
-                ),
-            ],
-          ),
+        ChoiceRow<ProductCategory?>(
+          values: const [null, ...ProductCategory.values],
+          selected: _category,
+          label: (c) => c == null ? l.allCategories : categoryLabel(l, c),
+          onSelected: (c) {
+            setState(() => _category = c);
+            _search();
+          },
         ),
         SizedBox(height: 2, child: _busy ? const LinearProgressIndicator() : null),
         Expanded(
           child: ListView(
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            padding: pagePadding(context, top: 4, bottom: 24),
             children: [
               if (_offline && results != null)
                 Padding(
@@ -211,8 +199,9 @@ class _ProductRow extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(fmt(context, p.per100.kcal), style: numberStyle(18, color: context.colors.ink)),
-            Text(context.l10n.kcalPer100, style: context.text.bodySmall),
+            Text(fmt(context, p.weightEstimated ? p.forGrams(p.servingG!.toDouble()).kcal : p.per100.kcal),
+                style: numberStyle(18, color: context.colors.ink)),
+            Text(p.weightEstimated ? l.kcalPerPortion : l.kcalPer100, style: context.text.bodySmall),
           ]),
         ]),
       ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../common/messages.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 
 class SourcesPage extends StatelessWidget {
   const SourcesPage({super.key});
@@ -13,7 +14,7 @@ class SourcesPage extends StatelessWidget {
     final l = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l.sourcesTitle)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 32), children: [
+      body: ListView(padding: pagePadding(context, top: 4, bottom: 32), children: [
         for (final (title, text) in [
           (l.sourcesProductsTitle, l.sourcesProducts),
           (l.sourcesDesignTitle, l.sourcesDesign),

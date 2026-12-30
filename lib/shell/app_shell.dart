@@ -215,5 +215,3 @@ class _PlateButton extends StatelessWidget {
   }
 }
 
-/// Space that page content leaves free for the navigation bar.
-double navClearance(BuildContext context) => MediaQuery.paddingOf(context).bottom + 24;

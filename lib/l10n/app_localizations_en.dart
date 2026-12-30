@@ -1172,7 +1172,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPhotos =>
-      'A photo goes to the AI service Claude, made by Anthropic, only when you take or choose one. Before sending we remove its location and other metadata. We don\'t keep photos on our server; Anthropic normally deletes them within 30 days.';
+      'A photo goes to the AI service Claude, made by Anthropic, only when you take or choose one. Before sending we remove its location and other metadata. We don\'t keep photos on our server; Anthropic normally deletes them within 30 days. If you add a note about the food, we send that too.';
 
   @override
   String get privacyOthersTitle => 'What others see';
@@ -1432,7 +1432,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourcesProducts =>
-      'Some product names, nutrition values and weights come from the Rimi and Barbora online shops. The app is not connected with these shops, and the data may be out of date, so check the packaging. Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.';
+      'Some product names, nutrition values and weights come from the Rimi and Barbora online shops, and fast food data comes from the Latvian websites of McDonald\'s, Burger King, Hesburger and KFC. The app is not connected with these companies, and the data may be out of date, so check the packaging. Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.';
 
   @override
   String get sourcesDesignTitle => 'Font and icons';
@@ -1486,4 +1486,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifRejected(String name, String reason) {
     return 'Your product \"$name\" was rejected. Reason: $reason';
   }
+
+  @override
+  String get kcalPerPortion => 'kcal per portion';
+
+  @override
+  String unitPortionAbout(int grams) {
+    return 'Portions (≈$grams g)';
+  }
+
+  @override
+  String get weightEstimated =>
+      'The maker doesn\'t state the portion\'s weight, so the grams are approximate. The values for one portion are the maker\'s own.';
+
+  @override
+  String get photoNote => 'Note about the food (optional)';
+
+  @override
+  String get photoNoteHint => 'E.g. half a portion, fried in butter';
+
+  @override
+  String get eatenPart => 'How much did you eat?';
+
+  @override
+  String get eatenAll => 'All of it';
+
+  @override
+  String get recognisedItems => 'What is in the photo';
+
+  @override
+  String get productFound => 'Found in the product list';
+
+  @override
+  String get productFoundHint =>
+      'These values are more exact than an estimate from a photo.';
 }

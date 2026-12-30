@@ -37,12 +37,16 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 24, 0, 8),
-        child: Row(children: [
-          Expanded(
-              child: Semantics(header: true, child: Text(text, style: context.text.titleMedium))),
-          ?trailing,
-        ]),
+        padding: const EdgeInsets.fromLTRB(4, 12, 0, 0),
+        // As tall as a button, so titles with and without one look alike.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(children: [
+            Expanded(
+                child: Semantics(header: true, child: Text(text, style: context.text.titleMedium))),
+            ?trailing,
+          ]),
+        ),
       );
 }
 

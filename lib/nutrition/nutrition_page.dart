@@ -7,8 +7,8 @@ import '../common/messages.dart';
 import '../data/app_data.dart';
 import '../data/local_store.dart';
 import '../data/tables.dart';
-import '../shell/app_shell.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'entry_page.dart';
 import 'labels.dart';
@@ -46,7 +46,7 @@ class NutritionPageState extends State<NutritionPage> {
       child: RefreshIndicator(
         onRefresh: data.sync,
         child: ListView(
-          padding: EdgeInsets.fromLTRB(16, 4, 16, navClearance(context)),
+          padding: pagePadding(context, top: 4),
           children: [
             _DayHeader(day: day, today: data.today, onChange: _show),
             _WeekStrip(day: day, data: data, onSelect: _show),

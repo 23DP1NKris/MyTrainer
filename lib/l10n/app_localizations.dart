@@ -2167,7 +2167,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPhotos.
   ///
   /// In lv, this message translates to:
-  /// **'Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam Claude (uzņēmums Anthropic) tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Mūsu serverī fotoattēlus neglabājam; Anthropic tos parasti izdzēš 30 dienu laikā.'**
+  /// **'Fotoattēlu nosūtām mākslīgā intelekta pakalpojumam Claude (uzņēmums Anthropic) tikai tad, kad pats to uzņem vai izvēlies. Pirms nosūtīšanas no tā izdzēšam atrašanās vietu un citus metadatus. Mūsu serverī fotoattēlus neglabājam; Anthropic tos parasti izdzēš 30 dienu laikā. Ja pievieno piezīmi par ēdienu, nosūtām arī to.'**
   String get privacyPhotos;
 
   /// No description provided for @privacyOthersTitle.
@@ -2641,7 +2641,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourcesProducts.
   ///
   /// In lv, this message translates to:
-  /// **'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem. Lietotne nav saistīta ar šiem veikaliem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.'**
+  /// **'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem, bet ātrās ēdināšanas produktu dati ir no McDonald\'s, Burger King, Hesburger un KFC mājaslapām Latvijā. Lietotne nav saistīta ar šiem uzņēmumiem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.'**
   String get sourcesProducts;
 
   /// No description provided for @sourcesDesignTitle.
@@ -2733,6 +2733,66 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Tavs produkts \"{name}\" ir noraidīts. Iemesls: {reason}'**
   String notifRejected(String name, String reason);
+
+  /// No description provided for @kcalPerPortion.
+  ///
+  /// In lv, this message translates to:
+  /// **'kcal porcijā'**
+  String get kcalPerPortion;
+
+  /// No description provided for @unitPortionAbout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Porcijas (≈{grams} g)'**
+  String unitPortionAbout(int grams);
+
+  /// No description provided for @weightEstimated.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ražotājs nenorāda porcijas svaru, tāpēc grami ir aptuveni. Vienas porcijas uzturvērtība ir no ražotāja.'**
+  String get weightEstimated;
+
+  /// No description provided for @photoNote.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piezīme par ēdienu (nav obligāta)'**
+  String get photoNote;
+
+  /// No description provided for @photoNoteHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piem., puse porcijas, cepts sviestā'**
+  String get photoNoteHint;
+
+  /// No description provided for @eatenPart.
+  ///
+  /// In lv, this message translates to:
+  /// **'Cik daudz apēdi?'**
+  String get eatenPart;
+
+  /// No description provided for @eatenAll.
+  ///
+  /// In lv, this message translates to:
+  /// **'Visu'**
+  String get eatenAll;
+
+  /// No description provided for @recognisedItems.
+  ///
+  /// In lv, this message translates to:
+  /// **'Kas ir fotoattēlā'**
+  String get recognisedItems;
+
+  /// No description provided for @productFound.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atrasts produktu sarakstā'**
+  String get productFound;
+
+  /// No description provided for @productFoundHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šīs vērtības ir precīzākas nekā aplēse no foto.'**
+  String get productFoundHint;
 }
 
 class _AppLocalizationsDelegate

@@ -1182,7 +1182,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyPhotos =>
-      'Фото отправляется сервису искусственного интеллекта Claude (компания Anthropic), только когда вы сами его делаете или выбираете. Перед отправкой мы удаляем из него местоположение и другие метаданные. На нашем сервере фото не хранятся; Anthropic обычно удаляет их в течение 30 дней.';
+      'Фото отправляется сервису искусственного интеллекта Claude (компания Anthropic), только когда вы сами его делаете или выбираете. Перед отправкой мы удаляем из него местоположение и другие метаданные. На нашем сервере фото не хранятся; Anthropic обычно удаляет их в течение 30 дней. Если вы добавите заметку о еде, мы отправим и её.';
 
   @override
   String get privacyOthersTitle => 'Что видят другие';
@@ -1443,7 +1443,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sourcesProducts =>
-      'Часть названий продуктов, данных о пищевой ценности и массе взята из интернет-магазинов Rimi и Barbora. Приложение не связано с этими магазинами, а данные могли устареть, поэтому проверяйте упаковку. Часть данных о продуктах взята из Open Food Facts (openfoodfacts.org). База данных доступна по лицензии Open Database License (ODbL), её содержимое — по Database Contents License.';
+      'Часть названий продуктов, данных о пищевой ценности и массе взята из интернет-магазинов Rimi и Barbora, а данные о фастфуде — с латвийских сайтов McDonald\'s, Burger King, Hesburger и KFC. Приложение не связано с этими компаниями, а данные могли устареть, поэтому проверяйте упаковку. Часть данных о продуктах взята из Open Food Facts (openfoodfacts.org). База данных доступна по лицензии Open Database License (ODbL), её содержимое — по Database Contents License.';
 
   @override
   String get sourcesDesignTitle => 'Шрифт и иконки';
@@ -1497,4 +1497,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String notifRejected(String name, String reason) {
     return 'Ваш продукт «$name» отклонён. Причина: $reason';
   }
+
+  @override
+  String get kcalPerPortion => 'ккал за порцию';
+
+  @override
+  String unitPortionAbout(int grams) {
+    return 'Порции (≈$grams г)';
+  }
+
+  @override
+  String get weightEstimated =>
+      'Производитель не указывает вес порции, поэтому граммы приблизительны. Пищевая ценность одной порции — от производителя.';
+
+  @override
+  String get photoNote => 'Заметка о еде (необязательно)';
+
+  @override
+  String get photoNoteHint => 'Напр., половина порции, жарено на масле';
+
+  @override
+  String get eatenPart => 'Сколько вы съели?';
+
+  @override
+  String get eatenAll => 'Всё';
+
+  @override
+  String get recognisedItems => 'Что на фото';
+
+  @override
+  String get productFound => 'Найдено в списке продуктов';
+
+  @override
+  String get productFoundHint => 'Эти значения точнее, чем оценка по фото.';
 }

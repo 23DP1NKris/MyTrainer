@@ -7,6 +7,7 @@ import '../common/messages.dart';
 import '../data/tables.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'notifications.dart';
 import 'reminders.dart';
@@ -41,7 +42,7 @@ class RemindersPage extends StatelessWidget {
     final all = data.reminders();
     return Scaffold(
       appBar: AppBar(title: Text(l.reminders)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: [
+      body: ListView(padding: pagePadding(context, top: 4, bottom: 24), children: [
         if (all.isEmpty) EmptyState(text: l.remindersNone),
         for (final r in all)
           Padding(
@@ -82,7 +83,7 @@ class RemindersPage extends StatelessWidget {
           ),
       ]),
       bottomNavigationBar: SafeArea(
-        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        minimum: rowPadding(context, top: 8, bottom: 16),
         child: FilledButton(onPressed: () => _open(context), child: Text(l.newReminder)),
       ),
     );
@@ -167,7 +168,7 @@ class _ReminderFormPageState extends State<ReminderFormPage> {
     final old = widget.reminder;
     return Scaffold(
       appBar: AppBar(title: Text(old == null ? l.newReminder : l.editReminder)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 24), children: [
+      body: ListView(padding: pagePadding(context, top: 0, bottom: 24), children: [
         SectionTitle(l.reminderType),
         Wrap(spacing: 6, children: [
           for (final t in ReminderType.values)

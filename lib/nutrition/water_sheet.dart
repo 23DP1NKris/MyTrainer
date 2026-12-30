@@ -6,6 +6,7 @@ import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../data/tables.dart';
 import '../profile/validators.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'nutrition.dart';
 
@@ -49,7 +50,7 @@ class _WaterSheetState extends State<_WaterSheet> {
     final entries = data.waterOn(widget.day).reversed.toList();
     final editable = !widget.day.isBefore(addDays(data.today, -30));
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
+      padding: sheetPadding(context),
       child: SafeArea(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(l.water, style: Theme.of(context).textTheme.titleLarge),

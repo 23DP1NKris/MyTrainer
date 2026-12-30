@@ -13,6 +13,7 @@ import '../common/messages.dart';
 import '../data/tables.dart';
 import '../theme/app_theme.dart';
 import '../theme/icons.dart';
+import '../theme/layout.dart';
 import 'entry_page.dart';
 import 'estimate_page.dart';
 import 'nutrition.dart';
@@ -44,6 +45,7 @@ class ScanPage extends StatefulWidget {
 
 class _ScanPageState extends State<ScanPage> {
   final _repo = ProductRepository();
+  final _note = TextEditingController();
   late bool _barcode = widget.barcode;
   bool _busy = false;
   Uint8List? _photo;
@@ -61,6 +63,7 @@ class _ScanPageState extends State<ScanPage> {
   @override
   void dispose() {
     _camera?.dispose();
+    _note.dispose();
     super.dispose();
   }
 
@@ -150,11 +153,15 @@ class _ScanPageState extends State<ScanPage> {
         return;
       }
       setState(() => _photo = jpeg);
-      final estimate = await _repo.recognise(jpeg, language);
+      final estimate = await _repo.recognise(jpeg, language, _note.text.trim());
       if (!mounted) return;
       await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
           builder: (_) => EstimatePage(
-              estimate: estimate, photo: jpeg, day: widget.day, meal: widget.meal)));
+              estimate: estimate,
+              photo: jpeg,
+              day: widget.day,
+              meal: widget.meal,
+              repository: _repo)));
     } on ScanException catch (e) {
       _fail(switch (e.problem) {
         ScanProblem.limit => l.errAiLimit('${e.limit ?? ''}'),
@@ -267,7 +274,10 @@ class _ScanPageState extends State<ScanPage> {
         _Working(text: l.recognising)
       else
         Center(
-          child: Semantics(
+          child: SingleChildScrollView(
+            padding: pagePadding(context, top: 16, bottom: 16),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Semantics(
             button: true,
             label: l.takePhoto,
             child: Material(
@@ -290,6 +300,14 @@ class _ScanPageState extends State<ScanPage> {
               ),
             ),
           ),
+          const SizedBox(height: 24),
+          TextField(
+            controller: _note,
+            maxLength: 150,
+            decoration: InputDecoration(
+                labelText: l.photoNote, hintText: l.photoNoteHint, counterText: ''),
+          ),
+        ])),
         ),
     ]);
   }

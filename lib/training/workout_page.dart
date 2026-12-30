@@ -10,6 +10,7 @@ import '../common/messages.dart';
 import '../data/app_data.dart';
 import '../reminders/notifications.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'catalog_names.dart';
 import 'exercise_picker.dart';
@@ -174,7 +175,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
           ),
         ],
       ),
-      body: ListView(padding: const EdgeInsets.fromLTRB(12, 4, 12, 24), children: [
+      body: ListView(padding: pagePadding(context, top: 4, bottom: 24), children: [
         if (w.exercises.isEmpty) EmptyState(text: l.noExercisesYet),
         for (final (i, e) in w.exercises.indexed)
           Padding(

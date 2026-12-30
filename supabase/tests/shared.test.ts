@@ -1,30 +1,47 @@
 // node --experimental-strip-types --test supabase/tests/shared.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { outputText, readEstimate } from '../functions/_shared/estimate.ts';
+import { outputText, prompt, readEstimate, readNote } from '../functions/_shared/estimate.ts';
 import { toRow, validBarcode } from '../functions/_shared/open_food_facts.ts';
 
-const meal = {
-  is_food: true, name: 'Vistas salāti', grams: 350.4, kcal: 420.6,
-  protein_g: 35.04, carbs_g: 12, fat_g: 24.96, confidence: 78,
-};
+const chicken = { name: 'Vistas fileja', grams: 150.4, kcal: 240, protein_g: 45.04, carbs_g: 0, fat_g: 6 };
+const rice = { name: 'Rīsi', grams: 200, kcal: 260, protein_g: 5, carbs_g: 56, fat_g: 0.6 };
+const meal = { is_food: true, name: 'Vista ar rīsiem', items: [chicken, rice], product: '', confidence: 78 };
 
-test('estimate is read from the model output', () => {
+test('the totals are the sum of the items', () => {
   const text = outputText({
     content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify(meal) }],
   });
   assert.deepEqual(readEstimate(text), {
-    name: 'Vistas salāti', grams: 350, kcal: 421, protein_g: 35, carbs_g: 12, fat_g: 25, confidence: 78,
+    name: 'Vista ar rīsiem', grams: 350, kcal: 500, protein_g: 50, carbs_g: 56, fat_g: 6.6,
+    confidence: 78, product: '',
+    items: [{ ...chicken, grams: 150, protein_g: 45 }, rice],
   });
 });
 
+test('energy below what the nutrients hold is corrected, alcohol is left', () => {
+  const of = (i: object) => readEstimate(JSON.stringify({ ...meal, items: [{ ...chicken, ...i }] }))!.kcal;
+  assert.equal(of({ kcal: 100 }), 234);
+  assert.equal(of({ name: 'Alus', grams: 500, kcal: 215, protein_g: 2, carbs_g: 17, fat_g: 0 }), 215);
+});
+
 test('impossible answers are refused (KĻ-13)', () => {
-  for (const wrong of [{ is_food: false }, { kcal: 5001 }, { fat_g: -1 }, { grams: null },
-    { grams: 0 }, { name: '' }, { protein_g: '12' }]) {
+  for (const wrong of [{ is_food: false }, { name: '' }, { items: [] }, { items: null }, { confidence: null },
+    ...[{ kcal: 5001 }, { fat_g: -1 }, { grams: null }, { grams: 0 }, { protein_g: '12' }, { carbs_g: 200 }]
+      .map((x) => ({ items: [{ ...chicken, ...x }] }))]) {
     assert.equal(readEstimate(JSON.stringify({ ...meal, ...wrong })), null, JSON.stringify(wrong));
   }
   assert.equal(readEstimate('Sorry'), null);
   assert.equal(readEstimate(outputText({})), null);
+});
+
+test('the language and the note reach the question', () => {
+  assert.match(prompt('ru'), /names in Russian/);
+  assert.match(prompt('xx'), /names in Latvian/);
+  assert.doesNotMatch(prompt('en'), /says this about/);
+  assert.match(prompt('en', readNote(' half\n of it ')), /"half of it"$/);
+  assert.equal(readNote(5), '');
+  assert.equal(readNote('a'.repeat(500)).length, 150);
 });
 
 test('barcode check digit', () => {

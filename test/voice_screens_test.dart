@@ -59,6 +59,13 @@ void main() {
       ('200 g white rice boiled', ['Baltie rīsi, vārīti 200.0 260.0']),
       ('200 ml whole milk', ['Pilnpiens 200.0 122.0']),
       ('one Big Mac', ['Big Mac 222.0 555.0']),
+      ('Big Mac', ['Big Mac 222.0 555.0']),
+      // The usual form needn't be said.
+      ('200 g of rice', ['Baltie rīsi, vārīti 200.0 260.0']),
+      ('200 грамм варёного риса', ['Baltie rīsi, vārīti 200.0 260.0']),
+      ('200 g vārītu rīsu', ['Baltie rīsi, vārīti 200.0 260.0']),
+      ('100 g rupjmaizes', ['Rupjmaize 100.0 258.0']),
+      ('200 ml piena', ['Piens, 2% 200.0 100.0']),
     ]) {
       expect(await found(text, foods), want, reason: text);
     }
@@ -66,10 +73,10 @@ void main() {
   });
 
   test('unclear sentences go to the AI', () async {
-    for (final text in ['200 g of rice', 'a bowl of soup', 'bread', '100 g of dragon', '2 whole milk']) {
+    for (final text in ['200 g of dry rice', '100 g maizes', '100 g piena 3,5%', 'a bowl of soup', 'bread', '100 g of dragon', '2 whole milk']) {
       final foods = FakeFoods([
         SpokenEstimate(const FoodItem('Rīsi', 200, Nutrients(300, 4, 60, 1)),
-            product: FakeFoods.products[1]),
+            product: FakeFoods.products[4]),
         const SpokenEstimate(FoodItem('Zupa', 300, Nutrients(150, 6, 20, 5))),
         const SpokenEstimate(FoodItem('Burgers', 222, Nutrients(500, 27, 42, 25)), brand: 'Big Mac'),
       ]);
@@ -100,7 +107,7 @@ void main() {
                 meal: Meal.lunch,
                 repository: FakeFoods([
                   SpokenEstimate(const FoodItem('Vārītas olas', 100, Nutrients(150, 12, 1, 10)),
-                      product: FakeFoods.products[3]),
+                      product: FakeFoods.products[6]),
                   const SpokenEstimate(FoodItem('Dārzeņu zupa', 100, Nutrients(40, 1, 6, 1))),
                 ])),
             d));
@@ -125,11 +132,11 @@ void main() {
     await show(
         tester,
         'voice_food_choose',
-        app(VoiceFoodPage(text: '200 g rīsu', day: d.today, repository: FakeFoods()), d));
+        app(VoiceFoodPage(text: '200 g brūnie vārīti', day: d.today, repository: FakeFoods()), d));
     await tester.pumpAndSettle();
     FilledButton save() => tester.widget(find.widgetWithText(FilledButton, 'Pievienot dienasgrāmatai'));
     expect(save().onPressed, isNull);
-    expect(find.text('rīsu'), findsOneWidget);
+    expect(find.text('brūnie vārīti'), findsOneWidget);
     await tester.tap(find.text('Izvēlies produktu'));
     await tester.pumpAndSettle();
     await capture(tester, 'voice_food_products');

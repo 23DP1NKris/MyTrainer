@@ -2,6 +2,7 @@
 // bread") need only the product search; the rest goes to the AI, and its foods
 // take their values from the product list where they are in it.
 import 'dart:async';
+import 'dart:math' as math;
 
 import '../voice/spoken_food.dart';
 import 'basic_foods.dart';
@@ -126,7 +127,7 @@ String _asSaid(String name, String text) {
 
 /// A litre of milk or juice weighs about a kilogram; oil or honey doesn't.
 double? _mlOf(Product? p, double ml) =>
-    p != null && (p.category == ProductCategory.drinks || p.category == ProductCategory.dairy)
+    p == null || p.category == ProductCategory.drinks || p.category == ProductCategory.dairy
         ? ml
         : null;
 
@@ -138,12 +139,15 @@ double? gramsOf(SpokenFood f, Product p) {
   final known = switch (f.unit) {
     SpokenUnit.piece || SpokenUnit.portion => true,
     SpokenUnit.slice => common && p.category == ProductCategory.grainsBread,
-    // "Apple and banana" is one of each.
-    SpokenUnit.none => common && p.category == ProductCategory.vegetablesFruit || p.weightEstimated,
+    // "Apple and banana" is one of each, and so is a dish of a restaurant.
+    SpokenUnit.none => common && p.category == ProductCategory.vegetablesFruit ||
+        _restaurants.contains(p.manufacturer),
     _ => false,
   };
   return known ? f.amount * one : null;
 }
+
+const _restaurants = {"McDonald's", 'Burger King', 'Hesburger', 'KFC'};
 
 bool _isCommon(Product p) => (p.manufacturer ?? '').isEmpty && basicFoods.containsKey(p.name);
 
@@ -157,31 +161,84 @@ List<List<String>> _wordsOf(String name) => searchWords([
         if (!_small.contains(m[0]!.toLowerCase())) m[0]!
     ].join(' '));
 
-/// The product that was certainly meant: every word of its name was said, so
-/// "rice" is neither white nor brown rice. Null when it isn't clear.
-Product? certainProduct(String said, List<Product> found) {
-  final words = _wordsOf(said);
-  if (words.isEmpty) return null;
-  bool saidWord(String w) => words.any((group) => group.indexed.any((a) =>
-      a.$2.contains(' ') ? a.$1 == 0 && a.$2.split(' ').any(w.startsWith) : w.startsWith(a.$2)));
-  bool covered(String name) {
-    final parts = [
-      for (final m in _word.allMatches(normalizeText(name).replaceAll(RegExp("['’]"), '')))
-        if (!_small.contains(m[0]!) && !RegExp(r'^\d').hasMatch(m[0]!)) m[0]!
+/// The usual way a food is eaten needn't be said: "potatoes" are boiled ones
+/// and "chicken breast" is a cooked one. The app shows which it took.
+final _usual = [
+  RegExp(r'^(varit|boiled|cooked|варен)'),
+  RegExp(r'^(cept|krasni|baked|roasted|запечен)'),
+];
+final _whiteRice = RegExp(r'^(baltie|white|белыи|белый)$');
+
+List<String> _split(String name) => [
+      for (final m in _word.allMatches(
+          normalizeText(name).replaceAll(RegExp("['’]"), '').replaceAll('ё', 'е')))
+        if (!_small.contains(m[0]!)) m[0]!
     ];
-    // Units and other single letters after a number say nothing.
-    parts.removeWhere((w) => w.length < 2 || const {'kg', 'ml', 'gab'}.contains(w));
-    return parts.isNotEmpty && parts.every(saidWord);
+
+/// The same word with another ending: "baltmaizes" and "baltmaize", but not
+/// "maizes" and "maizītes".
+bool _sameWord(String a, String b) {
+  var n = 0;
+  while (n < a.length && n < b.length && a[n] == b[n]) {
+    n++;
+  }
+  return a == b || n >= 3 && a.length - n <= 3 && b.length - n <= 3;
+}
+
+final _digit = RegExp(r'^\d');
+Set<String> _numbers(String s) => {
+      for (final m in RegExp(r'\d+(?:[.,]\d+)?').allMatches(s)) m[0]!.replaceAll(',', '.')
+    };
+
+/// The product that was certainly meant: every word that was said is in its
+/// name, and every word of its name was said or is the usual form. Null when
+/// it isn't clear.
+Product? certainProduct(String said, List<Product> found) {
+  final words = [
+    for (final w in _split(said))
+      if (!_digit.hasMatch(w)) w
+  ];
+  if (words.isEmpty) return null;
+  final numbers = _numbers(said);
+
+  /// 0 when all of [name] was said, more when a usual form was left out.
+  int? fit(String name, String maker) {
+    final own = [
+      for (final w in _split(name))
+        // Units and single letters after a number say nothing.
+        if (w.length > 1 && !_digit.hasMatch(w) && !const {'kg', 'ml', 'gab'}.contains(w)) w
+    ];
+    final all = [...own, ..._split(maker)];
+    if (own.isEmpty || !words.every((w) => all.any((o) => _sameWord(w, o)))) return null;
+    if (!_numbers(name).containsAll(numbers)) return null;
+    var worst = 0;
+    final rice = own.any((w) => RegExp(r'^(risi|rice|рис)$').hasMatch(w));
+    for (final w in own) {
+      if (words.any((x) => _sameWord(x, w)) || rice && _whiteRice.hasMatch(w)) continue;
+      final usual = _usual.indexWhere((u) => u.hasMatch(w));
+      if (usual < 0) return null;
+      if (usual + 1 > worst) worst = usual + 1;
+    }
+    return worst;
   }
 
-  final fits = [
+  final common = <(int, Product)>[
     for (final p in found)
-      if (_names(p).any(covered)) p
+      if (_isCommon(p))
+        if (_names(p).map((n) => fit(n, '')).nonNulls case final fits when fits.isNotEmpty)
+          (fits.reduce(math.min), p)
   ];
-  if (fits.isEmpty) return null;
-  final common = fits.where(_isCommon).firstOrNull;
-  if (common != null) return common;
+  if (common.isNotEmpty) {
+    final best = common.map((c) => c.$1).reduce(math.min);
+    final same = common.where((c) => c.$1 == best);
+    return same.length == 1 ? same.first.$2 : null;
+  }
+  final exact = [
+    for (final p in found)
+      if (!_isCommon(p) && fit(p.name, p.manufacturer ?? '') == 0) p
+  ];
+  if (exact.isEmpty) return null;
   // The same name from several makers only counts when the values agree.
-  final kcal = fits.first.per100.kcal;
-  return fits.every((p) => (p.per100.kcal - kcal).abs() <= kcal * 0.1) ? fits.first : null;
+  final kcal = exact.first.per100.kcal;
+  return exact.every((p) => (p.per100.kcal - kcal).abs() <= kcal * 0.1) ? exact.first : null;
 }

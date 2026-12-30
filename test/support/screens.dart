@@ -65,6 +65,9 @@ class FakeFoods extends ProductRepository {
       });
   static final products = [
     _p('Baltmaize', 'grains_bread', 267, serving: 29),
+    _p('Maizītes', 'grains_bread', 310, serving: 28),
+    _p('Rupjmaize', 'grains_bread', 258, serving: 32),
+    _p('Piens, 2%', 'dairy', 50),
     _p('Baltie rīsi, vārīti', 'grains_bread', 130),
     _p('Brūnie rīsi, vārīti', 'grains_bread', 123),
     _p('Olas, vārītas', 'other', 155, serving: 50),

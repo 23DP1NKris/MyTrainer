@@ -10,13 +10,16 @@ import 'package:mytrainer/shell/app_shell.dart';
 import 'package:mytrainer/data/local_store.dart';
 import 'package:mytrainer/moderation/moderation_page.dart';
 import 'package:mytrainer/moderation/moderation_repository.dart';
+import 'package:mytrainer/nutrition/basic_foods.dart';
 import 'package:mytrainer/nutrition/entry_page.dart';
 import 'package:mytrainer/nutrition/estimate_page.dart';
+import 'package:mytrainer/nutrition/food_words.dart';
 import 'package:mytrainer/nutrition/nutrition.dart';
 import 'package:mytrainer/nutrition/product_form_page.dart';
 import 'package:mytrainer/nutrition/product_repository.dart';
 import 'package:mytrainer/nutrition/product_search_page.dart';
 import 'package:mytrainer/nutrition/scan_page.dart';
+import 'package:mytrainer/nutrition/voice_food_page.dart';
 import 'package:mytrainer/profile/change_password_page.dart';
 import 'package:mytrainer/profile/goals_page.dart';
 import 'package:mytrainer/profile/notifications_page.dart';
@@ -47,6 +50,46 @@ class FakeBoard extends LeaderboardRepository {
 class FakeSearch extends ProductRepository {
   @override
   Future<List<Product>> search(List<List<String>> words, ProductCategory? category) async => [oats, kefir];
+}
+
+/// Knows a few foods; everything else needs the AI, which isn't there.
+class FakeFoods extends ProductRepository {
+  FakeFoods([this.answer]);
+  final List<SpokenEstimate>? answer;
+  final asked = <String>[];
+
+  static Product _p(String name, String category, double kcal, {int? serving, String? maker}) =>
+      Product.fromRow({
+        ...product(name, kcal, 5, 10, 2, serving: serving, maker: maker).row,
+        'category': category,
+      });
+  static final products = [
+    _p('Baltmaize', 'grains_bread', 267, serving: 29),
+    _p('Baltie rīsi, vārīti', 'grains_bread', 130),
+    _p('Brūnie rīsi, vārīti', 'grains_bread', 123),
+    _p('Olas, vārītas', 'other', 155, serving: 50),
+    _p('Olas', 'other', 143, serving: 50),
+    _p('Āboli', 'vegetables_fruit', 52, serving: 180),
+    _p('Pilnpiens', 'dairy', 61),
+    _p('Baltmaize Zeltene 350g', 'grains_bread', 250, maker: 'Zeltene'),
+    _p('Big Mac', 'ready_meals', 250, serving: 222, maker: "McDonald's"),
+  ];
+
+  @override
+  Future<List<Product>> search(List<List<String>> words, ProductCategory? category) async => [
+        for (final p in products)
+          if (matchesWords(
+              '${p.name} ${p.manufacturer ?? ''} ${(basicFoods[p.name] ?? const []).join(' ')}',
+              words))
+            p
+      ];
+
+  @override
+  Future<List<SpokenEstimate>> recogniseText(String text, String language) async {
+    asked.add(text);
+    if (answer == null) throw const ScanException(ScanProblem.notReady);
+    return answer!;
+  }
 }
 
 class FakeMessages extends NotificationsRepository {
@@ -101,6 +144,12 @@ final screens = <String, Widget Function(AppData)>{
       day: d.today,
       meal: Meal.lunch),
   'search': (d) => ProductSearchPage(day: d.today, meal: Meal.lunch, repository: FakeSearch()),
+  'voice_food': (d) => VoiceFoodPage(
+      text: '100 g', day: d.today, meal: Meal.lunch, repository: FakeFoods([
+        SpokenEstimate(const FoodItem('100', 100, Nutrients(267, 9, 49, 3)),
+            product: FakeFoods.products.first),
+        const SpokenEstimate(FoodItem('300', 300, Nutrients(150, 6, 20, 5))),
+      ])),
   'camera': (d) => ScanPage(day: d.today, meal: Meal.lunch),
   'notifications': (_) => NotificationsPage(repository: FakeMessages()),
   'progress': (_) => Scaffold(body: ProgressPage(repository: FakeBoard())),

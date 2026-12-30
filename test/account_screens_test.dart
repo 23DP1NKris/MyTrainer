@@ -114,6 +114,8 @@ void main() {
     await tester.tap(find.text('Lasīt privātuma politiku'));
     await tester.pumpAndSettle();
     expect(find.text('Tavas tiesības'), findsOneWidget);
+    await tester.scrollUntilVisible(find.textContaining('privacy@mytrainerapp.club'), 200,
+        scrollable: find.byType(Scrollable).last);
     expect(find.textContaining('privacy@mytrainerapp.club'), findsOneWidget);
   });
 

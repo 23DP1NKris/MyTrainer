@@ -1,6 +1,7 @@
-// FP-23: a photo of a meal becomes a nutrition estimate. The photo isn't kept.
+// FP-23: a photo of a meal, or a sentence about it, becomes a nutrition
+// estimate. Neither is kept.
 import { activeUser, admin, client, fail, reply, serve } from '../_shared/server.ts';
-import { outputText, prompt, readEstimate, readNote, schema } from '../_shared/estimate.ts';
+import { outputText, prompt, readEstimate, readNote, readSentence, readSpoken, schema, spokenPrompt, spokenSchema } from '../_shared/estimate.ts';
 
 const model = Deno.env.get('CLAUDE_MODEL') ?? 'claude-haiku-5-5';
 
@@ -12,10 +13,23 @@ serve(async (req, body) => {
   const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
   if (!apiKey) return fail('not_configured', 503);
 
+  const sentence = readSentence(body.text);
   const image = body.image;
   // The app sends a reduced JPEG; 4 MB of base64 is far above that.
-  if (typeof image !== 'string' || !image.startsWith('/9j/') || image.length > 4_000_000) {
+  if (sentence) {
+    if (image !== undefined) return fail('bad_request', 400);
+  } else if (typeof image !== 'string' || !image.startsWith('/9j/') || image.length > 4_000_000) {
     return fail('bad_image', 400);
+  }
+  const language = String(body.language);
+
+  // The app's own common foods, so that the AI's choice gets exact values.
+  let list: any[] = [];
+  if (sentence) {
+    const { data, error } = await db.from('products').select('*')
+      .eq('status', 'approved').not('aliases', 'is', null).order('name').limit(400);
+    if (error) throw error;
+    list = data;
   }
 
   // Counted before the check, so that simultaneous requests can't pass the
@@ -44,12 +58,15 @@ serve(async (req, body) => {
       body: JSON.stringify({
         model,
         max_tokens: 3000, // includes the model's thinking
-        output_config: { effort: 'low', format: { type: 'json_schema', schema } },
+        output_config: {
+          effort: 'low',
+          format: { type: 'json_schema', schema: sentence ? spokenSchema : schema },
+        },
         messages: [{
           role: 'user',
-          content: [
+          content: sentence ? spokenPrompt(sentence, language, list) : [
             { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } },
-            { type: 'text', text: prompt(String(body.language), readNote(body.note)) },
+            { type: 'text', text: prompt(language, readNote(body.note)) },
           ],
         }],
       }),
@@ -58,7 +75,9 @@ serve(async (req, body) => {
       console.error('Claude', answer.status, (await answer.text()).slice(0, 500));
       return fail('service', 502);
     }
-    const estimate = readEstimate(outputText(await answer.json()));
+    const text = outputText(await answer.json());
+    const items = sentence ? readSpoken(text, list) : null;
+    const estimate = sentence ? items && { items } : readEstimate(text);
     if (!estimate) return fail('not_recognised', 422);
     await db.from('ai_requests').update({ status: 'success' }).eq('id', request.id);
     return reply(estimate);

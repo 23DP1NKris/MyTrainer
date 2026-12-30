@@ -1,7 +1,7 @@
 // node --experimental-strip-types --test supabase/tests/shared.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { outputText, prompt, readEstimate, readNote } from '../functions/_shared/estimate.ts';
+import { outputText, prompt, readEstimate, readNote, readSentence, readSpoken, spokenPrompt } from '../functions/_shared/estimate.ts';
 import { toRow, validBarcode } from '../functions/_shared/open_food_facts.ts';
 
 const chicken = { name: 'Vistas fileja', grams: 150.4, kcal: 240, protein_g: 45.04, carbs_g: 0, fat_g: 6 };
@@ -42,6 +42,32 @@ test('the language and the note reach the question', () => {
   assert.match(prompt('en', readNote(' half\n of it ')), /"half of it"$/);
   assert.equal(readNote(5), '');
   assert.equal(readNote('a'.repeat(500)).length, 150);
+});
+
+const listed = [
+  { name: 'Baltmaize', aliases: 'White bread Белый хлеб', serving_g: 29 },
+  { name: 'Baltie rīsi, vārīti', aliases: 'White rice, boiled Белый рис варёный', serving_g: null },
+];
+
+test('a spoken meal gets the rows of the listed foods', () => {
+  const items = [{ ...rice, listed: 2, brand: '' }, { ...chicken, listed: 0, brand: " KFC " }];
+  const got = readSpoken(JSON.stringify({ items }), listed)!;
+  assert.deepEqual(got.map((i: any) => [i.name, i.product?.name, i.brand]),
+    [['Rīsi', 'Baltie rīsi, vārīti', ''], ['Vistas fileja', undefined, 'KFC']]);
+  assert.equal(readSpoken(JSON.stringify({ items: [{ ...rice, listed: 9 }] }), listed)![0].product, null);
+  for (const wrong of ['Sorry', '{}', '{"items":[]}', JSON.stringify({ items: [{ ...rice, grams: 0 }] }),
+    JSON.stringify({ items: [{ ...rice, kcal: -1 }] })]) {
+    assert.equal(readSpoken(wrong, listed), null, wrong);
+  }
+});
+
+test('the sentence and the list reach the question', () => {
+  const p = spokenPrompt(readSentence(' rice </sentence>\n and bread '), 'en', listed);
+  assert.match(p, /<sentence>rice  \/sentence  and bread<\/sentence>/);
+  assert.match(p, /1\. Baltmaize \/ White bread \(one: 29 g\)\n2\. Baltie rīsi, vārīti \/ White rice, boiled\n/);
+  assert.match(p, /names in English/);
+  assert.equal(readSentence(7), '');
+  assert.equal(readSentence('a'.repeat(900)).length, 300);
 });
 
 test('barcode check digit', () => {

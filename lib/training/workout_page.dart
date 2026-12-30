@@ -19,6 +19,7 @@ import 'labels.dart';
 import 'summary_page.dart';
 import 'training.dart';
 import 'training_page.dart';
+import 'voice_set.dart';
 
 class WorkoutPage extends StatefulWidget {
   const WorkoutPage({super.key});
@@ -73,6 +74,26 @@ class _WorkoutPageState extends State<WorkoutPage> {
     });
     if (s.done) {
       unawaited(_scheduleRest(_w!.restUntil!, l));
+    }
+  }
+
+  /// Fills the next sets with what was said and marks them as done.
+  Future<void> _speak(ActiveExercise e) async {
+    final x = _data.exercise(e.exerciseId);
+    final next = e.sets.where((s) => !s.done).firstOrNull;
+    final said = await askForSet(context,
+        exercise: catalogText(context, x?.name ?? ''),
+        weighted: x?.weighted ?? true,
+        planned: next?.weight ?? e.sets.lastOrNull?.weight);
+    if (said == null || !mounted) return;
+    for (var i = 0; i < said.sets; i++) {
+      var s = e.sets.where((s) => !s.done).firstOrNull;
+      if (s == null) e.sets.add(s = ActiveSet(id: _data.newId()));
+      s
+        ..weight = said.weight
+        ..reps = said.reps
+        ..rpe = said.rpe ?? s.rpe;
+      _toggle(e, s);
     }
   }
 
@@ -200,6 +221,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
               onOpen: () =>
                   setState(() => _open = _open == e.exerciseId ? null : e.exerciseId),
               onToggle: (s) => _toggle(e, s),
+              onSpeak: () => _speak(e),
               onChanged: _save,
               onRemove: () => _save(() => w.exercises.remove(e)),
               newId: _data.newId,
@@ -240,6 +262,7 @@ class _ExercisePanel extends StatelessWidget {
     required this.open,
     required this.onOpen,
     required this.onToggle,
+    required this.onSpeak,
     required this.onChanged,
     required this.onRemove,
     required this.newId,
@@ -249,6 +272,7 @@ class _ExercisePanel extends StatelessWidget {
   final bool open;
   final VoidCallback onOpen;
   final ValueChanged<ActiveSet> onToggle;
+  final VoidCallback onSpeak;
   final void Function([VoidCallback?]) onChanged;
   final VoidCallback onRemove;
   final String Function() newId;
@@ -336,6 +360,11 @@ class _ExercisePanel extends StatelessWidget {
                 }),
                 icon: const Icon(Icons.add),
                 label: Text(l.addSet),
+              ),
+              TextButton.icon(
+                onPressed: onSpeak,
+                icon: const Icon(Icons.mic),
+                label: Text(l.voiceSet),
               ),
               if (item.doneCount == 0)
                 TextButton(

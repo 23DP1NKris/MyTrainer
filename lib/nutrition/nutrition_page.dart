@@ -16,6 +16,7 @@ import 'labels.dart';
 import 'nutrition.dart';
 import 'product_search_page.dart';
 import 'scan_page.dart';
+import 'voice_food_page.dart';
 import 'water_sheet.dart';
 import 'basic_foods.dart';
 
@@ -317,6 +318,11 @@ class _SearchField extends StatelessWidget {
               ]),
             ),
           ),
+        ),
+        IconButton(
+          tooltip: l.voiceFood,
+          onPressed: () => logFoodByVoice(context, day: day),
+          icon: const Icon(Icons.mic),
         ),
         IconButton(
           tooltip: l.scanBarcode,

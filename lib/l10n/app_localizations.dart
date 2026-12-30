@@ -2665,7 +2665,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourcesCode.
   ///
   /// In lv, this message translates to:
-  /// **'Lietotne izmanto atvērtā koda bibliotēkas. Svītrkodus nolasa Google ML Kit.'**
+  /// **'Lietotne izmanto atvērtā koda bibliotēkas. Svītrkodus nolasa Google ML Kit. Runu atpazīst telefona runas pakalpojums ar bibliotēku speech_to_text (BSD 3-Clause licence).'**
   String get sourcesCode;
 
   /// No description provided for @sourcesAll.
@@ -2847,6 +2847,150 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Ja atgādinājumi nepienāk, kad lietotne ir aizvērta, ierīces iestatījumos atļauj MyTrainer automātisko palaišanu. Tas bieži vajadzīgs Xiaomi, Redmi un POCO tālruņos.'**
   String get notifAutostart;
+
+  /// No description provided for @voiceFood.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pastāsti, ko ēdi'**
+  String get voiceFood;
+
+  /// No description provided for @voiceFoodExample.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piemēram: 200 grami vārītu rīsu un divas vārītas olas'**
+  String get voiceFoodExample;
+
+  /// No description provided for @voiceSet.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ar balsi'**
+  String get voiceSet;
+
+  /// No description provided for @voiceSetExample.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piemēram: 80 kilogrami, 8 reizes'**
+  String get voiceSetExample;
+
+  /// No description provided for @voiceSetUnclear.
+  ///
+  /// In lv, this message translates to:
+  /// **'Neizdevās saprast svaru un atkārtojumus.'**
+  String get voiceSetUnclear;
+
+  /// No description provided for @voiceMarkDone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Izpildīts'**
+  String get voiceMarkDone;
+
+  /// No description provided for @voiceListening.
+  ///
+  /// In lv, this message translates to:
+  /// **'Klausos…'**
+  String get voiceListening;
+
+  /// No description provided for @voiceType.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pieskaries mikrofonam vai raksti'**
+  String get voiceType;
+
+  /// No description provided for @voiceSpeak.
+  ///
+  /// In lv, this message translates to:
+  /// **'Runāt'**
+  String get voiceSpeak;
+
+  /// No description provided for @voiceStop.
+  ///
+  /// In lv, this message translates to:
+  /// **'Beigt klausīties'**
+  String get voiceStop;
+
+  /// No description provided for @voiceContinue.
+  ///
+  /// In lv, this message translates to:
+  /// **'Turpināt'**
+  String get voiceContinue;
+
+  /// No description provided for @voiceNote.
+  ///
+  /// In lv, this message translates to:
+  /// **'Runu tekstā pārvērš telefona runas pakalpojums. Ierakstus mēs nesaņemam.'**
+  String get voiceNote;
+
+  /// No description provided for @voiceNoPermission.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nav piekļuves mikrofonam. Atļauj to ierīces iestatījumos vai raksti.'**
+  String get voiceNoPermission;
+
+  /// No description provided for @voiceNoLanguage.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šī telefona runas pakalpojums neatbalsta lietotnes valodu. Vari rakstīt.'**
+  String get voiceNoLanguage;
+
+  /// No description provided for @voiceNothing.
+  ///
+  /// In lv, this message translates to:
+  /// **'Neko neizdevās sadzirdēt. Mēģini vēlreiz vai raksti.'**
+  String get voiceNothing;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In lv, this message translates to:
+  /// **'Runas atpazīšana šajā telefonā nav pieejama. Vari rakstīt.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @voiceCheck.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pārbaudi pirms saglabāšanas'**
+  String get voiceCheck;
+
+  /// No description provided for @voiceHeard.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sadzirdēts:'**
+  String get voiceHeard;
+
+  /// No description provided for @voiceFromList.
+  ///
+  /// In lv, this message translates to:
+  /// **'Produktu saraksts'**
+  String get voiceFromList;
+
+  /// No description provided for @voiceEstimate.
+  ///
+  /// In lv, this message translates to:
+  /// **'MI novērtējums'**
+  String get voiceEstimate;
+
+  /// No description provided for @voiceChoose.
+  ///
+  /// In lv, this message translates to:
+  /// **'Izvēlies produktu'**
+  String get voiceChoose;
+
+  /// No description provided for @voiceNoFood.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tekstā neizdevās atrast ēdienu. Pasaki to citādi.'**
+  String get voiceNoFood;
+
+  /// No description provided for @privacyVoiceTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Balss'**
+  String get privacyVoiceTitle;
+
+  /// No description provided for @privacyVoice.
+  ///
+  /// In lv, this message translates to:
+  /// **'Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Ierunātās treniņu sērijas MI nesūtām.'**
+  String get privacyVoice;
 }
 
 class _AppLocalizationsDelegate

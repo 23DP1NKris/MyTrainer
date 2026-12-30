@@ -15,20 +15,14 @@ class FoodEstimate {
       {this.items = const [], this.product = ''});
 
   factory FoodEstimate.fromReply(Rec r) {
-    FoodItem item(Rec r) {
-      double n(String k) => (r[k] as num).toDouble();
-      return FoodItem(r['name'] as String, n('grams'),
-          Nutrients(n('kcal'), n('protein_g'), n('carbs_g'), n('fat_g')));
-    }
-
-    final whole = item(r);
+    final whole = FoodItem.fromReply(r);
     return FoodEstimate(
       whole.name,
       whole.grams,
       whole.nutrients,
       // The server gives 0 to 100.
       (r['confidence'] as num) / 100,
-      items: [for (final i in r['items'] as List? ?? const []) item(Map<String, dynamic>.from(i as Map))],
+      items: [for (final i in r['items'] as List? ?? const []) FoodItem.fromReply(Map<String, dynamic>.from(i as Map))],
       product: r['product'] as String? ?? '',
     );
   }
@@ -49,9 +43,28 @@ class FoodEstimate {
 
 class FoodItem {
   const FoodItem(this.name, this.grams, this.nutrients);
+
+  factory FoodItem.fromReply(Rec r) {
+    double n(String k) => (r[k] as num).toDouble();
+    return FoodItem(r['name'] as String, n('grams'),
+        Nutrients(n('kcal'), n('protein_g'), n('carbs_g'), n('fat_g')));
+  }
+
   final String name;
   final double grams;
   final Nutrients nutrients;
+}
+
+/// A food of a spoken sentence, as the AI understood it.
+class SpokenEstimate {
+  const SpokenEstimate(this.item, {this.product, this.brand = ''});
+  final FoodItem item;
+
+  /// The common food of the product list that it is, with exact values.
+  final Product? product;
+
+  /// Brand and name when one was said.
+  final String brand;
 }
 
 enum ScanProblem { notRecognised, limit, notReady, server }
@@ -116,6 +129,21 @@ class ProductRepository {
       'note': note,
     });
     return FoodEstimate.fromReply(r);
+  }
+
+  /// The foods of a sentence that the product search can't settle by itself.
+  Future<List<SpokenEstimate>> recogniseText(String text, String language) async {
+    final r = await _call('recognize-food', {'text': text, 'language': language});
+    return [
+      for (final i in r['items'] as List)
+        SpokenEstimate(
+          FoodItem.fromReply(Map<String, dynamic>.from(i as Map)),
+          product: i['product'] == null
+              ? null
+              : Product.fromRow(Map<String, dynamic>.from(i['product'] as Map)),
+          brand: i['brand'] as String? ?? '',
+        )
+    ];
   }
 
   Future<Rec> _call(String function, Rec body) async {

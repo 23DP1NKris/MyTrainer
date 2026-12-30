@@ -21,6 +21,7 @@ class PrivacyPage extends StatelessWidget {
           (l.privacyWhatTitle, l.privacyWhat),
           (l.privacyWhyTitle, l.privacyWhy),
           (l.privacyPhotosTitle, l.privacyPhotos),
+          (l.privacyVoiceTitle, l.privacyVoice),
           (l.privacyOthersTitle, l.privacyOthers),
           (l.privacyWhereTitle, l.privacyWhere),
           (l.privacyRightsTitle, l.privacyRights),

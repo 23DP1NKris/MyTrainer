@@ -1457,7 +1457,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sourcesCode =>
-      'Приложение использует библиотеки с открытым кодом. Штрихкоды распознаёт Google ML Kit.';
+      'Приложение использует библиотеки с открытым кодом. Штрихкоды распознаёт Google ML Kit. Речь распознаёт речевая служба телефона через библиотеку speech_to_text (лицензия BSD 3-Clause).';
 
   @override
   String get sourcesAll => 'Тексты всех лицензий';
@@ -1560,4 +1560,84 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get notifAutostart =>
       'Если напоминания не приходят, когда приложение закрыто, разрешите MyTrainer автозапуск в настройках устройства. Это часто нужно на телефонах Xiaomi, Redmi и POCO.';
+
+  @override
+  String get voiceFood => 'Скажите, что вы съели';
+
+  @override
+  String get voiceFoodExample =>
+      'Например: 200 граммов варёного риса и два варёных яйца';
+
+  @override
+  String get voiceSet => 'Голосом';
+
+  @override
+  String get voiceSetExample => 'Например: 80 килограммов, 8 раз';
+
+  @override
+  String get voiceSetUnclear => 'Не удалось понять вес и повторения.';
+
+  @override
+  String get voiceMarkDone => 'Выполнено';
+
+  @override
+  String get voiceListening => 'Слушаю…';
+
+  @override
+  String get voiceType => 'Нажмите на микрофон или введите текст';
+
+  @override
+  String get voiceSpeak => 'Говорить';
+
+  @override
+  String get voiceStop => 'Закончить';
+
+  @override
+  String get voiceContinue => 'Продолжить';
+
+  @override
+  String get voiceNote =>
+      'Речь в текст превращает речевая служба телефона. Записи мы не получаем.';
+
+  @override
+  String get voiceNoPermission =>
+      'Нет доступа к микрофону. Разрешите его в настройках устройства или введите текст.';
+
+  @override
+  String get voiceNoLanguage =>
+      'Речевая служба телефона не поддерживает язык приложения. Можно ввести текст.';
+
+  @override
+  String get voiceNothing =>
+      'Ничего не удалось расслышать. Повторите или введите текст.';
+
+  @override
+  String get voiceUnavailable =>
+      'Распознавание речи на этом телефоне недоступно. Можно ввести текст.';
+
+  @override
+  String get voiceCheck => 'Проверьте перед сохранением';
+
+  @override
+  String get voiceHeard => 'Услышано:';
+
+  @override
+  String get voiceFromList => 'Список продуктов';
+
+  @override
+  String get voiceEstimate => 'Оценка ИИ';
+
+  @override
+  String get voiceChoose => 'Выберите продукт';
+
+  @override
+  String get voiceNoFood =>
+      'В тексте не удалось найти еду. Скажите по-другому.';
+
+  @override
+  String get privacyVoiceTitle => 'Голос';
+
+  @override
+  String get privacyVoice =>
+      'Когда вы нажимаете на микрофон, речь в текст превращает речевая служба вашего телефона, обычно Google, по своей политике конфиденциальности. Голосовые записи мы не получаем и не храним. Простые фразы о еде приложение понимает само. Если не удаётся, мы отправляем текст фразы сервису искусственного интеллекта Claude (компания Anthropic), которая обычно удаляет его в течение 30 дней. Подходы, названные голосом, ИИ не отправляются.';
 }

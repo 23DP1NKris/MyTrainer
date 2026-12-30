@@ -1447,7 +1447,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get sourcesCode =>
-      'Lietotne izmanto atvērtā koda bibliotēkas. Svītrkodus nolasa Google ML Kit.';
+      'Lietotne izmanto atvērtā koda bibliotēkas. Svītrkodus nolasa Google ML Kit. Runu atpazīst telefona runas pakalpojums ar bibliotēku speech_to_text (BSD 3-Clause licence).';
 
   @override
   String get sourcesAll => 'Visu licenču teksti';
@@ -1551,4 +1551,83 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get notifAutostart =>
       'Ja atgādinājumi nepienāk, kad lietotne ir aizvērta, ierīces iestatījumos atļauj MyTrainer automātisko palaišanu. Tas bieži vajadzīgs Xiaomi, Redmi un POCO tālruņos.';
+
+  @override
+  String get voiceFood => 'Pastāsti, ko ēdi';
+
+  @override
+  String get voiceFoodExample =>
+      'Piemēram: 200 grami vārītu rīsu un divas vārītas olas';
+
+  @override
+  String get voiceSet => 'Ar balsi';
+
+  @override
+  String get voiceSetExample => 'Piemēram: 80 kilogrami, 8 reizes';
+
+  @override
+  String get voiceSetUnclear => 'Neizdevās saprast svaru un atkārtojumus.';
+
+  @override
+  String get voiceMarkDone => 'Izpildīts';
+
+  @override
+  String get voiceListening => 'Klausos…';
+
+  @override
+  String get voiceType => 'Pieskaries mikrofonam vai raksti';
+
+  @override
+  String get voiceSpeak => 'Runāt';
+
+  @override
+  String get voiceStop => 'Beigt klausīties';
+
+  @override
+  String get voiceContinue => 'Turpināt';
+
+  @override
+  String get voiceNote =>
+      'Runu tekstā pārvērš telefona runas pakalpojums. Ierakstus mēs nesaņemam.';
+
+  @override
+  String get voiceNoPermission =>
+      'Nav piekļuves mikrofonam. Atļauj to ierīces iestatījumos vai raksti.';
+
+  @override
+  String get voiceNoLanguage =>
+      'Šī telefona runas pakalpojums neatbalsta lietotnes valodu. Vari rakstīt.';
+
+  @override
+  String get voiceNothing =>
+      'Neko neizdevās sadzirdēt. Mēģini vēlreiz vai raksti.';
+
+  @override
+  String get voiceUnavailable =>
+      'Runas atpazīšana šajā telefonā nav pieejama. Vari rakstīt.';
+
+  @override
+  String get voiceCheck => 'Pārbaudi pirms saglabāšanas';
+
+  @override
+  String get voiceHeard => 'Sadzirdēts:';
+
+  @override
+  String get voiceFromList => 'Produktu saraksts';
+
+  @override
+  String get voiceEstimate => 'MI novērtējums';
+
+  @override
+  String get voiceChoose => 'Izvēlies produktu';
+
+  @override
+  String get voiceNoFood => 'Tekstā neizdevās atrast ēdienu. Pasaki to citādi.';
+
+  @override
+  String get privacyVoiceTitle => 'Balss';
+
+  @override
+  String get privacyVoice =>
+      'Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Ierunātās treniņu sērijas MI nesūtām.';
 }

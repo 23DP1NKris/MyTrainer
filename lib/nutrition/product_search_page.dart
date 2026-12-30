@@ -16,6 +16,7 @@ import 'nutrition.dart';
 import 'product_form_page.dart';
 import 'product_repository.dart';
 import 'scan_page.dart';
+import 'voice_food_page.dart';
 import 'basic_foods.dart';
 
 Future<void> openSearch(BuildContext context, {required DateTime day, Meal? meal}) =>
@@ -114,12 +115,20 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
               hintText: l.searchHint,
               counterText: '',
               prefixIcon: const Icon(Icons.search),
-              suffixIcon: IconButton(
-                tooltip: l.scanBarcode,
-                icon: const Icon(Icons.qr_code_scanner),
-                onPressed: () => openScanner(context,
-                    day: widget.day, meal: widget.meal, barcode: true, replace: true),
-              ),
+              suffixIcon: Row(mainAxisSize: MainAxisSize.min, children: [
+                IconButton(
+                  tooltip: l.voiceFood,
+                  icon: const Icon(Icons.mic),
+                  onPressed: () =>
+                      logFoodByVoice(context, day: widget.day, meal: widget.meal),
+                ),
+                IconButton(
+                  tooltip: l.scanBarcode,
+                  icon: const Icon(Icons.qr_code_scanner),
+                  onPressed: () => openScanner(context,
+                      day: widget.day, meal: widget.meal, barcode: true, replace: true),
+                ),
+              ]),
             ),
             onChanged: (_) => _changed(),
             onSubmitted: (_) => _search(),

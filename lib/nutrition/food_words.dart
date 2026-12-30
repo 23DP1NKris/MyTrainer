@@ -275,13 +275,13 @@ cept,krasni cept|fried,baked,roasted,roast,grilled|жарен,запечен,п�
 svaig|fresh,raw|свеж,сырой,сырая
 saldet|frozen|заморож
 kupinat|smoked|копчен
-balts,balta,baltie,baltas,balto|white|белый,белая,белые,белое
+balts,balta,baltie,baltas,balto|white|белый,белая,белые,белое,белого,белой,белую,белых
 baltmaiz,baltmaize,baltmaizi|white bread|белый хлеб
 rupjmaiz,rupjmaize,rupjmaizi|rye bread,black bread|черный хлеб,ржаной хлеб
-melna,melnais,melnie|black|черный,черная,черные,черное
+melna,melnais,melnie|black|черный,черная,черные,черное,черного,черной,черную,черных
 sarkan|red|красн
 zala,zalie,zalas|green|зелен
-dzelten|yellow|желтый,желтая,желтые
+dzelten|yellow|желтый,желтая,желтые,желтое,желтого,желтой,желтых
 bezglut|gluten free|без глютен,безглютен
 bezlaktoz|lactose free|безлактоз
 vegan,augu|vegan,plant|веган,растител

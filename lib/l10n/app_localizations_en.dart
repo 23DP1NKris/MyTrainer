@@ -1446,7 +1446,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourcesCode =>
-      'The app uses open-source libraries. Barcodes are read by Google ML Kit.';
+      'The app uses open-source libraries. Barcodes are read by Google ML Kit. Speech is recognised by the phone\'s speech service through the speech_to_text library (BSD 3-Clause License).';
 
   @override
   String get sourcesAll => 'All licence texts';
@@ -1550,4 +1550,83 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifAutostart =>
       'If reminders don\'t arrive while the app is closed, allow Autostart for MyTrainer in the device settings. Xiaomi, Redmi and POCO phones often need this.';
+
+  @override
+  String get voiceFood => 'Say what you ate';
+
+  @override
+  String get voiceFoodExample =>
+      'For example: 200 grams of boiled rice and two boiled eggs';
+
+  @override
+  String get voiceSet => 'By voice';
+
+  @override
+  String get voiceSetExample => 'For example: 80 kilos, 8 reps';
+
+  @override
+  String get voiceSetUnclear => 'The weight and repetitions weren\'t clear.';
+
+  @override
+  String get voiceMarkDone => 'Mark as done';
+
+  @override
+  String get voiceListening => 'Listening…';
+
+  @override
+  String get voiceType => 'Tap the microphone or type';
+
+  @override
+  String get voiceSpeak => 'Speak';
+
+  @override
+  String get voiceStop => 'Stop listening';
+
+  @override
+  String get voiceContinue => 'Continue';
+
+  @override
+  String get voiceNote =>
+      'Your phone\'s speech service turns speech into text. We don\'t receive recordings.';
+
+  @override
+  String get voiceNoPermission =>
+      'No access to the microphone. Allow it in the device settings, or type instead.';
+
+  @override
+  String get voiceNoLanguage =>
+      'This phone\'s speech service doesn\'t support the app\'s language. You can type instead.';
+
+  @override
+  String get voiceNothing => 'Nothing was heard. Try again or type.';
+
+  @override
+  String get voiceUnavailable =>
+      'Speech recognition isn\'t available on this phone. You can type instead.';
+
+  @override
+  String get voiceCheck => 'Check before saving';
+
+  @override
+  String get voiceHeard => 'Heard:';
+
+  @override
+  String get voiceFromList => 'Product list';
+
+  @override
+  String get voiceEstimate => 'AI estimate';
+
+  @override
+  String get voiceChoose => 'Choose a product';
+
+  @override
+  String get voiceNoFood =>
+      'No food was found in the text. Try saying it another way.';
+
+  @override
+  String get privacyVoiceTitle => 'Voice';
+
+  @override
+  String get privacyVoice =>
+      'When you tap the microphone, your phone\'s speech service, usually Google\'s, turns your speech into text under its own privacy policy. We don\'t receive or keep voice recordings. The app understands simple sentences about food by itself. If it can\'t, we send the text of the sentence to the AI service Claude, made by Anthropic, which normally deletes it within 30 days. Workout sets you say are never sent to the AI.';
 }

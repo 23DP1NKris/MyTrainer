@@ -61,7 +61,7 @@ const _names = {
 const _licences = [
   'Sofia Sans', 'SIL Open Font License', 'Material Icons', 'Apache License', 'Open Food Facts',
   'openfoodfacts.org', 'Open Database License', 'ODbL', 'Database Contents License',
-  'Google ML Kit', 'Claude', 'Anthropic', 'Supabase', 'privacy@mytrainerapp.club', //
+  'Rimi', 'Barbora', 'Google ML Kit', 'Claude', 'Anthropic', 'Supabase', 'privacy@mytrainerapp.club', //
 ];
 
 List<String> _foreign(WidgetTester tester, String lang) {

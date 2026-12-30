@@ -766,7 +766,7 @@
   "privacyAgree": "Piekrītu",
   "sourcesTitle": "Licences un avoti",
   "sourcesProductsTitle": "Produktu dati",
-  "sourcesProducts": "Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.",
+  "sourcesProducts": "Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem. Lietotne nav saistīta ar šiem veikaliem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.",
   "sourcesDesignTitle": "Fonts un ikonas",
   "sourcesDesign": "Fonts Sofia Sans, SIL Open Font License 1.1. Ikonas Material Icons, Apache License 2.0.",
   "sourcesCodeTitle": "Programmatūra",

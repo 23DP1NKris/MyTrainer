@@ -1443,7 +1443,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sourcesProducts =>
-      'Часть данных о продуктах взята из Open Food Facts (openfoodfacts.org). База данных доступна по лицензии Open Database License (ODbL), её содержимое — по Database Contents License.';
+      'Часть названий продуктов, данных о пищевой ценности и массе взята из интернет-магазинов Rimi и Barbora. Приложение не связано с этими магазинами, а данные могли устареть, поэтому проверяйте упаковку. Часть данных о продуктах взята из Open Food Facts (openfoodfacts.org). База данных доступна по лицензии Open Database License (ODbL), её содержимое — по Database Contents License.';
 
   @override
   String get sourcesDesignTitle => 'Шрифт и иконки';

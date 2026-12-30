@@ -1432,7 +1432,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourcesProducts =>
-      'Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.';
+      'Some product names, nutrition values and weights come from the Rimi and Barbora online shops. The app is not connected with these shops, and the data may be out of date, so check the packaging. Some product data comes from Open Food Facts (openfoodfacts.org). The database is available under the Open Database License (ODbL), its contents under the Database Contents License.';
 
   @override
   String get sourcesDesignTitle => 'Font and icons';

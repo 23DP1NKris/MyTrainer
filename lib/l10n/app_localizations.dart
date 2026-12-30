@@ -2641,7 +2641,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourcesProducts.
   ///
   /// In lv, this message translates to:
-  /// **'Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.'**
+  /// **'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem. Lietotne nav saistīta ar šiem veikaliem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.'**
   String get sourcesProducts;
 
   /// No description provided for @sourcesDesignTitle.

@@ -1433,7 +1433,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get sourcesProducts =>
-      'Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.';
+      'Produktu nosaukumi, uzturvērtības un svars daļēji ņemti no Rimi un Barbora interneta veikaliem. Lietotne nav saistīta ar šiem veikaliem, un dati var būt novecojuši, tāpēc pārbaudi iepakojumu. Daļa produktu datu ir no Open Food Facts (openfoodfacts.org). Datubāze pieejama ar Open Database License (ODbL), tās saturs ar Database Contents License.';
 
   @override
   String get sourcesDesignTitle => 'Fonts un ikonas';

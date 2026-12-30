@@ -45,7 +45,7 @@ Selerijas kāti|Celery|Сельдерей черешковый
 Selerijas sakne|Celeriac|Корень сельдерея
 Burkāni|Carrots|Морковь
 Burkāni, vārīti|Carrots, boiled|Морковь варёная
-Kartupeļi, svaigi|Potatoes, raw|Картофель сырой
+Kartupeļi, svaigi|Potatoes, raw|Картофель свежий
 Kartupeļi, vārīti|Potatoes, boiled|Картофель варёный
 Kartupeļi, krāsnī cepti|Potatoes, baked|Картофель запечённый
 Kartupeļu biezenis|Mashed potatoes|Картофельное пюре
@@ -105,7 +105,7 @@ Kuskuss, vārīts|Couscous, cooked|Кускус варёный
 Kvinoja, vārīta|Quinoa, boiled|Киноа варёная
 Baltmaize|White bread|Белый хлеб
 Baltmaize, grauzdēta|White bread, toasted|Белый хлеб, тост
-Rudzu maize|Rye bread|Ржаной хлеб
+Rupjmaize|Rye bread|Ржаной хлеб
 Pilngraudu maize|Wholemeal bread|Цельнозерновой хлеб
 Pitas maize|Pita bread|Пита
 Maizītes|Bread rolls|Булочки
@@ -123,7 +123,7 @@ Mocarella|Mozzarella|Моцарелла
 Tītara fileja, cepta|Turkey breast, roasted|Филе индейки запечённое
 Bekons, cepts|Bacon, fried|Бекон жареный
 Vistas fileja, cepta|Chicken breast, roasted|Куриное филе запечённое
-Vistas fileja, svaiga|Chicken breast, raw|Куриное филе сырое
+Vistas fileja, svaiga|Chicken breast, raw|Куриное филе свежее
 Vistas stilbiņi, cepti|Chicken drumsticks, roasted|Куриные голени запечённые
 Vistas spārniņi, cepti|Chicken wings, roasted|Куриные крылья запечённые
 Liellopa maltā gaļa, cepta|Minced beef, fried|Говяжий фарш жареный
@@ -168,6 +168,17 @@ Alus|Beer|Пиво
 Sarkanvīns|Red wine|Красное вино
 Baltvīns|White wine|Белое вино
 Apelsīnu sula|Orange juice|Апельсиновый сок
+Gaudas siers|Gouda cheese|Сыр гауда
+Čedaras siers|Cheddar cheese|Сыр чеддер
+Fetas siers|Feta cheese|Сыр фета
+Parmezāna siers|Parmesan cheese|Сыр пармезан
+Krēmsiers|Cream cheese|Сливочный сыр
+Rikota|Ricotta|Рикотта
+Graudainais biezpiens|Cottage cheese|Зернёный творог
+Piens, 2%|Milk, 2%|Молоко 2%
+Skābais krējums|Sour cream|Сметана
+Jogurts bez piedevām|Plain yogurt|Натуральный йогурт
+Grieķu jogurts bez piedevām|Plain Greek yogurt|Греческий йогурт
 ''';
 
 final Map<String, List<String>> basicFoods = {

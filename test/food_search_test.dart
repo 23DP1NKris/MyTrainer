@@ -41,6 +41,18 @@ void main() {
     expect(find('  ,. '), isEmpty);
   });
 
+  test('similar words of other foods are not mixed up', () {
+    List<String> all(String q) => searchWords(q).expand((w) => w).toList();
+    expect(all('черника'), isNot(contains('black')));
+    expect(all('белки'), isNot(contains('white')));
+    expect(all('baltmaize'), isNot(contains('baltie')));
+    expect(all('redīsi'), isNot(contains('sarkan')));
+    expect(all('ciabatta'), isNot(contains('chia')));
+    expect(searchWords('white bread').single, contains('baltmaiz'));
+    expect(all('rupjmaize'), allOf(contains('rye bread'), isNot(contains('maiz'))));
+    expect(all('bread'), contains('rupjmaiz'));
+  });
+
   test('a query stays within what the server accepts', () {
     for (final w in searchWords('ma pi sa ka vis kar sal bur mel zem')) {
       expect(w.length, lessThanOrEqualTo(40));

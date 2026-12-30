@@ -231,7 +231,7 @@ hesburger|hesburger|хесбург,гесбург
 burger king|burger king|бургер кинг
 kfc|kfc|кфс
 selerij|celery,celeriac|сельдер
-redis|radish|редис
+redis,redisi,redisu|radish|редис
 racen|turnip|репа
 kali|swede,rutabaga|брюкв
 puravi,puravs|leek|порей
@@ -267,7 +267,7 @@ grauzdet|toasted,toast|тост,поджарен
 kultenis|scrambled|болтун
 mocarel|mozzarella|моцарел
 linsekl|flax,flaxseed,linseed|льна
-cia|chia|чиа
+cia sekl|chia|чиа
 oliv|olive|олив
 raps|rapeseed,canola|рапс
 varit|boiled,cooked|варен,отварн
@@ -275,11 +275,13 @@ cept,krasni cept|fried,baked,roasted,roast,grilled|жарен,запечен,п�
 svaig|fresh,raw|свеж,сырой,сырая
 saldet|frozen|заморож
 kupinat|smoked|копчен
-balt|white|бел
-melna,melnais,melnie|black|черн
+balts,balta,baltie,baltas,balto|white|белый,белая,белые,белое
+baltmaiz,baltmaize,baltmaizi|white bread|белый хлеб
+rupjmaiz,rupjmaize,rupjmaizi|rye bread,black bread|черный хлеб,ржаной хлеб
+melna,melnais,melnie|black|черный,черная,черные,черное
 sarkan|red|красн
 zala,zalie,zalas|green|зелен
-dzelten|yellow|желт
+dzelten|yellow|желтый,желтая,желтые
 bezglut|gluten free|без глютен,безглютен
 bezlaktoz|lactose free|безлактоз
 vegan,augu|vegan,plant|веган,растител

@@ -52,6 +52,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color band;
   final Color error;
 
+  /// The background of the logo, the same in both themes. Also res/values/colors.xml.
+  static const night = Color(0xFF00031C);
+
   static const light = AppColors(
     bg: Color(0xFFECEEF0),
     surface: Color(0xFFFFFFFF),

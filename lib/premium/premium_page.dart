@@ -179,13 +179,13 @@ class _Hero extends StatelessWidget {
     final c = context.colors;
     final side = pagePadding(context).left + 4;
     return ColoredBox(
-      color: c.rubber,
+      color: AppColors.night,
       child: SafeArea(
         bottom: false,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           BackButton(color: c.onRubber),
           ExcludeSemantics(
-            child: _Plates(c),
+            child: const _Plates(),
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(side, 18, side, 22),
@@ -226,8 +226,7 @@ class _Hero extends StatelessWidget {
 
 /// The plates slide on once, with a quiet clank as each one lands.
 class _Plates extends StatefulWidget {
-  const _Plates(this.colors);
-  final AppColors colors;
+  const _Plates();
 
   @override
   State<_Plates> createState() => _PlatesState();
@@ -268,8 +267,7 @@ class _PlatesState extends State<_Plates> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) => AnimatedBuilder(
         animation: _load,
         builder: (_, _) => CustomPaint(
-            size: const Size(double.infinity, 112),
-            painter: BarbellPainter(widget.colors, load: _load.value)),
+            size: const Size(double.infinity, 150), painter: BarbellPainter(load: _load.value)),
       );
 }
 

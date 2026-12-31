@@ -1,5 +1,4 @@
-// The top of the sign-in screen: a loaded bar seen from the front, with the
-// colours of competition plates that also mark nutrients in the app.
+// The top of the sign-in screen: the barbell of the logo.
 import 'package:flutter/material.dart';
 
 import '../common/messages.dart';
@@ -13,13 +12,13 @@ class BarbellHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return ColoredBox(
-      color: c.rubber,
+      color: AppColors.night,
       child: SafeArea(
         bottom: false,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const SizedBox(height: 48),
+          const SizedBox(height: 32),
           ExcludeSemantics(
-            child: CustomPaint(size: const Size(double.infinity, 132), painter: BarbellPainter(c)),
+            child: const CustomPaint(size: Size(double.infinity, 168), painter: BarbellPainter()),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 20, 24, 24),

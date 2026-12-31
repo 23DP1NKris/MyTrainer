@@ -1666,7 +1666,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сначала выберите упражнения для строк, которых нет в каталоге.';
 
   @override
-  String get logDuration => 'Длительность, мин';
+  String get logDuration => 'Время, мин';
 
   @override
   String get logSave => 'Сохранить тренировку';

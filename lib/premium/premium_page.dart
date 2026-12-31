@@ -128,11 +128,13 @@ class _PremiumPageState extends State<PremiumPage> {
                     const Spacer(),
                     SizedBox(
                         width: 84,
-                        child: Text(l.planFree, style: head, textAlign: TextAlign.center)),
+                        child: FittedBox(
+                            fit: BoxFit.scaleDown, child: Text(l.planFree, style: head))),
                     SizedBox(
                         width: 84,
-                        child: Text('Premium',
-                            style: head.copyWith(color: c.ink), textAlign: TextAlign.center)),
+                        child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text('Premium', style: head.copyWith(color: c.ink)))),
                   ]),
                 ),
                 for (final (label, free, paid) in <(String, Object, Object)>[

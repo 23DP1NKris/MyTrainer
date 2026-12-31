@@ -800,14 +800,14 @@
   "voiceChoose": "Choose a product",
   "voiceNoFood": "No food was found in the text. Try saying it another way.",
   "privacyVoiceTitle": "Voice",
-  "privacyVoice": "When you tap the microphone, your phone's speech service, usually Google's, turns your speech into text under its own privacy policy. We don't receive or keep voice recordings. The app understands simple sentences about food by itself. If it can't, we send the text of the sentence to the AI service Claude, made by Anthropic, which normally deletes it within 30 days. Workout sets you say are never sent to the AI.",
+  "privacyVoice": "When you tap the microphone, your phone's speech service, usually Google's, turns your speech into text under its own privacy policy. We don't receive or keep voice recordings. The app understands simple sentences about food and workouts by itself. If it can't, we send the text of the sentence to the AI service Claude, made by Anthropic, which normally deletes it within 30 days. The same goes for a workout you describe in writing.",
   "logWorkout": "Log a finished workout",
   "logText": "Describe the workout",
   "logTextExample": "For example: bench press 3x8 80 kg, squats 5x5 100",
-  "logTextUnclear": "No exercises with numbers were found in the text.",
+  "logTextUnclear": "Couldn't make out the text. Say or type the exercise and the reps again.",
   "logRead": "Read the text",
-  "logChoose": "Not in the catalogue. Choose an exercise",
-  "logUnknown": "First choose exercises for the lines that aren't in the catalogue.",
+  "logChoose": "Which exercise was this?",
+  "logUnknown": "First choose exercises for the remaining lines.",
   "logDuration": "Duration, min",
   "logSave": "Save workout",
   "adLabel": "Advertisement",
@@ -825,7 +825,6 @@
   },
   "planFree": "Free",
   "planPhotos": "Food photos a day with AI",
-  "planTexts": "Food sentences with AI",
   "planSearch": "Search, barcodes and diary",
   "planTraining": "Workouts, ready-made and own programs, voice",
   "premiumDemo": "Demonstration: no payment, no card. Turns on for one month and doesn't renew.",
@@ -886,5 +885,22 @@
   "planAdsNo": "None",
   "planIncluded": "Included",
   "planNotIncluded": "Not included",
-  "planUnlimited": "Unlimited"
+  "voiceAsking": "Checking with AI…",
+  "ovTitle": "Progressive overload",
+  "ovTeaser": "Weight, sets and reps for your next four workouts, based on your results.",
+  "ovHint": "This is the plan if you complete every set. It's worked out again after each workout.",
+  "ovUp": "Time for more weight.",
+  "ovGrow": "Keep going: more reps first, then more weight.",
+  "ovStalled": "No strength gain for three workouts. Add one set.",
+  "ovStalledKeep": "No strength gain for three workouts. Keep the weight until you get every rep.",
+  "ovLighter": "You missed reps twice. Lower the weight and build up again.",
+  "ovNone": "The plan appears after your first workout with weights.",
+  "ovStep": "Workout {n}",
+  "@ovStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

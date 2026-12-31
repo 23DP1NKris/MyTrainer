@@ -2989,7 +2989,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyVoice.
   ///
   /// In lv, this message translates to:
-  /// **'Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Ierunātās treniņu sērijas MI nesūtām.'**
+  /// **'Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu un treniņiem lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Tāpat notiek ar uzrakstītu treniņa aprakstu.'**
   String get privacyVoice;
 
   /// No description provided for @logWorkout.
@@ -3013,7 +3013,7 @@ abstract class AppLocalizations {
   /// No description provided for @logTextUnclear.
   ///
   /// In lv, this message translates to:
-  /// **'Tekstā neizdevās atrast vingrinājumus ar skaitļiem.'**
+  /// **'Neizdevās saprast tekstu. Pasaki vai uzraksti vingrinājumu un atkārtojumus vēlreiz.'**
   String get logTextUnclear;
 
   /// No description provided for @logRead.
@@ -3025,13 +3025,13 @@ abstract class AppLocalizations {
   /// No description provided for @logChoose.
   ///
   /// In lv, this message translates to:
-  /// **'Katalogā nav. Izvēlies vingrinājumu'**
+  /// **'Kurš vingrinājums tas bija?'**
   String get logChoose;
 
   /// No description provided for @logUnknown.
   ///
   /// In lv, this message translates to:
-  /// **'Vispirms izvēlies vingrinājumus rindām, kuru nav katalogā.'**
+  /// **'Vispirms izvēlies vingrinājumus atlikušajām rindām.'**
   String get logUnknown;
 
   /// No description provided for @logDuration.
@@ -3093,12 +3093,6 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Ēdiena foto dienā ar MI'**
   String get planPhotos;
-
-  /// No description provided for @planTexts.
-  ///
-  /// In lv, this message translates to:
-  /// **'Teikumi par ēdienu ar MI'**
-  String get planTexts;
 
   /// No description provided for @planSearch.
   ///
@@ -3376,11 +3370,71 @@ abstract class AppLocalizations {
   /// **'Nav iekļauts'**
   String get planNotIncluded;
 
-  /// No description provided for @planUnlimited.
+  /// No description provided for @voiceAsking.
   ///
   /// In lv, this message translates to:
-  /// **'Bez ierobežojuma'**
-  String get planUnlimited;
+  /// **'Precizēju ar MI…'**
+  String get voiceAsking;
+
+  /// No description provided for @ovTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Progresīvā pārslodze'**
+  String get ovTitle;
+
+  /// No description provided for @ovTeaser.
+  ///
+  /// In lv, this message translates to:
+  /// **'Svars, piegājieni un atkārtojumi nākamajiem četriem treniņiem pēc taviem rezultātiem.'**
+  String get ovTeaser;
+
+  /// No description provided for @ovHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tā būs, ja izpildīsi visus piegājienus. Pēc katra treniņa plāns tiek aprēķināts no jauna.'**
+  String get ovHint;
+
+  /// No description provided for @ovUp.
+  ///
+  /// In lv, this message translates to:
+  /// **'Laiks lielākam svaram.'**
+  String get ovUp;
+
+  /// No description provided for @ovGrow.
+  ///
+  /// In lv, this message translates to:
+  /// **'Turpini: vispirms vairāk atkārtojumu, tad vairāk svara.'**
+  String get ovGrow;
+
+  /// No description provided for @ovStalled.
+  ///
+  /// In lv, this message translates to:
+  /// **'Trīs treniņus spēks nav audzis. Pievieno vienu piegājienu.'**
+  String get ovStalled;
+
+  /// No description provided for @ovStalledKeep.
+  ///
+  /// In lv, this message translates to:
+  /// **'Trīs treniņus spēks nav audzis. Paturi svaru, līdz izdodas visi atkārtojumi.'**
+  String get ovStalledKeep;
+
+  /// No description provided for @ovLighter.
+  ///
+  /// In lv, this message translates to:
+  /// **'Divreiz pietrūka atkārtojumu. Samazini svaru un audzē no jauna.'**
+  String get ovLighter;
+
+  /// No description provided for @ovNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Plāns parādīsies pēc pirmā treniņa ar svaru.'**
+  String get ovNone;
+
+  /// No description provided for @ovStep.
+  ///
+  /// In lv, this message translates to:
+  /// **'{n}. treniņš'**
+  String ovStep(int n);
 }
 
 class _AppLocalizationsDelegate

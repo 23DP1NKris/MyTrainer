@@ -1629,7 +1629,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get privacyVoice =>
-      'Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Ierunātās treniņu sērijas MI nesūtām.';
+      'Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu un treniņiem lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Tāpat notiek ar uzrakstītu treniņa aprakstu.';
 
   @override
   String get logWorkout => 'Pierakstīt pabeigtu treniņu';
@@ -1643,17 +1643,17 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get logTextUnclear =>
-      'Tekstā neizdevās atrast vingrinājumus ar skaitļiem.';
+      'Neizdevās saprast tekstu. Pasaki vai uzraksti vingrinājumu un atkārtojumus vēlreiz.';
 
   @override
   String get logRead => 'Nolasīt tekstu';
 
   @override
-  String get logChoose => 'Katalogā nav. Izvēlies vingrinājumu';
+  String get logChoose => 'Kurš vingrinājums tas bija?';
 
   @override
   String get logUnknown =>
-      'Vispirms izvēlies vingrinājumus rindām, kuru nav katalogā.';
+      'Vispirms izvēlies vingrinājumus atlikušajām rindām.';
 
   @override
   String get logDuration => 'Ilgums, min';
@@ -1687,9 +1687,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get planPhotos => 'Ēdiena foto dienā ar MI';
-
-  @override
-  String get planTexts => 'Teikumi par ēdienu ar MI';
 
   @override
   String get planSearch => 'Meklēšana, svītrkodi un dienasgrāmata';
@@ -1842,5 +1839,43 @@ class AppLocalizationsLv extends AppLocalizations {
   String get planNotIncluded => 'Nav iekļauts';
 
   @override
-  String get planUnlimited => 'Bez ierobežojuma';
+  String get voiceAsking => 'Precizēju ar MI…';
+
+  @override
+  String get ovTitle => 'Progresīvā pārslodze';
+
+  @override
+  String get ovTeaser =>
+      'Svars, piegājieni un atkārtojumi nākamajiem četriem treniņiem pēc taviem rezultātiem.';
+
+  @override
+  String get ovHint =>
+      'Tā būs, ja izpildīsi visus piegājienus. Pēc katra treniņa plāns tiek aprēķināts no jauna.';
+
+  @override
+  String get ovUp => 'Laiks lielākam svaram.';
+
+  @override
+  String get ovGrow =>
+      'Turpini: vispirms vairāk atkārtojumu, tad vairāk svara.';
+
+  @override
+  String get ovStalled =>
+      'Trīs treniņus spēks nav audzis. Pievieno vienu piegājienu.';
+
+  @override
+  String get ovStalledKeep =>
+      'Trīs treniņus spēks nav audzis. Paturi svaru, līdz izdodas visi atkārtojumi.';
+
+  @override
+  String get ovLighter =>
+      'Divreiz pietrūka atkārtojumu. Samazini svaru un audzē no jauna.';
+
+  @override
+  String get ovNone => 'Plāns parādīsies pēc pirmā treniņa ar svaru.';
+
+  @override
+  String ovStep(int n) {
+    return '$n. treniņš';
+  }
 }

@@ -16,9 +16,17 @@ import '../training/training.dart';
 import 'analysis.dart';
 import 'progress_page.dart';
 
-/// Opens the analysis, or shows the free plan what it would get.
-class AnalysisCard extends StatelessWidget {
-  const AnalysisCard({super.key});
+/// Opens a Premium page, or shows the free plan what it would get.
+class PremiumCard extends StatelessWidget {
+  const PremiumCard(
+      {super.key,
+      required this.icon,
+      required this.title,
+      required this.text,
+      required this.page});
+  final IconData icon;
+  final String title, text;
+  final Widget page;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +35,6 @@ class AnalysisCard extends StatelessWidget {
     return ListenableBuilder(
       listenable: profile,
       builder: (context, _) {
-        final l = context.l10n;
         final c = context.colors;
         final premium = profile.data?.premium ?? false;
         return Padding(
@@ -35,16 +42,16 @@ class AnalysisCard extends StatelessWidget {
           child: Panel(
             onTap: () => premium
                 ? Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => const AnalysisPage()))
+                    .push(MaterialPageRoute<void>(builder: (_) => page))
                 : openPremium(context),
             child: Row(children: [
-              Icon(Icons.insights, color: c.plate, size: 28),
+              Icon(icon, color: c.plate, size: 28),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(l.anaTitle, style: context.text.titleMedium),
+                  Text(title, style: context.text.titleMedium),
                   const SizedBox(height: 2),
-                  Text(l.anaTeaser, style: context.text.bodySmall),
+                  Text(text, style: context.text.bodySmall),
                   if (!premium) ...[
                     const SizedBox(height: 6),
                     Text('Premium', style: context.text.titleSmall?.copyWith(color: c.plate)),
@@ -229,18 +236,9 @@ class AnalysisExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final c = context.colors;
     return Panel(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration:
-                BoxDecoration(color: c.sunken, borderRadius: BorderRadius.circular(6)),
-            child: Text(l.anaSample, style: context.text.labelMedium),
-          ),
-        ),
+        const ExampleTag(),
         const SizedBox(height: 10),
         const MuscleBars(_loads),
         const Divider(height: 17),
@@ -252,4 +250,19 @@ class AnalysisExample extends StatelessWidget {
       ]),
     );
   }
+}
+
+class ExampleTag extends StatelessWidget {
+  const ExampleTag({super.key});
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+              color: context.colors.sunken, borderRadius: BorderRadius.circular(6)),
+          child: Text(context.l10n.anaSample, style: context.text.labelMedium),
+        ),
+      );
 }

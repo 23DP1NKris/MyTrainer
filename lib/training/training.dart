@@ -487,29 +487,41 @@ extension Training on AppData {
     );
   }
 
+  /// What the program of the latest workout asks of the exercise.
+  PlannedExercise? plannedFor(String exerciseId) {
+    final latest = exerciseHistory(exerciseId).firstOrNull?.$1;
+    return latest == null
+        ? null
+        : program(programIdOf(latest))
+            ?.exercises
+            .where((p) => p.exerciseId == exerciseId)
+            .firstOrNull;
+  }
+
+  /// The next workout by the two latest ones; null when there are none.
+  Recommendation? nextStep(String exerciseId) {
+    final h = exerciseHistory(exerciseId);
+    if (h.isEmpty) return null;
+    final plan = plannedFor(exerciseId);
+    return recommend(
+      last: h.first.$2,
+      previous: h.length > 1 ? h[1].$2 : null,
+      plannedSets: plan?.sets ?? h.first.$2.length,
+      repsMin: plan?.repsMin ?? PlannedExercise.defaultMin,
+      repsMax: plan?.repsMax ?? PlannedExercise.defaultMax,
+      step: exercise(exerciseId)!.step,
+    );
+  }
+
   /// Works out the recommendation again from the two latest workouts; also
   /// after a finished workout was corrected.
   Future<void> updateRecommendation(String exerciseId) async {
-    final x = exercise(exerciseId);
-    if (x == null || !x.weighted) return;
-    final h = exerciseHistory(exerciseId);
-    if (h.isEmpty) {
+    if (!(exercise(exerciseId)?.weighted ?? false)) return;
+    final r = nextStep(exerciseId);
+    if (r == null) {
       if (recommendation(exerciseId) != null) await delete(T.recommendations, exerciseId);
       return;
     }
-    final (workout, last) = h.first;
-    final plan = program(programIdOf(workout))
-        ?.exercises
-        .where((p) => p.exerciseId == exerciseId)
-        .firstOrNull;
-    final r = recommend(
-      last: last,
-      previous: h.length > 1 ? h[1].$2 : null,
-      plannedSets: plan?.sets ?? last.length,
-      repsMin: plan?.repsMin ?? PlannedExercise.defaultMin,
-      repsMax: plan?.repsMax ?? PlannedExercise.defaultMax,
-      step: x.step,
-    );
     await put(T.recommendations, [
       {
         'exercise_id': exerciseId,

@@ -1,7 +1,8 @@
 // FP-23: a photo of a meal, or a sentence about it, becomes a nutrition
-// estimate. Neither is kept.
+// estimate. The text of a workout becomes its sets. None of them is kept.
 import { activeUser, admin, client, fail, reply, serve } from '../_shared/server.ts';
 import { outputText, prompt, readEstimate, readNote, readSentence, readSpoken, schema, spokenPrompt, spokenSchema } from '../_shared/estimate.ts';
+import { readWorkout, readWorkoutText, workoutPrompt, workoutSchema } from '../_shared/workout.ts';
 
 const model = Deno.env.get('CLAUDE_MODEL') ?? 'claude-haiku-5-5';
 
@@ -13,9 +14,11 @@ serve(async (req, body) => {
   const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
   if (!apiKey) return fail('not_configured', 503);
 
-  const sentence = readSentence(body.text);
+  const workout = body.about === 'workout';
+  const sentence = workout ? readWorkoutText(body.text) : readSentence(body.text);
   const image = body.image;
   // The app sends a reduced JPEG; 4 MB of base64 is far above that.
+  if (workout && !sentence) return fail('bad_request', 400);
   if (sentence) {
     if (image !== undefined) return fail('bad_request', 400);
   } else if (typeof image !== 'string' || !image.startsWith('/9j/') || image.length > 4_000_000) {
@@ -23,9 +26,14 @@ serve(async (req, body) => {
   }
   const language = String(body.language);
 
-  // The app's own common foods, so that the AI's choice gets exact values.
+  // The app's own common foods, so that the AI's choice gets exact values, or
+  // its exercises.
   let list: any[] = [];
-  if (sentence) {
+  if (workout) {
+    const { data, error } = await db.from('exercises').select('id, name').order('name').limit(400);
+    if (error) throw error;
+    list = data;
+  } else if (sentence) {
     const { data, error } = await db.from('products').select('*')
       .eq('status', 'approved').not('aliases', 'is', null).order('name').limit(400);
     if (error) throw error;
@@ -65,11 +73,11 @@ serve(async (req, body) => {
         max_tokens: 3000, // includes the model's thinking
         output_config: {
           effort: 'low',
-          format: { type: 'json_schema', schema: sentence ? spokenSchema : schema },
+          format: { type: 'json_schema', schema: workout ? workoutSchema : sentence ? spokenSchema : schema },
         },
         messages: [{
           role: 'user',
-          content: sentence ? spokenPrompt(sentence, language, list) : [
+          content: workout ? workoutPrompt(sentence, language, list) : sentence ? spokenPrompt(sentence, language, list) : [
             { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } },
             { type: 'text', text: prompt(language, readNote(body.note)) },
           ],
@@ -81,8 +89,8 @@ serve(async (req, body) => {
       return fail('service', 502);
     }
     const text = outputText(await answer.json());
-    const items = sentence ? readSpoken(text, list) : null;
-    const estimate = sentence ? items && { items } : readEstimate(text);
+    const found = workout ? readWorkout(text, list) : sentence ? readSpoken(text, list) : null;
+    const estimate = sentence ? found && { [workout ? 'exercises' : 'items']: found } : readEstimate(text);
     if (!estimate) return fail('not_recognised', 422);
     await db.from('ai_requests').update({ status: 'success' }).eq('id', request.id);
     return reply(estimate);

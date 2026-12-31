@@ -7,10 +7,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mytrainer/common/sounds.dart';
 
 const shots = String.fromEnvironment('SHOTS');
 
+/// Counts instead of playing.
+class SilentSounds extends Sounds {
+  int played = 0;
+  @override
+  Future<void> prepare() async {}
+  @override
+  Future<void> plates() async => played++;
+  @override
+  Future<void> stop() async {}
+}
+
 Future<void> loadFonts() async {
+  sounds = SilentSounds();
   final root = Platform.environment['FLUTTER_ROOT'] ?? 'C:/src/flutter';
   final dir = '$root/bin/cache/artifacts/material_fonts';
   Future<void> load(String family, List<String> files) async {

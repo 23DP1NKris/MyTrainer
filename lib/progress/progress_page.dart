@@ -15,6 +15,7 @@ import '../theme/widgets.dart';
 import 'analysis_page.dart';
 import 'leaderboard.dart';
 import 'leaderboard_view.dart';
+import 'overload_page.dart';
 import 'progress.dart';
 import 'trend_chart.dart';
 import '../training/catalog_names.dart';
@@ -208,7 +209,16 @@ class _ProgressPageState extends State<ProgressPage> {
           line(l.oneRepMax, maxes),
         ]),
       ),
-      const AnalysisCard(),
+      PremiumCard(
+          icon: Icons.stairs_outlined,
+          title: l.ovTitle,
+          text: l.ovTeaser,
+          page: const OverloadPage()),
+      PremiumCard(
+          icon: Icons.insights,
+          title: l.anaTitle,
+          text: l.anaTeaser,
+          page: const AnalysisPage()),
       SectionTitle(l.averagePerDay),
       Panel(
         child: food.loggedDays == 0

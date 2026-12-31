@@ -855,14 +855,14 @@
   "voiceChoose": "Izvēlies produktu",
   "voiceNoFood": "Tekstā neizdevās atrast ēdienu. Pasaki to citādi.",
   "privacyVoiceTitle": "Balss",
-  "privacyVoice": "Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Ierunātās treniņu sērijas MI nesūtām.",
+  "privacyVoice": "Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu un treniņiem lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Tāpat notiek ar uzrakstītu treniņa aprakstu.",
   "logWorkout": "Pierakstīt pabeigtu treniņu",
   "logText": "Apraksti treniņu",
   "logTextExample": "Piemēram: spiešana guļus 3x8 80 kg, pietupieni 5x5 100",
-  "logTextUnclear": "Tekstā neizdevās atrast vingrinājumus ar skaitļiem.",
+  "logTextUnclear": "Neizdevās saprast tekstu. Pasaki vai uzraksti vingrinājumu un atkārtojumus vēlreiz.",
   "logRead": "Nolasīt tekstu",
-  "logChoose": "Katalogā nav. Izvēlies vingrinājumu",
-  "logUnknown": "Vispirms izvēlies vingrinājumus rindām, kuru nav katalogā.",
+  "logChoose": "Kurš vingrinājums tas bija?",
+  "logUnknown": "Vispirms izvēlies vingrinājumus atlikušajām rindām.",
   "logDuration": "Ilgums, min",
   "logSave": "Saglabāt treniņu",
   "adLabel": "Reklāma",
@@ -880,7 +880,6 @@
   },
   "planFree": "Bezmaksas",
   "planPhotos": "Ēdiena foto dienā ar MI",
-  "planTexts": "Teikumi par ēdienu ar MI",
   "planSearch": "Meklēšana, svītrkodi un dienasgrāmata",
   "planTraining": "Treniņi, gatavās un savas programmas, balss",
   "premiumDemo": "Demonstrācija: maksājuma nav, karte nav vajadzīga. Ieslēdzas uz vienu mēnesi un pati nepagarinās.",
@@ -941,5 +940,22 @@
   "planAdsNo": "Nav",
   "planIncluded": "Iekļauts",
   "planNotIncluded": "Nav iekļauts",
-  "planUnlimited": "Bez ierobežojuma"
+  "voiceAsking": "Precizēju ar MI…",
+  "ovTitle": "Progresīvā pārslodze",
+  "ovTeaser": "Svars, piegājieni un atkārtojumi nākamajiem četriem treniņiem pēc taviem rezultātiem.",
+  "ovHint": "Tā būs, ja izpildīsi visus piegājienus. Pēc katra treniņa plāns tiek aprēķināts no jauna.",
+  "ovUp": "Laiks lielākam svaram.",
+  "ovGrow": "Turpini: vispirms vairāk atkārtojumu, tad vairāk svara.",
+  "ovStalled": "Trīs treniņus spēks nav audzis. Pievieno vienu piegājienu.",
+  "ovStalledKeep": "Trīs treniņus spēks nav audzis. Paturi svaru, līdz izdodas visi atkārtojumi.",
+  "ovLighter": "Divreiz pietrūka atkārtojumu. Samazini svaru un audzē no jauna.",
+  "ovNone": "Plāns parādīsies pēc pirmā treniņa ar svaru.",
+  "ovStep": "{n}. treniņš",
+  "@ovStep": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

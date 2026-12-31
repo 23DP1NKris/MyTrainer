@@ -1639,7 +1639,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyVoice =>
-      'Когда вы нажимаете на микрофон, речь в текст превращает речевая служба вашего телефона, обычно Google, по своей политике конфиденциальности. Голосовые записи мы не получаем и не храним. Простые фразы о еде приложение понимает само. Если не удаётся, мы отправляем текст фразы сервису искусственного интеллекта Claude (компания Anthropic), которая обычно удаляет его в течение 30 дней. Подходы, названные голосом, ИИ не отправляются.';
+      'Когда вы нажимаете на микрофон, речь в текст превращает речевая служба вашего телефона, обычно Google, по своей политике конфиденциальности. Голосовые записи мы не получаем и не храним. Простые фразы о еде и тренировках приложение понимает само. Если не удаётся, мы отправляем текст фразы сервису искусственного интеллекта Claude (компания Anthropic), которая обычно удаляет его в течение 30 дней. То же происходит с тренировкой, описанной текстом.';
 
   @override
   String get logWorkout => 'Записать прошедшую тренировку';
@@ -1653,17 +1653,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get logTextUnclear =>
-      'Не удалось найти в тексте упражнения с числами.';
+      'Не удалось понять текст. Назовите или напишите упражнение и повторения ещё раз.';
 
   @override
   String get logRead => 'Прочитать текст';
 
   @override
-  String get logChoose => 'Нет в каталоге. Выберите упражнение';
+  String get logChoose => 'Какое это было упражнение?';
 
   @override
-  String get logUnknown =>
-      'Сначала выберите упражнения для строк, которых нет в каталоге.';
+  String get logUnknown => 'Сначала выберите упражнения для оставшихся строк.';
 
   @override
   String get logDuration => 'Время, мин';
@@ -1697,9 +1696,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get planPhotos => 'Фото еды в день с ИИ';
-
-  @override
-  String get planTexts => 'Фразы о еде с ИИ';
 
   @override
   String get planSearch => 'Поиск, штрихкоды и дневник';
@@ -1851,5 +1847,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planNotIncluded => 'Не включено';
 
   @override
-  String get planUnlimited => 'Без ограничений';
+  String get voiceAsking => 'Уточняю с помощью ИИ…';
+
+  @override
+  String get ovTitle => 'Прогрессия нагрузки';
+
+  @override
+  String get ovTeaser =>
+      'Вес, подходы и повторения на следующие четыре тренировки по вашим результатам.';
+
+  @override
+  String get ovHint =>
+      'Так будет, если выполнить все подходы. После каждой тренировки план рассчитывается заново.';
+
+  @override
+  String get ovUp => 'Пора увеличить вес.';
+
+  @override
+  String get ovGrow =>
+      'Продолжайте: сначала больше повторений, затем больше веса.';
+
+  @override
+  String get ovStalled =>
+      'Три тренировки сила не растёт. Добавьте один подход.';
+
+  @override
+  String get ovStalledKeep =>
+      'Три тренировки сила не растёт. Сохраняйте вес, пока не получатся все повторения.';
+
+  @override
+  String get ovLighter =>
+      'Дважды не хватило повторений. Уменьшите вес и наращивайте заново.';
+
+  @override
+  String get ovNone => 'План появится после первой тренировки с весом.';
+
+  @override
+  String ovStep(int n) {
+    return 'Тренировка $n';
+  }
 }

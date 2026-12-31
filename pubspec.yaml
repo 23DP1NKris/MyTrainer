@@ -50,6 +50,7 @@ dependencies:
   image: ^4.15.1
   permission_handler: ^12.0.1
   speech_to_text: ^7.4.0
+  audioplayers: ^6.7.1
 
 dev_dependencies:
   flutter_test:
@@ -89,6 +90,7 @@ flutter:
   # The font licence, shown on the licences page.
   assets:
     - assets/fonts/OFL.txt
+    - assets/sounds/plates.wav
 
   # Variable fonts: one file holds every weight.
   fonts:

@@ -5,6 +5,8 @@ import 'package:mytrainer/nutrition/product_repository.dart';
 import 'package:mytrainer/nutrition/voice_food.dart';
 import 'package:mytrainer/nutrition/voice_food_page.dart';
 import 'package:mytrainer/training/training.dart';
+import 'package:mytrainer/training/log_workout_page.dart';
+import 'package:mytrainer/training/workout_ai.dart';
 import 'package:mytrainer/training/workout_page.dart';
 import 'package:mytrainer/voice/voice.dart';
 
@@ -32,6 +34,29 @@ class FakeVoice extends Voice {
   @override
   Future<void> cancel() async {}
 }
+
+/// Answers with [reply], or fails like without the internet.
+class FakeWorkoutAi extends WorkoutAi {
+  FakeWorkoutAi([this.reply]);
+  final Map<String, dynamic>? reply;
+  final asked = <String>[];
+
+  @override
+  Future<List<HeardExercise>> read(String text, String language) async {
+    asked.add('$language $text');
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    if (reply == null) throw const ScanException(ScanProblem.server);
+    return heardExercises(reply!);
+  }
+}
+
+Map<String, dynamic> _heard(String? id, String name, List<(int, num?, num?)> sets) => {
+      'id': id,
+      'name': name,
+      'sets': [
+        for (final (n, w, r) in sets) {'count': n, 'weight_kg': w, 'reps': r, 'rpe': null}
+      ],
+    };
 
 void main() {
   setUpAll(loadFonts);
@@ -163,6 +188,71 @@ void main() {
     await tester.pump(const Duration(seconds: 1)); // the rest timer keeps running
     final first = d.active!.exercises.first.sets.first;
     expect((first.weight, first.reps, first.done), (80.0, 8, true));
+  });
+
+  Future<void> writeWorkout(WidgetTester tester, String text) async {
+    final d = await sampleData();
+    await addCatalog(d);
+    await show(tester, 'log_ai', app(const LogWorkoutPage(), d), size: const Size(392, 1100));
+    await tester.enterText(find.byType(TextField).first, text);
+    await tester.pump();
+    await tester.tap(find.text('Nolasīt tekstu'));
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+
+  testWidgets('a workout the app cannot read goes to the AI', (tester) async {
+    final ai = workoutAi = FakeWorkoutAi({
+      'exercises': [
+        _heard('bench', 'Bench press', [(3, 80, 8), (1, 85, 6)]),
+        _heard('pullup', 'Pull-up', [(1, null, 10)]),
+        _heard(null, 'Zerčera pietupieni', [(2, 60, 5)]),
+      ]
+    });
+    await writeWorkout(tester, 'benčs trīsreiz pa astoņi ar astoņdesmit un vēl šis tas');
+    expect(find.text('Precizēju ar MI…'), findsOneWidget);
+    await tester.pumpAndSettle();
+    await capture(tester, 'log_ai_read');
+    expect(ai.asked, hasLength(1));
+    expect(find.text('1. Spiešana guļus'), findsOneWidget);
+    expect(find.text('2. Pievilkšanās'), findsOneWidget);
+    expect(find.text('85'), findsOneWidget);
+    expect(find.text('“Zerčera pietupieni”'), findsOneWidget);
+    expect(find.text('Kurš vingrinājums tas bija?'), findsOneWidget);
+  });
+
+  testWidgets('a clear workout stays on the phone', (tester) async {
+    final ai = workoutAi = FakeWorkoutAi();
+    await writeWorkout(tester, 'spiešana guļus 3x8 80 kg');
+    await tester.pumpAndSettle();
+    expect(ai.asked, isEmpty);
+    expect(find.text('1. Spiešana guļus'), findsOneWidget);
+  });
+
+  testWidgets('without the AI the text stays for another try', (tester) async {
+    workoutAi = FakeWorkoutAi();
+    await writeWorkout(tester, 'nekas saprotams');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Neizdevās saprast tekstu'), findsOneWidget);
+    expect(find.text('nekas saprotams'), findsOneWidget);
+  });
+
+  testWidgets('an unclear set goes to the AI', (tester) async {
+    final d = await sampleData();
+    await addCatalog(d);
+    await d.startWorkout(d.program('p1'));
+    final ai = workoutAi = FakeWorkoutAi({
+      'exercises': [_heard('bench', 'Bench', [(2, 82.5, 6)])]
+    });
+    await show(tester, 'voice_ai', app(const WorkoutPage(), d));
+    await tester.tap(find.text('Ar balsi'));
+    await tester.pumpAndSettle();
+    fake.say!('divas sērijas kā iepriekš, tikai smagāk', true);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+    await capture(tester, 'voice_asking');
+    await tester.pumpAndSettle();
+    expect(ai.asked.single, startsWith('lv Spiešana guļus: '));
+    expect(find.text('2 × 82,5 kg × 6'), findsOneWidget);
   });
 
   testWidgets('without speech the text can be typed', (tester) async {

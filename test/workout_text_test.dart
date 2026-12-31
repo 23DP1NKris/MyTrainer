@@ -68,6 +68,15 @@ void main() {
     }
   });
 
+  test('the server knows the same names of the exercises', () {
+    final server = {
+      for (final m in RegExp(r"^  '(.+?)': '(.+)',$", multiLine: true).allMatches(
+          File('supabase/functions/_shared/exercise_names.ts').readAsStringSync()))
+        m[1]!: m[2]!.replaceAll(r"\'", "'")
+    };
+    expect(server, {for (final e in _all) e.name: catalogNames(e.name).first});
+  });
+
   test('a workout written in one go', () {
     for (final (text, want) in const [
       ('bench press 3x8 80 kg, squats 5x5 at 100',

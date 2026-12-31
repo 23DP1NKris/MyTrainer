@@ -8,9 +8,11 @@ import 'package:mytrainer/nutrition/nutrition.dart';
 import 'package:mytrainer/progress/analysis.dart';
 import 'package:mytrainer/progress/analysis_page.dart';
 import 'package:mytrainer/progress/leaderboard.dart';
+import 'package:mytrainer/progress/overload_page.dart';
 import 'package:mytrainer/progress/progress.dart';
 import 'package:mytrainer/progress/progress_page.dart';
 import 'package:mytrainer/progress/trend_chart.dart';
+import 'package:mytrainer/training/overload.dart';
 import 'package:mytrainer/training/training.dart';
 
 import 'support/render.dart';
@@ -231,4 +233,58 @@ void main() {
     expect(find.byType(MuscleBars), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  test('strength stalls after three workouts without a better one', () {
+    expect(isStalled([90, 90, 90]), isFalse);
+    expect(isStalled([90, 90, 90, 90]), isTrue);
+    expect(isStalled([90, 91, 90, 90]), isFalse);
+    expect(isStalled([80, 85, 88, 90, 70]), isTrue);
+  });
+
+  test('the overload plan goes on from the suggestion for the next workout', () async {
+    /// Bench workouts without a program, the oldest first: 8–12 repetitions.
+    Future<OverloadPlan> after(List<List<(double, int)>> workouts) async {
+      final d = await emptyData();
+      await addCatalog(d);
+      for (final (i, sets) in workouts.indexed) {
+        final at = addDays(d.today, i - workouts.length).add(const Duration(hours: 12));
+        await d.finishWorkout(
+            ActiveWorkout(id: d.newId(), startedAt: at, exercises: [
+              ActiveExercise('bench', [
+                for (final (w, r) in sets) ActiveSet(id: d.newId(), weight: w, reps: r, done: true)
+              ])
+            ]),
+            endedAt: at.add(const Duration(hours: 1)));
+      }
+      final plan = d.overloadPlans().single;
+      final rec = d.recommendation('bench')!;
+      expect((plan.steps.first.weight, plan.steps.first.reps),
+          (rec['recommended_weight'], rec['recommended_reps']));
+      return plan;
+    }
+
+    String text(OverloadPlan p) =>
+        '${p.advice.name} ${p.sets}: ${p.steps.map((s) => '${s.weight}x${s.reps}').join(' ')}';
+    List<(double, int)> sets(double w, int r, [int n = 3]) => List.filled(n, (w, r));
+
+    expect(text(await after([sets(80, 10)])), 'grow 3: 80.0x11 80.0x12 82.5x8 82.5x9');
+    expect(text(await after([sets(80, 12)])), 'up 3: 82.5x8 82.5x9 82.5x10 82.5x11');
+    expect(text(await after([sets(80, 7), sets(80, 6)])), 'lighter 3: 72.0x8 72.0x9 72.0x10 72.0x11');
+    expect(text(await after(List.filled(4, sets(80, 9)))), 'stalled 4: 80.0x10 80.0x11 80.0x12 82.5x8');
+    expect(text(await after(List.filled(4, sets(80, 9, 5)))),
+        'stalledKeep 5: 80.0x10 80.0x11 80.0x12 82.5x8');
+  });
+
+  for (final (name, lang, brightness, size, scale) in [
+    ('overload_lv', 'lv', Brightness.light, const Size(392, 850), 1.0),
+    ('overload_ru_dark', 'ru', Brightness.dark, const Size(360, 760), 1.3),
+  ]) {
+    testWidgets('overload plan: $name', (tester) async {
+      final d = await progressData();
+      await show(tester, name, app(const OverloadPage(), d, lang: lang, brightness: brightness),
+          size: size, textScale: scale);
+      expect(tester.takeException(), isNull);
+      expect(find.byType(OverloadLadder), findsWidgets);
+    });
+  }
 }

@@ -1,10 +1,14 @@
 // The Premium plan. There is no real payment yet: the page says that it is a
 // demonstration, and the server turns the plan on for a month.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../common/app_scope.dart';
 import '../common/messages.dart';
+import '../common/sounds.dart';
 import '../progress/analysis_page.dart';
+import '../progress/overload_page.dart';
 import '../theme/app_theme.dart';
 import '../theme/barbell.dart';
 import '../theme/layout.dart';
@@ -101,6 +105,18 @@ class _PremiumPageState extends State<PremiumPage> {
                 Padding(
                   padding: pagePadding(context, top: 16).copyWith(bottom: 20),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Text(l.ovTitle, style: context.text.headlineSmall),
+                    const SizedBox(height: 4),
+                    Text(l.ovTeaser, style: context.text.bodyLarge),
+                    const SizedBox(height: 14),
+                    const Panel(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                        ExampleTag(),
+                        SizedBox(height: 10),
+                        OverloadLadder(overloadExample),
+                      ]),
+                    ),
+                    const SizedBox(height: 24),
                     Text(l.anaTitle, style: context.text.headlineSmall),
                     const SizedBox(height: 4),
                     Text(l.anaTeaser, style: context.text.bodyLarge),
@@ -161,7 +177,6 @@ class _Hero extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final c = context.colors;
-    final still = MediaQuery.disableAnimationsOf(context);
     final side = pagePadding(context).left + 4;
     return ColoredBox(
       color: c.rubber,
@@ -170,12 +185,7 @@ class _Hero extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           BackButton(color: c.onRubber),
           ExcludeSemantics(
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: 1),
-              duration: still ? Duration.zero : const Duration(milliseconds: 900),
-              builder: (_, v, _) => CustomPaint(
-                  size: const Size(double.infinity, 112), painter: BarbellPainter(c, load: v)),
-            ),
+            child: _Plates(c),
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(side, 18, side, 22),
@@ -214,6 +224,55 @@ class _Hero extends StatelessWidget {
   }
 }
 
+/// The plates slide on once, with a quiet clank as each one lands.
+class _Plates extends StatefulWidget {
+  const _Plates(this.colors);
+  final AppColors colors;
+
+  @override
+  State<_Plates> createState() => _PlatesState();
+}
+
+class _PlatesState extends State<_Plates> with SingleTickerProviderStateMixin {
+  // The clanks in plates.wav are timed to this length.
+  late final _load =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1200));
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    MediaQuery.disableAnimationsOf(context) ? _load.value = 1 : unawaited(_start());
+  }
+
+  Future<void> _start() async {
+    // The plates don't wait long for a slow phone.
+    await sounds
+        .prepare()
+        .timeout(const Duration(milliseconds: 400), onTimeout: () {});
+    if (!mounted) return;
+    unawaited(sounds.plates());
+    unawaited(_load.forward());
+  }
+
+  @override
+  void dispose() {
+    unawaited(sounds.stop());
+    _load.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _load,
+        builder: (_, _) => CustomPaint(
+            size: const Size(double.infinity, 112),
+            painter: BarbellPainter(widget.colors, load: _load.value)),
+      );
+}
+
 /// Everything in both plans, side by side.
 class _PlanTable extends StatelessWidget {
   const _PlanTable({required this.limits});
@@ -228,7 +287,6 @@ class _PlanTable extends StatelessWidget {
         Text(s, textAlign: TextAlign.center, style: context.text.titleSmall);
     final yes = Icon(Icons.check_circle, color: c.fat, semanticLabel: l.planIncluded);
     final no = Icon(Icons.remove, color: c.muted, semanticLabel: l.planNotIncluded);
-    final endless = Icon(Icons.all_inclusive, color: c.ink, semanticLabel: l.planUnlimited);
     final head = context.text.titleSmall!;
     TableRow row(String label, Widget free, Widget premium) => TableRow(
           children: [
@@ -274,10 +332,10 @@ class _PlanTable extends StatelessWidget {
                 ),
               ),
           ]),
+          row(l.ovTitle, no, yes),
           row(l.anaTitle, no, yes),
           row(l.planPhotos, number(limits.photos), number(limits.premiumPhotos)),
           row(l.planAds, word(l.planAdsYes), word(l.planAdsNo)),
-          row(l.planTexts, endless, endless),
           row(l.planTraining, yes, yes),
           row(l.planSearch, yes, yes),
         ],

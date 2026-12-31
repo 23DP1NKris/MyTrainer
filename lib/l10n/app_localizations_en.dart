@@ -1628,7 +1628,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyVoice =>
-      'When you tap the microphone, your phone\'s speech service, usually Google\'s, turns your speech into text under its own privacy policy. We don\'t receive or keep voice recordings. The app understands simple sentences about food by itself. If it can\'t, we send the text of the sentence to the AI service Claude, made by Anthropic, which normally deletes it within 30 days. Workout sets you say are never sent to the AI.';
+      'When you tap the microphone, your phone\'s speech service, usually Google\'s, turns your speech into text under its own privacy policy. We don\'t receive or keep voice recordings. The app understands simple sentences about food and workouts by itself. If it can\'t, we send the text of the sentence to the AI service Claude, made by Anthropic, which normally deletes it within 30 days. The same goes for a workout you describe in writing.';
 
   @override
   String get logWorkout => 'Log a finished workout';
@@ -1642,17 +1642,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logTextUnclear =>
-      'No exercises with numbers were found in the text.';
+      'Couldn\'t make out the text. Say or type the exercise and the reps again.';
 
   @override
   String get logRead => 'Read the text';
 
   @override
-  String get logChoose => 'Not in the catalogue. Choose an exercise';
+  String get logChoose => 'Which exercise was this?';
 
   @override
-  String get logUnknown =>
-      'First choose exercises for the lines that aren\'t in the catalogue.';
+  String get logUnknown => 'First choose exercises for the remaining lines.';
 
   @override
   String get logDuration => 'Duration, min';
@@ -1685,9 +1684,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planPhotos => 'Food photos a day with AI';
-
-  @override
-  String get planTexts => 'Food sentences with AI';
 
   @override
   String get planSearch => 'Search, barcodes and diary';
@@ -1840,5 +1836,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planNotIncluded => 'Not included';
 
   @override
-  String get planUnlimited => 'Unlimited';
+  String get voiceAsking => 'Checking with AI…';
+
+  @override
+  String get ovTitle => 'Progressive overload';
+
+  @override
+  String get ovTeaser =>
+      'Weight, sets and reps for your next four workouts, based on your results.';
+
+  @override
+  String get ovHint =>
+      'This is the plan if you complete every set. It\'s worked out again after each workout.';
+
+  @override
+  String get ovUp => 'Time for more weight.';
+
+  @override
+  String get ovGrow => 'Keep going: more reps first, then more weight.';
+
+  @override
+  String get ovStalled => 'No strength gain for three workouts. Add one set.';
+
+  @override
+  String get ovStalledKeep =>
+      'No strength gain for three workouts. Keep the weight until you get every rep.';
+
+  @override
+  String get ovLighter =>
+      'You missed reps twice. Lower the weight and build up again.';
+
+  @override
+  String get ovNone =>
+      'The plan appears after your first workout with weights.';
+
+  @override
+  String ovStep(int n) {
+    return 'Workout $n';
+  }
 }

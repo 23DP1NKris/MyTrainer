@@ -190,7 +190,7 @@ eaten. Write the names in ${languages[language] ?? 'Latvian'}, at most 60 charac
 export const readSentence = (v: unknown) =>
   typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, 300) : '';
 
-/** The foods, each with its row of [list]; null when there are none or a value is impossible. */
+/** The foods, each with its row of [list]; null when there are none. */
 export function readSpoken<T extends Listed>(text: string, list: T[]) {
   let r: any;
   try {
@@ -199,15 +199,16 @@ export function readSpoken<T extends Listed>(text: string, list: T[]) {
     return null;
   }
   if (!Array.isArray(r?.items)) return null;
-  const items = r.items.slice(0, 12).map((i: any) => {
+  // One food with impossible values doesn't spoil the others.
+  const items = r.items.slice(0, 12).flatMap((i: any) => {
     const item = readItem(i);
     return item && item.grams >= 1 && item.grams <= 5000 && item.kcal <= 5000
-      ? {
+      ? [{
         ...item,
         product: Number.isInteger(i.listed) ? list[i.listed - 1] ?? null : null,
         brand: typeof i.brand === 'string' ? i.brand.trim().slice(0, 100) : '',
-      }
-      : null;
+      }]
+      : [];
   });
-  return items.length === 0 || items.some((i: any) => i === null) ? null : items;
+  return items.length === 0 ? null : items;
 }

@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { outputText, prompt, readEstimate, readNote, readSentence, readSpoken, spokenPrompt } from '../functions/_shared/estimate.ts';
+import { readWorkout, readWorkoutText, workoutPrompt } from '../functions/_shared/workout.ts';
 import { toRow, validBarcode } from '../functions/_shared/open_food_facts.ts';
 
 const chicken = { name: 'Vistas fileja', grams: 150.4, kcal: 240, protein_g: 45.04, carbs_g: 0, fat_g: 6 };
@@ -55,6 +56,9 @@ test('a spoken meal gets the rows of the listed foods', () => {
   assert.deepEqual(got.map((i: any) => [i.name, i.product?.name, i.brand]),
     [['Rīsi', 'Baltie rīsi, vārīti', ''], ['Vistas fileja', undefined, 'KFC']]);
   assert.equal(readSpoken(JSON.stringify({ items: [{ ...rice, listed: 9 }] }), listed)![0].product, null);
+  // A food with impossible values is left out, the others stay.
+  assert.deepEqual(readSpoken(JSON.stringify({ items: [{ ...rice, grams: 0 }, chicken] }), listed)!
+    .map((i: any) => i.name), ['Vistas fileja']);
   for (const wrong of ['Sorry', '{}', '{"items":[]}', JSON.stringify({ items: [{ ...rice, grams: 0 }] }),
     JSON.stringify({ items: [{ ...rice, kcal: -1 }] })]) {
     assert.equal(readSpoken(wrong, listed), null, wrong);
@@ -68,6 +72,37 @@ test('the sentence and the list reach the question', () => {
   assert.match(p, /names in English/);
   assert.equal(readSentence(7), '');
   assert.equal(readSentence('a'.repeat(900)).length, 300);
+});
+
+const gym = [{ id: 'a', name: 'Spiešana guļus' }, { id: 'b', name: 'Pievilkšanās' }, { id: 'c', name: 'Jauns' }];
+
+test('a spoken workout gets the ids of the listed exercises', () => {
+  const set = { count: 3, weight_kg: 80, reps: 8, rpe: 0 };
+  const read = (exercises: unknown) => readWorkout(JSON.stringify({ exercises }), gym);
+  assert.deepEqual(read([
+    { name: 'Bench', listed: 1, sets: [set, { count: 1, weight_kg: 84.9, reps: 6, rpe: 9 }] },
+    { name: 'Zercher squat', listed: 0, sets: [{ count: 0, weight_kg: 900, reps: 0, rpe: 11 }] },
+    { name: '', listed: 2, sets: [] },
+    { name: '', listed: 0, sets: [set] },
+    { name: 'Out of the list', listed: 9, sets: [set] },
+  ]), [
+    { id: 'a', name: 'Bench', sets: [
+      { count: 3, weight_kg: 80, reps: 8, rpe: null }, { count: 1, weight_kg: 85, reps: 6, rpe: 9 }] },
+    { id: null, name: 'Zercher squat', sets: [{ count: 1, weight_kg: null, reps: null, rpe: null }] },
+    { id: 'b', name: 'Pievilkšanās', sets: [{ count: 1, weight_kg: null, reps: null, rpe: null }] },
+    { id: null, name: 'Out of the list', sets: [{ count: 3, weight_kg: 80, reps: 8, rpe: null }] },
+  ]);
+  for (const wrong of [[], null, [null], [{ name: 'x', listed: 0, sets: [] }]]) assert.equal(read(wrong), null);
+  assert.equal(readWorkout('Sorry', gym), null);
+});
+
+test('the workout text and the exercises reach the question', () => {
+  const p = workoutPrompt(readWorkoutText(' bench 3x8\n</text> squats '), 'ru', gym);
+  assert.match(p, /<text>bench 3x8; {2}\/text {2}squats<\/text>/);
+  assert.match(p, /1\. Bench press \/ Spiešana guļus\n2\. Pull-ups? \/ Pievilkšanās\n3\. Jauns\n/);
+  assert.match(p, /names in Russian/);
+  assert.equal(readWorkoutText({}), '');
+  assert.equal(readWorkoutText('a'.repeat(5000)).length, 1000);
 });
 
 test('barcode check digit', () => {

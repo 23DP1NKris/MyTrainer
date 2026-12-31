@@ -1,5 +1,6 @@
 // Writing down a workout that is already over: by hand, or as text that the
-// app reads itself ("bench press 3x8 80 kg, squats 5x5 100").
+// app reads itself ("bench press 3x8 80 kg, squats 5x5 100"). What it can't
+// read goes to the AI.
 import 'package:flutter/material.dart';
 
 import '../common/app_scope.dart';
@@ -16,6 +17,7 @@ import 'exercise_picker.dart';
 import 'exercise_words.dart';
 import 'summary_page.dart';
 import 'training.dart';
+import 'workout_ai.dart';
 import 'workout_page.dart';
 
 class LogWorkoutPage extends StatefulWidget {
@@ -37,6 +39,7 @@ class _LogWorkoutPageState extends State<LogWorkoutPage> {
   String? _open;
   String? _minutesError;
   bool _saving = false;
+  bool _reading = false;
 
   @override
   void dispose() {
@@ -51,21 +54,38 @@ class _LogWorkoutPageState extends State<LogWorkoutPage> {
     final said = await askByVoice(context, title: l.logWorkout, example: l.logTextExample);
     if (said == null || !mounted) return;
     _text.text = [_text.text.trim(), said].where((t) => t.isNotEmpty).join('\n');
-    _read();
+    await _read();
   }
 
-  void _read() {
+  Future<void> _read() async {
+    if (_reading) return;
     final all = context.dataNow.findExercises();
     final found = writtenWorkout(_text.text,
         weighted: (name) => exerciseFor(name, all)?.weighted ?? true);
-    if (found.isEmpty) {
-      showSnack(context, context.l10n.logTextUnclear);
-      return;
-    }
+    var read = [for (final w in found) (exerciseFor(w.name, all), w)];
     FocusScope.of(context).unfocus();
+    if (read.isEmpty || read.any((r) => r.$1 == null || r.$2.sets.any((s) => s.reps == null))) {
+      setState(() => _reading = true);
+      try {
+        final heard =
+            await workoutAi.read(_text.text, Localizations.localeOf(context).languageCode);
+        read = [
+          for (final h in heard)
+            (
+              all.where((e) => e.id == h.id).firstOrNull ?? exerciseFor(h.written.name, all),
+              h.written
+            )
+        ];
+      } catch (e) {
+        // What the app read itself stays.
+        debugPrint('Workout not read by the AI: $e');
+      }
+      if (!mounted) return;
+      setState(() => _reading = false);
+    }
+    if (read.isEmpty) return showSnack(context, context.l10n.logTextUnclear);
     setState(() {
-      for (final w in found) {
-        final e = exerciseFor(w.name, all);
+      for (final (e, w) in read) {
         e == null ? _unknown.add(w) : _add(e, w.sets);
       }
       _text.clear();
@@ -185,6 +205,7 @@ class _LogWorkoutPageState extends State<LogWorkoutPage> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               TextField(
                 controller: _text,
+                readOnly: _reading,
                 minLines: 2,
                 maxLines: 8,
                 maxLength: 1000,
@@ -200,12 +221,12 @@ class _LogWorkoutPageState extends State<LogWorkoutPage> {
               const SizedBox(height: 10),
               Row(children: [
                 IconButton.outlined(
-                    tooltip: l.voiceSet, onPressed: _speak, icon: const Icon(Icons.mic)),
+                    tooltip: l.voiceSet, onPressed: _reading ? null : _speak, icon: const Icon(Icons.mic)),
                 const SizedBox(width: 10),
                 Expanded(
                   child: FilledButton(
-                      onPressed: _text.text.trim().isEmpty ? null : _read,
-                      child: Text(l.logRead)),
+                      onPressed: _reading || _text.text.trim().isEmpty ? null : _read,
+                      child: Text(_reading ? l.voiceAsking : l.logRead)),
                 ),
               ]),
             ]),

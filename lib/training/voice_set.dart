@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../voice/spoken_set.dart';
 import '../voice/voice_sheet.dart';
 import 'labels.dart';
+import 'workout_ai.dart';
 
 /// The confirmed set, or null. [planned] is the weight of the next set, used
 /// when only the repetitions are said.
@@ -18,7 +19,13 @@ Future<SpokenSet?> askForSet(BuildContext context,
     if (!context.mounted) return null;
     text = await askByVoice(context, title: exercise, example: l.voiceSetExample, text: text);
     if (text == null || !context.mounted) return null;
-    final said = spokenSet(text, weighted: weighted);
+    var said = spokenSet(text, weighted: weighted);
+    if (said == null) {
+      final language = Localizations.localeOf(context).languageCode;
+      said = await showDialog<SpokenSet>(
+          context: context, builder: (_) => _Asking(workoutAi.readSet(exercise, text!, language)));
+      if (!context.mounted) return null;
+    }
     final weight = said?.weight ?? planned ?? (weighted ? null : 0.0);
     final set = said == null || weight == null
         ? null
@@ -31,6 +38,35 @@ Future<SpokenSet?> askForSet(BuildContext context,
     if (yes) return set;
     text = set == null ? text : null;
   }
+}
+
+/// Waits for the AI; going back stops waiting.
+class _Asking extends StatefulWidget {
+  const _Asking(this.answer);
+  final Future<SpokenSet?> answer;
+
+  @override
+  State<_Asking> createState() => _AskingState();
+}
+
+class _AskingState extends State<_Asking> {
+  @override
+  void initState() {
+    super.initState();
+    widget.answer.then((s) {
+      if (mounted && ModalRoute.of(context)!.isActive) Navigator.pop(context, s);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        content: Row(children: [
+          const SizedBox.square(
+              dimension: 24, child: CircularProgressIndicator(strokeWidth: 3)),
+          const SizedBox(width: 18),
+          Expanded(child: Text(context.l10n.voiceAsking)),
+        ]),
+      );
 }
 
 class _SetCheck extends StatelessWidget {

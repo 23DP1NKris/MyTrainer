@@ -102,7 +102,7 @@ class ProductRepository {
         .maybeSingle()
         .timeout(const Duration(seconds: 15));
     if (own != null) return (product: Product.fromRow(own), partial: null);
-    final reply = await _call('lookup-barcode', {'barcode': code});
+    final reply = await call('lookup-barcode', {'barcode': code});
     final product = reply['product'] as Rec?;
     return (
       product: product == null ? null : Product.fromRow(product),
@@ -123,7 +123,7 @@ class ProductRepository {
 
   /// FP-23. [jpeg] is already reduced and has no metadata.
   Future<FoodEstimate> recognise(Uint8List jpeg, String language, [String note = '']) async {
-    final r = await _call('recognize-food', {
+    final r = await call('recognize-food', {
       'image': base64Encode(jpeg),
       'language': language,
       'note': note,
@@ -133,7 +133,7 @@ class ProductRepository {
 
   /// The foods of a sentence that the product search can't settle by itself.
   Future<List<SpokenEstimate>> recogniseText(String text, String language) async {
-    final r = await _call('recognize-food', {'text': text, 'language': language});
+    final r = await call('recognize-food', {'text': text, 'language': language});
     return [
       for (final i in r['items'] as List)
         SpokenEstimate(
@@ -146,7 +146,8 @@ class ProductRepository {
     ];
   }
 
-  Future<Rec> _call(String function, Rec body) async {
+  /// Calls one of the server's functions and explains its refusals.
+  Future<Rec> call(String function, Rec body) async {
     try {
       final r = await _db.functions
           .invoke(function, body: body)

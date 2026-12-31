@@ -1878,4 +1878,113 @@ class AppLocalizationsLv extends AppLocalizations {
   String ovStep(int n) {
     return '$n. treniņš';
   }
+
+  @override
+  String quickAdd(String name) {
+    return 'Pievienot vēlreiz: $name';
+  }
+
+  @override
+  String quickAdded(String name) {
+    return 'Pievienots: $name';
+  }
+
+  @override
+  String oftenAt(String meal) {
+    return '$meal: biežāk lietotie';
+  }
+
+  @override
+  String get sameAsYesterday => 'Tāpat kā vakar';
+
+  @override
+  String get sameAsDayBefore => 'Tāpat kā iepriekšējā dienā';
+
+  @override
+  String get setDeleted => 'Piegājiens izdzēsts.';
+
+  @override
+  String get exerciseDeleted => 'Vingrinājums noņemts.';
+
+  @override
+  String get workoutDeleted => 'Treniņš izdzēsts.';
+
+  @override
+  String get deleteWorkout => 'Dzēst treniņu';
+
+  @override
+  String get recapLast => 'Pagājusī nedēļa';
+
+  @override
+  String get recapThis => 'Šī nedēļa';
+
+  @override
+  String get recapWorkouts => 'Treniņi';
+
+  @override
+  String get recapKcal => 'Kcal dienā';
+
+  @override
+  String get recapOnTarget => 'Dienas mērķī';
+
+  @override
+  String get recapBest => 'Labākais piegājiens';
+
+  @override
+  String get recapRecord => 'Jauns rekords';
+
+  @override
+  String get firstFood => 'Pieraksti pirmo ēdienu';
+
+  @override
+  String get firstFoodText =>
+      'Atrodi to sarakstā, pasaki balsī vai nofotografē.';
+
+  @override
+  String get firstWorkout => 'Sāc ar gatavu programmu';
+
+  @override
+  String get firstWorkoutText => 'Vingrinājumi un piegājieni jau ir salikti.';
+
+  @override
+  String get firstWorkoutAction => 'Atvērt iesācēju programmu';
+
+  @override
+  String get firstProgress => 'Šeit redzēsi savu progresu';
+
+  @override
+  String get firstProgressText =>
+      'Sāc ar svaru. Pēc otrā ieraksta parādīsies līkne.';
+
+  @override
+  String get introTitle => 'Iepazīšanās ar lietotni';
+
+  @override
+  String get introSkip => 'Izlaist';
+
+  @override
+  String get introNext => 'Tālāk';
+
+  @override
+  String get introStart => 'Sākt';
+
+  @override
+  String get introFood => 'Pasaki, ko apēdi';
+
+  @override
+  String get introFoodText =>
+      'Vai nofotografē, vai noskenē. Kalorijas saskaitīs lietotne.';
+
+  @override
+  String get introTraining => 'Katru reizi mazliet vairāk';
+
+  @override
+  String get introTrainingText => 'Lietotne iesaka svaru nākamajam treniņam.';
+
+  @override
+  String get introProgress => 'Redzi savu progresu';
+
+  @override
+  String get introProgressText =>
+      'Svars, spēks un uzturs vienuviet, arī bez interneta.';
 }

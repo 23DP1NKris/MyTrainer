@@ -1,6 +1,8 @@
 // Writing down a workout that is already over: by hand, or as text that the
 // app reads itself ("bench press 3x8 80 kg, squats 5x5 100"). What it can't
 // read goes to the AI.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../common/app_scope.dart';
@@ -263,7 +265,15 @@ class _LogWorkoutPageState extends State<LogWorkoutPage> {
                 onOpen: () =>
                     setState(() => _open = _open == e.exerciseId ? null : e.exerciseId),
                 onChanged: ([change]) => setState(change ?? () {}),
-                onRemove: () => setState(() => _exercises.remove(e)),
+                onRemove: () {
+                  final at = _exercises.indexOf(e);
+                  setState(() => _exercises.remove(e));
+                  showUndo(
+                      context,
+                      l.exerciseDeleted,
+                      () => setState(
+                          () => _exercises.insert(math.min(at, _exercises.length), e)));
+                },
                 newId: context.dataNow.newId,
               ),
             ),

@@ -3435,6 +3435,204 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'{n}. treniņš'**
   String ovStep(int n);
+
+  /// No description provided for @quickAdd.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievienot vēlreiz: {name}'**
+  String quickAdd(String name);
+
+  /// No description provided for @quickAdded.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pievienots: {name}'**
+  String quickAdded(String name);
+
+  /// No description provided for @oftenAt.
+  ///
+  /// In lv, this message translates to:
+  /// **'{meal}: biežāk lietotie'**
+  String oftenAt(String meal);
+
+  /// No description provided for @sameAsYesterday.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tāpat kā vakar'**
+  String get sameAsYesterday;
+
+  /// No description provided for @sameAsDayBefore.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tāpat kā iepriekšējā dienā'**
+  String get sameAsDayBefore;
+
+  /// No description provided for @setDeleted.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piegājiens izdzēsts.'**
+  String get setDeleted;
+
+  /// No description provided for @exerciseDeleted.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vingrinājums noņemts.'**
+  String get exerciseDeleted;
+
+  /// No description provided for @workoutDeleted.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņš izdzēsts.'**
+  String get workoutDeleted;
+
+  /// No description provided for @deleteWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dzēst treniņu'**
+  String get deleteWorkout;
+
+  /// No description provided for @recapLast.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pagājusī nedēļa'**
+  String get recapLast;
+
+  /// No description provided for @recapThis.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šī nedēļa'**
+  String get recapThis;
+
+  /// No description provided for @recapWorkouts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņi'**
+  String get recapWorkouts;
+
+  /// No description provided for @recapKcal.
+  ///
+  /// In lv, this message translates to:
+  /// **'Kcal dienā'**
+  String get recapKcal;
+
+  /// No description provided for @recapOnTarget.
+  ///
+  /// In lv, this message translates to:
+  /// **'Dienas mērķī'**
+  String get recapOnTarget;
+
+  /// No description provided for @recapBest.
+  ///
+  /// In lv, this message translates to:
+  /// **'Labākais piegājiens'**
+  String get recapBest;
+
+  /// No description provided for @recapRecord.
+  ///
+  /// In lv, this message translates to:
+  /// **'Jauns rekords'**
+  String get recapRecord;
+
+  /// No description provided for @firstFood.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pieraksti pirmo ēdienu'**
+  String get firstFood;
+
+  /// No description provided for @firstFoodText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atrodi to sarakstā, pasaki balsī vai nofotografē.'**
+  String get firstFoodText;
+
+  /// No description provided for @firstWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sāc ar gatavu programmu'**
+  String get firstWorkout;
+
+  /// No description provided for @firstWorkoutText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vingrinājumi un piegājieni jau ir salikti.'**
+  String get firstWorkoutText;
+
+  /// No description provided for @firstWorkoutAction.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atvērt iesācēju programmu'**
+  String get firstWorkoutAction;
+
+  /// No description provided for @firstProgress.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šeit redzēsi savu progresu'**
+  String get firstProgress;
+
+  /// No description provided for @firstProgressText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sāc ar svaru. Pēc otrā ieraksta parādīsies līkne.'**
+  String get firstProgressText;
+
+  /// No description provided for @introTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Iepazīšanās ar lietotni'**
+  String get introTitle;
+
+  /// No description provided for @introSkip.
+  ///
+  /// In lv, this message translates to:
+  /// **'Izlaist'**
+  String get introSkip;
+
+  /// No description provided for @introNext.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tālāk'**
+  String get introNext;
+
+  /// No description provided for @introStart.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sākt'**
+  String get introStart;
+
+  /// No description provided for @introFood.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pasaki, ko apēdi'**
+  String get introFood;
+
+  /// No description provided for @introFoodText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vai nofotografē, vai noskenē. Kalorijas saskaitīs lietotne.'**
+  String get introFoodText;
+
+  /// No description provided for @introTraining.
+  ///
+  /// In lv, this message translates to:
+  /// **'Katru reizi mazliet vairāk'**
+  String get introTraining;
+
+  /// No description provided for @introTrainingText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Lietotne iesaka svaru nākamajam treniņam.'**
+  String get introTrainingText;
+
+  /// No description provided for @introProgress.
+  ///
+  /// In lv, this message translates to:
+  /// **'Redzi savu progresu'**
+  String get introProgress;
+
+  /// No description provided for @introProgressText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Svars, spēks un uzturs vienuviet, arī bez interneta.'**
+  String get introProgressText;
 }
 
 class _AppLocalizationsDelegate

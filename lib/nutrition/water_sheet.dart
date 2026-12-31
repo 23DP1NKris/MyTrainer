@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 
 import '../common/app_scope.dart';
 import '../common/messages.dart';
+import '../data/local_store.dart';
 import '../data/tables.dart';
 import '../profile/validators.dart';
 import '../theme/layout.dart';
@@ -28,6 +29,9 @@ class _WaterSheet extends StatefulWidget {
 class _WaterSheetState extends State<_WaterSheet> {
   final _amount = TextEditingController();
   String? _error;
+
+  /// The sheet covers the usual message with its undo button.
+  Rec? _deleted;
 
   @override
   void dispose() {
@@ -69,6 +73,18 @@ class _WaterSheetState extends State<_WaterSheet> {
               const SizedBox(width: 8),
               FilledButton(onPressed: _add, child: Text(l.add)),
             ]),
+          if (_deleted case final e?)
+            Row(children: [
+              Expanded(child: Text(l.entryDeleted)),
+              TextButton(
+                  onPressed: () {
+                    data.put(T.water, [
+                      {...e, 'deleted_at': null}
+                    ]);
+                    setState(() => _deleted = null);
+                  },
+                  child: Text(l.undo)),
+            ]),
           if (entries.isEmpty)
             EmptyState(text: l.waterNone)
           else
@@ -84,7 +100,10 @@ class _WaterSheetState extends State<_WaterSheet> {
                         ? IconButton(
                             tooltip: l.delete,
                             icon: const Icon(Icons.delete_outline),
-                            onPressed: () => data.delete(T.water, e['id'] as String),
+                            onPressed: () {
+                              data.delete(T.water, e['id'] as String);
+                              setState(() => _deleted = e);
+                            },
                           )
                         : null,
                   ),

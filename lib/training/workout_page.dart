@@ -1,6 +1,7 @@
 // The workout being done now (FP-37 – FP-42): sets with suggested values, one
 // tap to mark a set as done, and the rest timer.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -139,9 +140,16 @@ class _WorkoutPageState extends State<WorkoutPage> {
       ),
     );
     if (yes != true || !mounted) return;
+    final data = _data;
+    final saved = {..._w!.toJson(), 'rest_until': null};
+    // The page has its own messages, which close together with it.
+    showUndo(context, l.workoutDeleted,
+        messenger: ScaffoldMessenger.of(Navigator.of(context).context), () {
+      if (data.active == null) data.setActiveWorkout(saved);
+    });
     Navigator.pop(context);
     unawaited(notifications.cancelRest());
-    await _data.setActiveWorkout(null);
+    await data.setActiveWorkout(null);
   }
 
   Future<void> _finish() async {
@@ -228,7 +236,11 @@ class _WorkoutPageState extends State<WorkoutPage> {
               onToggle: (s) => _toggle(e, s),
               onSpeak: () => _speak(e),
               onChanged: _save,
-              onRemove: () => _save(() => w.exercises.remove(e)),
+              onRemove: () {
+                _save(() => w.exercises.remove(e));
+                showUndo(context, l.exerciseDeleted,
+                    () => _save(() => w.exercises.insert(math.min(i, w.exercises.length), e)));
+              },
               newId: _data.newId,
             ),
           ),
@@ -287,10 +299,16 @@ class ExercisePanel extends StatelessWidget {
 
   /// The last set that isn't done yet, or the last one. An exercise keeps at
   /// least one set; the whole exercise is removed with its own button.
-  void _removeSet() => onChanged(() {
-        if (item.sets.length < 2) return;
-        item.sets.remove(item.sets.lastWhere((s) => !s.done, orElse: () => item.sets.last));
-      });
+  void _removeSet(BuildContext context) => _remove(
+      context, item.sets.lastWhere((s) => !s.done, orElse: () => item.sets.last));
+
+  void _remove(BuildContext context, ActiveSet s) {
+    if (item.sets.length < 2) return;
+    final at = item.sets.indexOf(s);
+    onChanged(() => item.sets.remove(s));
+    showUndo(context, context.l10n.setDeleted,
+        () => onChanged(() => item.sets.insert(math.min(at, item.sets.length), s)));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -365,7 +383,7 @@ class ExercisePanel extends StatelessWidget {
                 padding: const EdgeInsets.only(right: 20),
                 child: Icon(Icons.delete_outline, color: c.surface),
               ),
-              onDismissed: (_) => onChanged(() => item.sets.remove(s)),
+              onDismissed: (_) => _remove(context, s),
               child: _SetRow(
                   number: i + 1,
                   set: s,
@@ -388,7 +406,7 @@ class ExercisePanel extends StatelessWidget {
                 label: Text(l.addSet),
               ),
               TextButton.icon(
-                onPressed: item.sets.length > 1 ? _removeSet : null,
+                onPressed: item.sets.length > 1 ? () => _removeSet(context) : null,
                 icon: const Icon(Icons.remove),
                 label: Text(l.removeSetShort, semanticsLabel: l.removeSet),
               ),

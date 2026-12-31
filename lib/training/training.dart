@@ -552,5 +552,28 @@ extension Training on AppData {
     await updateRecommendation(set['exercise_id'] as String);
   }
 
+  /// Deletes a finished workout with its sets; [restoreWorkout] brings it back.
+  Future<void> deleteWorkout(Rec workout) async {
+    final sets = setsOf(workout['id'] as String);
+    final at = now().toUtc().toIso8601String();
+    await put(T.sets, [for (final s in sets) {...s, 'deleted_at': at}]);
+    await delete(T.workouts, workout['id'] as String);
+    await _recommendAgain(sets);
+  }
+
+  Future<void> restoreWorkout(Rec workout, List<Rec> sets) async {
+    await put(T.workouts, [
+      {...workout, 'deleted_at': null}
+    ]);
+    await put(T.sets, [for (final s in sets) {...s, 'deleted_at': null}]);
+    await _recommendAgain(sets);
+  }
+
+  Future<void> _recommendAgain(List<Rec> sets) async {
+    for (final id in {for (final s in sets) s['exercise_id'] as String}) {
+      await updateRecommendation(id);
+    }
+  }
+
   bool trainedOn(DateTime day) => workoutHistory().any((w) => dayOnly(startOf(w)) == day);
 }

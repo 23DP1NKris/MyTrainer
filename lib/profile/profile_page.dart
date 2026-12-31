@@ -2,6 +2,7 @@
 // account actions (FP-11, FP-13, FP-14).
 import 'package:flutter/material.dart';
 
+import '../auth/intro_page.dart';
 import '../admin/admin_page.dart';
 import '../common/app_scope.dart';
 import '../common/locale_controller.dart';
@@ -200,6 +201,10 @@ class ProfilePage extends StatelessWidget {
                   _Link(l.subManage, () => open(const SubscriptionPage())),
                   _Link(l.changePassword,
                       () => open(ChangePasswordPage(repository: controller.repository))),
+                  _Link(
+                      l.introTitle,
+                      () => open(
+                          Builder(builder: (c) => IntroPage(onDone: () => Navigator.pop(c))))),
                   _Link(l.privacyTitle, () => open(const PrivacyPage())),
                   _Link(l.sourcesTitle, () => open(const SourcesPage())),
                   _Link(l.signOut, controller.repository.signOut, arrow: false),

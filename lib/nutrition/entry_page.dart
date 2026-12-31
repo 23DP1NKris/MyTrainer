@@ -15,8 +15,8 @@ import 'nutrition_page.dart';
 import 'basic_foods.dart';
 
 Future<void> openProduct(BuildContext context, Product p,
-        {required DateTime day, required Meal meal, bool replace = false}) {
-  final route = MaterialPageRoute<void>(builder: (_) => EntryPage(product: p, day: day, meal: meal));
+        {required DateTime day, required Meal meal, bool replace = false, Rec? last}) {
+  final route = MaterialPageRoute<void>(builder: (_) => EntryPage(product: p, day: day, meal: meal, last: last));
   final nav = Navigator.of(context);
   return replace ? nav.pushReplacement(route) : nav.push(route);
 }
@@ -60,11 +60,14 @@ Product productFromEntry(Rec e) {
 
 class EntryPage extends StatefulWidget {
   const EntryPage(
-      {super.key, required this.product, required this.day, required this.meal, this.entry});
+      {super.key, required this.product, required this.day, required this.meal, this.entry, this.last});
   final Product product;
   final DateTime day;
   final Meal meal;
   final Rec? entry;
+
+  /// How much of it was eaten the last time.
+  final Rec? last;
 
   @override
   State<EntryPage> createState() => _EntryPageState();
@@ -72,8 +75,9 @@ class EntryPage extends StatefulWidget {
 
 class _EntryPageState extends State<EntryPage> {
   late final Product _p = widget.product;
-  late bool _portions = widget.entry != null
-      ? widget.entry!['unit'] == 'portion' && _p.servingG != null
+  late final Rec? _from = widget.entry ?? widget.last;
+  late bool _portions = _from != null
+      ? _from['unit'] == 'portion' && _p.servingG != null
       : _p.servingG != null;
   late Meal _meal = widget.meal;
   late DateTime _day = widget.day;
@@ -84,7 +88,7 @@ class _EntryPageState extends State<EntryPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (!_touched && _amount.text.isEmpty) {
-      final start = widget.entry?['amount'] as num? ?? (_portions ? 1 : 100);
+      final start = _from?['amount'] as num? ?? (_portions ? 1 : 100);
       _amount.text = _plain(start);
       _amount.selection = TextSelection(baseOffset: 0, extentOffset: _amount.text.length);
     }

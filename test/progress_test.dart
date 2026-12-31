@@ -160,6 +160,12 @@ void main() {
 
   testWidgets('no data: explains instead of drawing', (tester) async {
     final d = await emptyData();
+    await d.saveEstimate(
+        name: 'Zupa',
+        grams: 300,
+        nutrients: const Nutrients(150, 6, 20, 5),
+        meal: Meal.lunch,
+        day: d.today);
     await show(tester, 'progress_empty',
         app(Scaffold(body: ProgressPage(repository: _Online())), d),
         size: const Size(392, 1300));

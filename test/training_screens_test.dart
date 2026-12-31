@@ -96,7 +96,7 @@ void main() {
     expect(left(), [done]);
     // Neither the button nor a swipe takes the last one.
     await tester.tap(find.text('Noņemt'), warnIfMissed: false);
-    await tester.drag(find.byType(Dismissible), const Offset(-380, 0));
+    await tester.drag(find.descendant(of: find.byType(ExercisePanel), matching: find.byType(Dismissible)), const Offset(-380, 0));
     await tester.pumpAndSettle();
     expect(left(), [done]);
     await capture(tester, 'sets_one');

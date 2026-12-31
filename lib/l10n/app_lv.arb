@@ -957,5 +957,59 @@
         "type": "int"
       }
     }
-  }
+  },
+  "quickAdd": "Pievienot vēlreiz: {name}",
+  "@quickAdd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAdded": "Pievienots: {name}",
+  "@quickAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "oftenAt": "{meal}: biežāk lietotie",
+  "@oftenAt": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "sameAsYesterday": "Tāpat kā vakar",
+  "sameAsDayBefore": "Tāpat kā iepriekšējā dienā",
+  "setDeleted": "Piegājiens izdzēsts.",
+  "exerciseDeleted": "Vingrinājums noņemts.",
+  "workoutDeleted": "Treniņš izdzēsts.",
+  "deleteWorkout": "Dzēst treniņu",
+  "recapLast": "Pagājusī nedēļa",
+  "recapThis": "Šī nedēļa",
+  "recapWorkouts": "Treniņi",
+  "recapKcal": "Kcal dienā",
+  "recapOnTarget": "Dienas mērķī",
+  "recapBest": "Labākais piegājiens",
+  "recapRecord": "Jauns rekords",
+  "firstFood": "Pieraksti pirmo ēdienu",
+  "firstFoodText": "Atrodi to sarakstā, pasaki balsī vai nofotografē.",
+  "firstWorkout": "Sāc ar gatavu programmu",
+  "firstWorkoutText": "Vingrinājumi un piegājieni jau ir salikti.",
+  "firstWorkoutAction": "Atvērt iesācēju programmu",
+  "firstProgress": "Šeit redzēsi savu progresu",
+  "firstProgressText": "Sāc ar svaru. Pēc otrā ieraksta parādīsies līkne.",
+  "introTitle": "Iepazīšanās ar lietotni",
+  "introSkip": "Izlaist",
+  "introNext": "Tālāk",
+  "introStart": "Sākt",
+  "introFood": "Pasaki, ko apēdi",
+  "introFoodText": "Vai nofotografē, vai noskenē. Kalorijas saskaitīs lietotne.",
+  "introTraining": "Katru reizi mazliet vairāk",
+  "introTrainingText": "Lietotne iesaka svaru nākamajam treniņam.",
+  "introProgress": "Redzi savu progresu",
+  "introProgressText": "Svars, spēks un uzturs vienuviet, arī bez interneta."
 }

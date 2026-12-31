@@ -9,11 +9,13 @@ import '../common/messages.dart';
 import '../nutrition/nutrition.dart';
 import '../premium/ad_slot.dart';
 import '../theme/app_theme.dart';
+import '../theme/icons.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'history_page.dart';
 import 'labels.dart';
 import 'log_workout_page.dart';
+import 'program_page.dart';
 import 'programs_page.dart';
 import 'training.dart';
 import 'workout_page.dart';
@@ -41,6 +43,21 @@ class TrainingPage extends StatelessWidget {
               padding: const EdgeInsets.only(left: 4, bottom: 12),
               child: Text(l.trainingTitle, style: context.text.headlineSmall),
             ),
+            if (history.isEmpty && active == null) ...[
+              FirstStep(
+                glyph: Glyph.dumbbell,
+                title: l.firstWorkout,
+                text: l.firstWorkoutText,
+                action: l.firstWorkoutAction,
+                onAction: () {
+                  final easy = data.programs(Difficulty.beginner).firstOrNull;
+                  Navigator.of(context).push(MaterialPageRoute<void>(
+                      builder: (_) =>
+                          easy == null ? const ProgramsPage() : ProgramPage(programId: easy.id)));
+                },
+              ),
+              const SizedBox(height: 8),
+            ],
             Panel(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(l.workoutsOfPlan(done, plan), style: numberStyle(34, color: c.ink)),
@@ -70,7 +87,8 @@ class TrainingPage extends StatelessWidget {
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const LogWorkoutPage())),
+                  .push(MaterialPageRoute<void>(
+                      builder: (_) => const ScaffoldMessenger(child: LogWorkoutPage()))),
               icon: const Icon(Icons.edit_note),
               label: Text(l.logWorkout),
               style: OutlinedButton.styleFrom(backgroundColor: c.surface),
@@ -87,19 +105,18 @@ class TrainingPage extends StatelessWidget {
                 Icon(Icons.chevron_right, color: c.muted),
               ]),
             ),
-            SectionTitle(
-              l.history,
-              trailing: history.length > 3
-                  ? TextButton(
-                      onPressed: () => Navigator.of(context)
-                          .push(MaterialPageRoute(builder: (_) => const HistoryPage())),
-                      child: Text(l.historyAll))
-                  : null,
-            ),
-            if (history.isEmpty)
-              EmptyState(text: l.historyNone)
-            else
+            if (history.isNotEmpty) ...[
+              SectionTitle(
+                l.history,
+                trailing: history.length > 3
+                    ? TextButton(
+                        onPressed: () => Navigator.of(context)
+                            .push(MaterialPageRoute(builder: (_) => const HistoryPage())),
+                        child: Text(l.historyAll))
+                    : null,
+              ),
               WorkoutList(workouts: history.take(3).toList()),
+            ],
             const AdSlot(),
           ],
         ),
@@ -133,7 +150,8 @@ Future<void> startWorkout(BuildContext context, Program? program) async {
 }
 
 void openWorkout(BuildContext context) => Navigator.of(context)
-    .pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const WorkoutPage()), (r) => r.isFirst);
+    .pushAndRemoveUntil(MaterialPageRoute(
+        builder: (_) => const ScaffoldMessenger(child: WorkoutPage())), (r) => r.isFirst);
 
 class _ActivePanel extends StatelessWidget {
   const _ActivePanel({required this.workout});

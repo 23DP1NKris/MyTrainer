@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
 import 'app_theme.dart';
+import 'icons.dart';
 
 /// "1 450", "62,5": number format of the current language.
 String fmt(BuildContext context, num v, {int decimals = 0, bool fixed = false}) {
@@ -70,6 +71,51 @@ class EmptyState extends StatelessWidget {
           ],
         ]),
       );
+}
+
+/// Shown to a new user in place of empty lists: one step to begin with.
+class FirstStep extends StatelessWidget {
+  const FirstStep(
+      {super.key,
+      required this.glyph,
+      required this.title,
+      required this.text,
+      required this.action,
+      required this.onAction});
+  final Glyph glyph;
+  final String title;
+  final String text;
+  final String action;
+  final VoidCallback onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Panel(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Container(
+            width: 56,
+            height: 56,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: c.plate),
+            child: ExcludeSemantics(
+                child: GlyphIcon(glyph, color: Colors.white, size: 30, filled: true)),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Semantics(header: true, child: Text(title, style: context.text.titleLarge)),
+              const SizedBox(height: 2),
+              Text(text, style: context.text.bodyMedium?.copyWith(color: c.muted)),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 14),
+        FilledButton(onPressed: onAction, child: Text(action, textAlign: TextAlign.center)),
+      ]),
+    );
+  }
 }
 
 /// The app's signature: a value on a ruled scale, like the beam of a weighing

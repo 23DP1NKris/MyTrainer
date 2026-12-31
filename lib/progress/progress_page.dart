@@ -7,9 +7,11 @@ import 'package:flutter/material.dart';
 import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../data/app_data.dart';
+import '../data/tables.dart';
 import '../nutrition/nutrition.dart';
 import '../premium/ad_slot.dart';
 import '../theme/app_theme.dart';
+import '../theme/icons.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'analysis_page.dart';
@@ -17,8 +19,10 @@ import 'leaderboard.dart';
 import 'leaderboard_view.dart';
 import 'overload_page.dart';
 import 'progress.dart';
+import 'recap.dart';
 import 'trend_chart.dart';
 import '../training/catalog_names.dart';
+import '../training/training.dart';
 import 'weight_sheet.dart';
 
 class ProgressPage extends StatefulWidget {
@@ -145,7 +149,38 @@ class _ProgressPageState extends State<ProgressPage> {
             child: Text(l.notEnoughData, style: context.text.bodySmall))
         : TrendChart(points: p, from: from, to: data.today, label: label);
 
+    final weight = [
+      SectionTitle(l.weight,
+          trailing: TextButton.icon(
+              onPressed: () => showWeightSheet(context),
+              icon: const Icon(Icons.add),
+              label: Text(l.enterWeight))),
+      Panel(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (weights.isNotEmpty) change(weights),
+          line(l.weight, weights),
+        ]),
+      ),
+    ];
+    final recap = data.weekRecap();
+    // Empty charts tell a new user nothing.
+    if (data.workoutHistory().isEmpty &&
+        data.rows(T.food).isEmpty &&
+        data.allWeights().length < 2) {
+      return [
+        FirstStep(
+          glyph: Glyph.progress,
+          title: l.firstProgress,
+          text: l.firstProgressText,
+          action: l.enterWeight,
+          onAction: () => showWeightSheet(context),
+        ),
+        if (weights.isNotEmpty) ...weight,
+      ];
+    }
+
     return [
+      if (recap != null) ...[RecapCard(recap), const SizedBox(height: 8)],
       IndexPanel(
         table: LeaderboardRepository.saved(data, 7),
         onTap: () => setState(() => _table = true),
@@ -162,17 +197,7 @@ class _ProgressPageState extends State<ProgressPage> {
         },
         onSelected: (p) => setState(() => _period = p),
       ),
-      SectionTitle(l.weight,
-          trailing: TextButton.icon(
-              onPressed: () => showWeightSheet(context),
-              icon: const Icon(Icons.add),
-              label: Text(l.enterWeight))),
-      Panel(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (weights.isNotEmpty) change(weights),
-          line(l.weight, weights),
-        ]),
-      ),
+      ...weight,
       SectionTitle(l.weeklyVolume),
       Panel(
         child: volumes.every((v) => v.$2 == 0)

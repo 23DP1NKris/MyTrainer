@@ -10,12 +10,14 @@ import '../data/tables.dart';
 import '../reminders/reminder_card.dart';
 import '../premium/ad_slot.dart';
 import '../theme/app_theme.dart';
+import '../theme/icons.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'entry_page.dart';
 import 'labels.dart';
 import 'nutrition.dart';
 import 'product_search_page.dart';
+import 'quick.dart';
 import 'scan_page.dart';
 import 'voice_food_page.dart';
 import 'water_sheet.dart';
@@ -41,6 +43,7 @@ class NutritionPageState extends State<NutritionPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final data = context.data;
     final s = data.summary(day);
     // FP-22: entries of the last 30 days can be changed.
@@ -55,7 +58,20 @@ class NutritionPageState extends State<NutritionPage> {
             _DayHeader(day: day, today: data.today, onChange: _show),
             _WeekStrip(day: day, data: data, onSelect: _show),
             const SizedBox(height: 12),
-            const ReminderCard(),
+            // One clear step for a new user; the rest can wait.
+            if (data.rows(T.food).isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: FirstStep(
+                  glyph: Glyph.apple,
+                  title: l.firstFood,
+                  text: l.firstFoodText,
+                  action: l.searchProducts,
+                  onAction: () => openSearch(context, day: day),
+                ),
+              )
+            else
+              const ReminderCard(),
             _EnergyPanel(summary: s),
             const SizedBox(height: 8),
             _WaterPanel(summary: s, day: day, enabled: editable),
@@ -351,6 +367,10 @@ class _MealSection extends StatelessWidget {
     final c = context.colors;
     final entries = summary.meals[meal]!;
     final name = mealLabel(l, meal);
+    final data = context.data;
+    final before = entries.isEmpty && editable
+        ? data.mealOn(addDays(day, -1), meal)
+        : const <Rec>[];
     return Padding(
       padding: const EdgeInsets.only(top: 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -380,6 +400,20 @@ class _MealSection extends StatelessWidget {
                 if (i > 0) const Divider(indent: 16),
                 _EntryRow(entry: e, day: day, editable: editable),
               ],
+            ]),
+          )
+        else if (before.isNotEmpty)
+          Panel(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            onTap: () => logAgain(context, before, l.quickAdded(name), day: day, meal: meal),
+            child: Row(children: [
+              Icon(Icons.replay, size: 20, color: c.muted),
+              const SizedBox(width: 10),
+              Expanded(
+                  child: Text(day == data.today ? l.sameAsYesterday : l.sameAsDayBefore,
+                      style: context.text.bodyLarge?.copyWith(color: c.muted))),
+              const SizedBox(width: 12),
+              Text(fmt(context, sumNutrients(before).kcal), style: numberStyle(18, color: c.muted)),
             ]),
           )
         else
@@ -436,18 +470,11 @@ class _EntryRow extends StatelessWidget {
 /// Deletes with a way back instead of a question.
 void deleteEntry(BuildContext context, Rec entry) {
   final data = context.dataNow;
-  final l = context.l10n;
   data.delete(T.food, entry['id'] as String);
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(l.entryDeleted),
-      action: SnackBarAction(
-        label: l.undo,
-        textColor: context.colors.onRubber,
-        onPressed: () => data.put(T.food, [
-          {...entry, 'deleted_at': null}
-        ]),
-      ),
-    ));
+  showUndo(
+      context,
+      context.l10n.entryDeleted,
+      () => data.put(T.food, [
+            {...entry, 'deleted_at': null}
+          ]));
 }

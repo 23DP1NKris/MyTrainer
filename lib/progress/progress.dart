@@ -95,9 +95,11 @@ extension Progress on AppData {
     return [for (final e in best.entries) (e.key, e.value)]..sort((a, b) => a.$1.compareTo(b.$1));
   }
 
-  NutritionStats nutritionStats(StatPeriod p) {
-    final from = dbDate(periodStart(p));
-    final to = dbDate(today);
+  NutritionStats nutritionStats(StatPeriod p) => foodStats(periodStart(p), today);
+
+  NutritionStats foodStats(DateTime first, DateTime last) {
+    final from = dbDate(first);
+    final to = dbDate(last);
     final days = <String, Nutrients>{};
     for (final r in rows(T.food)) {
       final d = r['entry_date'] as String;

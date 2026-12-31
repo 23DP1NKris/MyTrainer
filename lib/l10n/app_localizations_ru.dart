@@ -1886,4 +1886,114 @@ class AppLocalizationsRu extends AppLocalizations {
   String ovStep(int n) {
     return 'Тренировка $n';
   }
+
+  @override
+  String quickAdd(String name) {
+    return 'Добавить снова: $name';
+  }
+
+  @override
+  String quickAdded(String name) {
+    return 'Добавлено: $name';
+  }
+
+  @override
+  String oftenAt(String meal) {
+    return '$meal: чаще всего';
+  }
+
+  @override
+  String get sameAsYesterday => 'Как вчера';
+
+  @override
+  String get sameAsDayBefore => 'Как днём раньше';
+
+  @override
+  String get setDeleted => 'Подход удалён.';
+
+  @override
+  String get exerciseDeleted => 'Упражнение убрано.';
+
+  @override
+  String get workoutDeleted => 'Тренировка удалена.';
+
+  @override
+  String get deleteWorkout => 'Удалить тренировку';
+
+  @override
+  String get recapLast => 'Прошлая неделя';
+
+  @override
+  String get recapThis => 'Эта неделя';
+
+  @override
+  String get recapWorkouts => 'Тренировки';
+
+  @override
+  String get recapKcal => 'Ккал в день';
+
+  @override
+  String get recapOnTarget => 'Дни в цели';
+
+  @override
+  String get recapBest => 'Лучший подход';
+
+  @override
+  String get recapRecord => 'Новый рекорд';
+
+  @override
+  String get firstFood => 'Запишите первое блюдо';
+
+  @override
+  String get firstFoodText =>
+      'Найдите его в списке, назовите голосом или сфотографируйте.';
+
+  @override
+  String get firstWorkout => 'Начните с готовой программы';
+
+  @override
+  String get firstWorkoutText => 'Упражнения и подходы уже подобраны.';
+
+  @override
+  String get firstWorkoutAction => 'Открыть программу';
+
+  @override
+  String get firstProgress => 'Здесь будет виден ваш прогресс';
+
+  @override
+  String get firstProgressText =>
+      'Начните с веса. График появится после второй записи.';
+
+  @override
+  String get introTitle => 'Знакомство с приложением';
+
+  @override
+  String get introSkip => 'Пропустить';
+
+  @override
+  String get introNext => 'Далее';
+
+  @override
+  String get introStart => 'Начать';
+
+  @override
+  String get introFood => 'Скажите, что вы съели';
+
+  @override
+  String get introFoodText =>
+      'Или сфотографируйте, или отсканируйте. Калории посчитает приложение.';
+
+  @override
+  String get introTraining => 'Каждый раз чуть больше';
+
+  @override
+  String get introTrainingText =>
+      'Приложение подскажет вес для следующей тренировки.';
+
+  @override
+  String get introProgress => 'Следите за прогрессом';
+
+  @override
+  String get introProgressText =>
+      'Вес, сила и питание в одном месте, даже без интернета.';
 }

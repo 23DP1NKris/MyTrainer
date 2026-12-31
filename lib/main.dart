@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'auth/auth_gate.dart';
+import 'auth/intro_page.dart';
 import 'common/app_scope.dart';
 import 'common/locale_controller.dart';
 import 'common/navigation.dart';
@@ -20,6 +21,7 @@ Future<void> main() async {
   });
   await Supabase.initialize(url: supabaseUrl, publishableKey: supabasePublishableKey);
   await appLocale.restore();
+  await introSeen.restore();
   runApp(const MyApp());
 }
 

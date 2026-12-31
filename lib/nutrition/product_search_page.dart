@@ -15,6 +15,7 @@ import 'food_words.dart';
 import 'nutrition.dart';
 import 'product_form_page.dart';
 import 'product_repository.dart';
+import 'quick.dart';
 import 'scan_page.dart';
 import 'voice_food_page.dart';
 import 'basic_foods.dart';
@@ -42,6 +43,16 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
   bool _busy = false;
   bool _offline = false;
   List<Product>? _results;
+
+  /// The keyboard would cover the foods that are one tap away.
+  late final bool _typeFirst;
+
+  @override
+  void initState() {
+    super.initState();
+    final quick = context.dataNow.quickFoods(widget.meal);
+    _typeFirst = quick.often.isEmpty && quick.recent.isEmpty;
+  }
 
   @override
   void dispose() {
@@ -100,7 +111,8 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final results = _results;
-    final recent = results == null ? context.data.recentProducts().take(30).toList() : null;
+    final quick = results == null ? context.data.quickFoods(widget.meal) : null;
+    final meal = mealLabel(l, widget.meal);
     return Scaffold(
       appBar: AppBar(title: Text(l.addTo(mealLabel(l, widget.meal)))),
       body: Column(children: [
@@ -108,7 +120,7 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
           padding: rowPadding(context, top: 4, bottom: 8),
           child: TextField(
             controller: _query,
-            autofocus: true,
+            autofocus: _typeFirst,
             maxLength: 50,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
@@ -153,9 +165,24 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
                 Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     child: Text(l.offlineResults, style: context.text.bodySmall)),
-              if (recent != null) ...[
-                SectionTitle(l.recentProducts),
-                if (recent.isEmpty) EmptyState(text: l.recentNone),
+              if (quick != null) ...[
+                if (_typeFirst && quick.recent.isEmpty) EmptyState(text: l.recentNone),
+                for (final (title, foods) in [
+                  (l.oftenAt(meal), quick.often),
+                  (l.recentProducts, quick.recent),
+                ])
+                  if (foods.isNotEmpty) ...[
+                    SectionTitle(title),
+                    Panel(
+                      padding: EdgeInsets.zero,
+                      child: Column(children: [
+                        for (final (i, e) in foods.indexed) ...[
+                          if (i > 0) const Divider(indent: 16),
+                          QuickFoodRow(entry: e, day: widget.day, meal: widget.meal),
+                        ],
+                      ]),
+                    ),
+                  ],
               ],
               if (results != null && results.isEmpty && !_busy)
                 _offline
@@ -168,10 +195,11 @@ class _ProductSearchPageState extends State<ProductSearchPage> {
                             meal: widget.meal,
                             initial: {'name': _query.text.trim()}),
                       ),
-              Panel(
+              if (results != null)
+                Panel(
                 padding: EdgeInsets.zero,
                 child: Column(children: [
-                  for (final (i, p) in (results ?? recent!).indexed) ...[
+                  for (final (i, p) in results.indexed) ...[
                     if (i > 0) const Divider(indent: 16),
                     _ProductRow(product: p, onTap: () => _open(p)),
                   ],

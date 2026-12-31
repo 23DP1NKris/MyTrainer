@@ -902,5 +902,59 @@
         "type": "int"
       }
     }
-  }
+  },
+  "quickAdd": "Add again: {name}",
+  "@quickAdd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAdded": "Added: {name}",
+  "@quickAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "oftenAt": "{meal}: most used",
+  "@oftenAt": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "sameAsYesterday": "Same as yesterday",
+  "sameAsDayBefore": "Same as the day before",
+  "setDeleted": "Set deleted.",
+  "exerciseDeleted": "Exercise removed.",
+  "workoutDeleted": "Workout deleted.",
+  "deleteWorkout": "Delete workout",
+  "recapLast": "Last week",
+  "recapThis": "This week",
+  "recapWorkouts": "Workouts",
+  "recapKcal": "Kcal a day",
+  "recapOnTarget": "Days on target",
+  "recapBest": "Best set",
+  "recapRecord": "New record",
+  "firstFood": "Log your first food",
+  "firstFoodText": "Find it in the list, say it or take a photo.",
+  "firstWorkout": "Start with a ready program",
+  "firstWorkoutText": "The exercises and sets are already planned.",
+  "firstWorkoutAction": "Open the beginner program",
+  "firstProgress": "Your progress will show here",
+  "firstProgressText": "Start with your weight. The line appears after the second entry.",
+  "introTitle": "App introduction",
+  "introSkip": "Skip",
+  "introNext": "Next",
+  "introStart": "Start",
+  "introFood": "Say what you ate",
+  "introFoodText": "Or take a photo, or scan it. The app counts the calories.",
+  "introTraining": "A little more every time",
+  "introTrainingText": "The app suggests the weight for your next workout.",
+  "introProgress": "See your progress",
+  "introProgressText": "Weight, strength and food in one place, even offline."
 }

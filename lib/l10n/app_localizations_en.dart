@@ -1874,4 +1874,113 @@ class AppLocalizationsEn extends AppLocalizations {
   String ovStep(int n) {
     return 'Workout $n';
   }
+
+  @override
+  String quickAdd(String name) {
+    return 'Add again: $name';
+  }
+
+  @override
+  String quickAdded(String name) {
+    return 'Added: $name';
+  }
+
+  @override
+  String oftenAt(String meal) {
+    return '$meal: most used';
+  }
+
+  @override
+  String get sameAsYesterday => 'Same as yesterday';
+
+  @override
+  String get sameAsDayBefore => 'Same as the day before';
+
+  @override
+  String get setDeleted => 'Set deleted.';
+
+  @override
+  String get exerciseDeleted => 'Exercise removed.';
+
+  @override
+  String get workoutDeleted => 'Workout deleted.';
+
+  @override
+  String get deleteWorkout => 'Delete workout';
+
+  @override
+  String get recapLast => 'Last week';
+
+  @override
+  String get recapThis => 'This week';
+
+  @override
+  String get recapWorkouts => 'Workouts';
+
+  @override
+  String get recapKcal => 'Kcal a day';
+
+  @override
+  String get recapOnTarget => 'Days on target';
+
+  @override
+  String get recapBest => 'Best set';
+
+  @override
+  String get recapRecord => 'New record';
+
+  @override
+  String get firstFood => 'Log your first food';
+
+  @override
+  String get firstFoodText => 'Find it in the list, say it or take a photo.';
+
+  @override
+  String get firstWorkout => 'Start with a ready program';
+
+  @override
+  String get firstWorkoutText => 'The exercises and sets are already planned.';
+
+  @override
+  String get firstWorkoutAction => 'Open the beginner program';
+
+  @override
+  String get firstProgress => 'Your progress will show here';
+
+  @override
+  String get firstProgressText =>
+      'Start with your weight. The line appears after the second entry.';
+
+  @override
+  String get introTitle => 'App introduction';
+
+  @override
+  String get introSkip => 'Skip';
+
+  @override
+  String get introNext => 'Next';
+
+  @override
+  String get introStart => 'Start';
+
+  @override
+  String get introFood => 'Say what you ate';
+
+  @override
+  String get introFoodText =>
+      'Or take a photo, or scan it. The app counts the calories.';
+
+  @override
+  String get introTraining => 'A little more every time';
+
+  @override
+  String get introTrainingText =>
+      'The app suggests the weight for your next workout.';
+
+  @override
+  String get introProgress => 'See your progress';
+
+  @override
+  String get introProgressText =>
+      'Weight, strength and food in one place, even offline.';
 }

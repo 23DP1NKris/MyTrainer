@@ -17,6 +17,7 @@ import '../profile/profile_repository.dart';
 import '../profile/notifications_page.dart';
 import '../reminders/reminders.dart';
 import '../shell/app_shell.dart';
+import 'intro_page.dart';
 import 'login_page.dart';
 import 'new_password_page.dart';
 
@@ -100,7 +101,13 @@ class _AuthGateState extends State<AuthGate> {
   @override
   Widget build(BuildContext context) {
     final profile = _profile;
-    if (profile == null) return LoginPage(repository: _repo);
+    if (profile == null) {
+      return ValueListenableBuilder(
+        valueListenable: introSeen,
+        builder: (_, seen, _) =>
+            seen ? LoginPage(repository: _repo) : IntroPage(onDone: introSeen.done),
+      );
+    }
     return ListenableBuilder(
       listenable: profile,
       builder: (context, _) {

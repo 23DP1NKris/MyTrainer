@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../l10n/app_localizations.dart';
 import '../profile/profile.dart';
 import '../profile/validators.dart';
+import '../theme/app_theme.dart';
 
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
@@ -63,6 +64,20 @@ void showSnack(BuildContext context, String text) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(text)));
+}
+
+/// Says what was done and offers the way back for a few seconds.
+void showUndo(BuildContext context, String text, VoidCallback onUndo,
+    {ScaffoldMessengerState? messenger}) {
+  (messenger ?? ScaffoldMessenger.of(context))
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      content: Text(text),
+      duration: const Duration(seconds: 6),
+      persist: false,
+      action: SnackBarAction(
+          label: context.l10n.undo, textColor: context.colors.onRubber, onPressed: onUndo),
+    ));
 }
 
 String genderLabel(AppLocalizations l, Gender g) =>

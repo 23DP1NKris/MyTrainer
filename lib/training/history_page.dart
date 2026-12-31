@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../data/local_store.dart';
+import '../data/tables.dart';
 import '../profile/validators.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
@@ -93,7 +94,19 @@ class WorkoutDetailPage extends StatelessWidget {
     final duration = DateTime.parse(w['ended_at'] as String)
         .difference(DateTime.parse(w['started_at'] as String));
     return Scaffold(
-      appBar: AppBar(title: Text(formatDate(startOf(w)))),
+      appBar: AppBar(title: Text(formatDate(startOf(w))), actions: [
+        if (editable)
+          IconButton(
+            tooltip: l.deleteWorkout,
+            icon: const Icon(Icons.delete_outline),
+            onPressed: () {
+              final sets = data.setsOf(id);
+              data.deleteWorkout(w);
+              showUndo(context, l.workoutDeleted, () => data.restoreWorkout(w, sets));
+              Navigator.pop(context);
+            },
+          ),
+      ]),
       body: ListView(padding: pagePadding(context, top: 0, bottom: 24), children: [
         Text(workoutName(context, data, programIdOf(w)),
             style: context.text.headlineSmall),
@@ -228,7 +241,11 @@ class _EditSetState extends State<_EditSet> {
               FilledButton(onPressed: _save, child: Text(l.saveChanges)),
               TextButton(
                 onPressed: () {
-                  context.dataNow.deleteSet(widget.set);
+                  final data = context.dataNow;
+                  final set = widget.set;
+                  final workout = data.row(T.workouts, set['workout_id'] as String)!;
+                  data.deleteSet(set);
+                  showUndo(context, l.setDeleted, () => data.restoreWorkout(workout, [set]));
                   Navigator.pop(context);
                 },
                 child: Text(l.removeSet, style: TextStyle(color: context.colors.error)),

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:mytrainer/admin/admin_page.dart';
 import 'package:mytrainer/admin/catalog_forms.dart';
+import 'package:mytrainer/auth/intro_page.dart';
 import 'package:mytrainer/auth/login_page.dart';
 import 'package:mytrainer/auth/new_password_page.dart';
 import 'package:mytrainer/auth/register_page.dart';
@@ -182,6 +183,7 @@ final screens = <String, Widget Function(AppData)>{
       ExerciseFormPage(repository: FakeAdmin(), exercise: d.exercise('bench')),
   'change_password': (_) => ChangePasswordPage(repository: ProfileRepository()),
   'new_password': (_) => NewPasswordPage(repository: ProfileRepository()),
+  'intro': (_) => IntroPage(onDone: () {}),
   'login': (_) => LoginPage(repository: ProfileRepository()),
   'register': (_) => RegisterPage(repository: ProfileRepository()),
 };

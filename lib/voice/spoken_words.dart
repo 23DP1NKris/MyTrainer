@@ -142,3 +142,14 @@ List<Object> spokenParts(String text) {
   if (out.lastOrNull == ',') out.removeLast();
   return out;
 }
+
+/// The same word with another ending: "baltmaizes" and "baltmaize", but not
+/// "maizes" and "maizītes".
+bool sameWord(String a, String b) {
+  if (a == b || '${a}s' == b || '${b}s' == a) return true;
+  var n = 0;
+  while (n < a.length && n < b.length && a[n] == b[n]) {
+    n++;
+  }
+  return n >= 3 && a.length - n <= 3 && b.length - n <= 3;
+}

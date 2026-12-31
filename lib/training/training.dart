@@ -379,8 +379,10 @@ extension Training on AppData {
   }
 
   /// FP-42 – FP-44. The caller checks that at least one set is done (KĻ-09).
-  Future<WorkoutSummary> finishWorkout(ActiveWorkout w) async {
-    final end = now();
+  /// With [endedAt] the workout is written down later, and one that is being
+  /// done now stays open.
+  Future<WorkoutSummary> finishWorkout(ActiveWorkout w, {DateTime? endedAt}) async {
+    final end = endedAt ?? now();
     final trained = w.exercises.where((e) => e.doneCount > 0).toList();
     final before = {
       for (final e in trained)
@@ -410,7 +412,7 @@ extension Training on AppData {
             'completed': true,
           }
     ]);
-    await setActiveWorkout(null);
+    if (endedAt == null) await setActiveWorkout(null);
     final records = <ExerciseRecord>[];
     final next = <(Exercise, Rec)>[];
     for (final e in trained) {

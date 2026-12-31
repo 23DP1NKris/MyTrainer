@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../data/tables.dart';
+import '../premium/premium_page.dart';
 import '../theme/app_theme.dart';
 import '../theme/icons.dart';
 import '../theme/layout.dart';
@@ -163,6 +164,11 @@ class _ScanPageState extends State<ScanPage> {
               meal: widget.meal,
               repository: _repo)));
     } on ScanException catch (e) {
+      if (e.problem == ScanProblem.limit) {
+        _fail(null);
+        if (mounted) showAiLimit(context, e.limit);
+        return;
+      }
       _fail(switch (e.problem) {
         ScanProblem.limit => l.errAiLimit('${e.limit ?? ''}'),
         ScanProblem.notRecognised => l.errNotRecognised,
@@ -176,13 +182,13 @@ class _ScanPageState extends State<ScanPage> {
     }
   }
 
-  void _fail(String message) {
+  void _fail(String? message) {
     if (!mounted) return;
     setState(() {
       _busy = false;
       _photo = null;
     });
-    showSnack(context, message);
+    if (message != null) showSnack(context, message);
   }
 
   @override

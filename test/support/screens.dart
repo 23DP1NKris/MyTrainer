@@ -20,6 +20,7 @@ import 'package:mytrainer/nutrition/product_repository.dart';
 import 'package:mytrainer/nutrition/product_search_page.dart';
 import 'package:mytrainer/nutrition/scan_page.dart';
 import 'package:mytrainer/nutrition/voice_food_page.dart';
+import 'package:mytrainer/premium/premium_page.dart';
 import 'package:mytrainer/profile/change_password_page.dart';
 import 'package:mytrainer/profile/goals_page.dart';
 import 'package:mytrainer/profile/notifications_page.dart';
@@ -34,7 +35,9 @@ import 'package:mytrainer/progress/progress_page.dart';
 import 'package:mytrainer/reminders/reminders_page.dart';
 import 'package:mytrainer/training/exercise_picker.dart';
 import 'package:mytrainer/training/history_page.dart';
+import 'package:mytrainer/training/log_workout_page.dart';
 import 'package:mytrainer/training/program_page.dart';
+import 'package:mytrainer/training/programs_page.dart';
 import 'package:mytrainer/training/training.dart';
 import 'package:mytrainer/training/training_page.dart';
 import 'package:mytrainer/training/workout_page.dart';
@@ -130,6 +133,9 @@ final screens = <String, Widget Function(AppData)>{
   'product_form': (d) => ProductFormPage(day: d.today, meal: Meal.lunch),
   'training': (_) => const Scaffold(body: TrainingPage()),
   'program': (_) => const ProgramPage(programId: 'p1'),
+  'programs': (_) => const ProgramsPage(),
+  'log_workout': (_) => const LogWorkoutPage(),
+  'premium': (_) => const PremiumPage(),
   'workout': (_) => const WorkoutPage(),
   'picker': (_) => const ExercisePicker(),
   'history': (_) => const HistoryPage(),

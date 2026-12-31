@@ -8,6 +8,7 @@ import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../data/app_data.dart';
 import '../nutrition/nutrition.dart';
+import '../premium/ad_slot.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
@@ -86,6 +87,7 @@ class _ProgressPageState extends State<ProgressPage> {
               )
             else
               ..._statistics(context, data),
+            const AdSlot(),
           ],
         ),
       ),

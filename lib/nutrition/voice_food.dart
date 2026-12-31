@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import '../voice/spoken_food.dart';
+import '../voice/spoken_words.dart' show sameWord;
 import 'basic_foods.dart';
 import 'food_words.dart';
 import 'nutrition.dart';
@@ -175,16 +176,6 @@ List<String> _split(String name) => [
         if (!_small.contains(m[0]!)) m[0]!
     ];
 
-/// The same word with another ending: "baltmaizes" and "baltmaize", but not
-/// "maizes" and "maizītes".
-bool _sameWord(String a, String b) {
-  var n = 0;
-  while (n < a.length && n < b.length && a[n] == b[n]) {
-    n++;
-  }
-  return a == b || n >= 3 && a.length - n <= 3 && b.length - n <= 3;
-}
-
 final _digit = RegExp(r'^\d');
 Set<String> _numbers(String s) => {
       for (final m in RegExp(r'\d+(?:[.,]\d+)?').allMatches(s)) m[0]!.replaceAll(',', '.')
@@ -209,12 +200,12 @@ Product? certainProduct(String said, List<Product> found) {
         if (w.length > 1 && !_digit.hasMatch(w) && !const {'kg', 'ml', 'gab'}.contains(w)) w
     ];
     final all = [...own, ..._split(maker)];
-    if (own.isEmpty || !words.every((w) => all.any((o) => _sameWord(w, o)))) return null;
+    if (own.isEmpty || !words.every((w) => all.any((o) => sameWord(w, o)))) return null;
     if (!_numbers(name).containsAll(numbers)) return null;
     var worst = 0;
     final rice = own.any((w) => RegExp(r'^(risi|rice|рис)$').hasMatch(w));
     for (final w in own) {
-      if (words.any((x) => _sameWord(x, w)) || rice && _whiteRice.hasMatch(w)) continue;
+      if (words.any((x) => sameWord(x, w)) || rice && _whiteRice.hasMatch(w)) continue;
       final usual = _usual.indexWhere((u) => u.hasMatch(w));
       if (usual < 0) return null;
       if (usual + 1 > worst) worst = usual + 1;

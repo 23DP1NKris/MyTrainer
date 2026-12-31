@@ -179,12 +179,17 @@ class ProfileData {
     required this.email,
     this.weightKg,
     this.goals,
+    this.premiumUntil,
   });
 
   final Profile profile;
   final String email;
   final double? weightKg;
   final NutritionGoals? goals;
+
+  /// The end of the Premium plan; null when there never was one.
+  final DateTime? premiumUntil;
+  bool get premium => premiumUntil?.isAfter(DateTime.now()) ?? false;
 
   /// The profile form has been saved with all required data (FP-04).
   bool get isComplete => profile.hasRequiredFields && weightKg != null;

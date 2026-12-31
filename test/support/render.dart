@@ -51,3 +51,7 @@ Future<void> save(WidgetTester tester, GlobalKey key, String name) async {
     File('$shots/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
   });
 }
+
+/// A picture of what is open now, with sheets and dialogs.
+Future<void> capture(WidgetTester tester, String name) =>
+    save(tester, tester.widget<RepaintBoundary>(find.byType(RepaintBoundary).first).key! as GlobalKey, name);

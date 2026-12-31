@@ -750,8 +750,8 @@
   "weightStep": "Svara palielinājuma solis, kg",
   "deleteExercise": "Dzēst vingrinājumu",
   "deleteExerciseConfirm": "Vai dzēst šo vingrinājumu?",
-  "aiLimit": "Ēdiena atpazīšanas dienas limits",
-  "aiLimitHint": "Pieprasījumi vienam lietotājam dienā. 0 izslēdz funkciju.",
+  "aiLimit": "Bezmaksas plāns: ēdiena foto dienā",
+  "aiLimitHint": "MI pieprasījumi vienam lietotājam dienā. 0 izslēdz funkciju bezmaksas plānam.",
   "moveUp": "Pārvietot augstāk",
   "moveDown": "Pārvietot zemāk",
   "version": "MyTrainer {v}",
@@ -855,5 +855,40 @@
   "voiceChoose": "Izvēlies produktu",
   "voiceNoFood": "Tekstā neizdevās atrast ēdienu. Pasaki to citādi.",
   "privacyVoiceTitle": "Balss",
-  "privacyVoice": "Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Ierunātās treniņu sērijas MI nesūtām."
+  "privacyVoice": "Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Ierunātās treniņu sērijas MI nesūtām.",
+  "logWorkout": "Pierakstīt pabeigtu treniņu",
+  "logText": "Apraksti treniņu",
+  "logTextExample": "Piemēram: spiešana guļus 3x8 80 kg, pietupieni 5x5 100",
+  "logTextUnclear": "Tekstā neizdevās atrast vingrinājumus ar skaitļiem.",
+  "logRead": "Nolasīt tekstu",
+  "logChoose": "Katalogā nav. Izvēlies vingrinājumu",
+  "logUnknown": "Vispirms izvēlies vingrinājumus rindām, kuru nav katalogā.",
+  "logDuration": "Ilgums, min",
+  "logSave": "Saglabāt treniņu",
+  "adLabel": "Reklāma",
+  "adSample": "Reklāmas vietas paraugs",
+  "adRemove": "Noņemt reklāmas",
+  "premiumPerMonth": "mēnesī",
+  "premiumTeaser": "Vairāk ēdiena atpazīšanas un bez reklāmām",
+  "premiumUntil": "Premium līdz {date}",
+  "@premiumUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planFree": "Bezmaksas",
+  "planPhotos": "Ēdiena foto ar MI dienā",
+  "planTexts": "Sarežģīti teikumi par ēdienu ar MI dienā",
+  "planNoAds": "Bez reklāmām",
+  "planSearch": "Meklēšana, svītrkodi un dienasgrāmata",
+  "planTraining": "Treniņi, programmas un balss",
+  "premiumDemo": "Šī ir demonstrācija: maksājuma nav, karte nav vajadzīga. Premium ieslēdzas uz vienu mēnesi un pats nepagarinās.",
+  "premiumStart": "Izmēģināt Premium (demo)",
+  "premiumEnd": "Beigt Premium demo",
+  "premiumStarted": "Premium ir ieslēgts.",
+  "premiumEnded": "Premium ir izslēgts.",
+  "privacyPremiumTitle": "Premium un reklāmas",
+  "privacyPremium": "Bezmaksas versijā redzami reklāmas vietu paraugi. Lietotnē nav reklāmu tīklu, un tiem dati netiek sūtīti. Premium pašlaik ir demonstrācija: maksājumu datus neprasām un glabājam tikai plāna termiņu."
 }

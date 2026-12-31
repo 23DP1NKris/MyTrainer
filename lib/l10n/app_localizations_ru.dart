@@ -1411,11 +1411,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get deleteExerciseConfirm => 'Удалить это упражнение?';
 
   @override
-  String get aiLimit => 'Дневной лимит распознавания еды';
+  String get aiLimit => 'Бесплатный план: фото еды в день';
 
   @override
   String get aiLimitHint =>
-      'Запросов на пользователя в день. 0 отключает функцию.';
+      'Запросов ИИ на пользователя в день. 0 отключает функцию для бесплатного плана.';
 
   @override
   String get moveUp => 'Переместить вверх';
@@ -1640,4 +1640,95 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get privacyVoice =>
       'Когда вы нажимаете на микрофон, речь в текст превращает речевая служба вашего телефона, обычно Google, по своей политике конфиденциальности. Голосовые записи мы не получаем и не храним. Простые фразы о еде приложение понимает само. Если не удаётся, мы отправляем текст фразы сервису искусственного интеллекта Claude (компания Anthropic), которая обычно удаляет его в течение 30 дней. Подходы, названные голосом, ИИ не отправляются.';
+
+  @override
+  String get logWorkout => 'Записать прошедшую тренировку';
+
+  @override
+  String get logText => 'Опишите тренировку';
+
+  @override
+  String get logTextExample =>
+      'Например: жим лёжа 3x8 80 кг, приседания 5x5 100';
+
+  @override
+  String get logTextUnclear =>
+      'Не удалось найти в тексте упражнения с числами.';
+
+  @override
+  String get logRead => 'Прочитать текст';
+
+  @override
+  String get logChoose => 'Нет в каталоге. Выберите упражнение';
+
+  @override
+  String get logUnknown =>
+      'Сначала выберите упражнения для строк, которых нет в каталоге.';
+
+  @override
+  String get logDuration => 'Длительность, мин';
+
+  @override
+  String get logSave => 'Сохранить тренировку';
+
+  @override
+  String get adLabel => 'Реклама';
+
+  @override
+  String get adSample => 'Образец места для рекламы';
+
+  @override
+  String get adRemove => 'Убрать рекламу';
+
+  @override
+  String get premiumPerMonth => 'в месяц';
+
+  @override
+  String get premiumTeaser => 'Больше распознавания еды и без рекламы';
+
+  @override
+  String premiumUntil(String date) {
+    return 'Premium до $date';
+  }
+
+  @override
+  String get planFree => 'Бесплатно';
+
+  @override
+  String get planPhotos => 'Фото еды с ИИ в день';
+
+  @override
+  String get planTexts => 'Сложные фразы о еде с ИИ в день';
+
+  @override
+  String get planNoAds => 'Без рекламы';
+
+  @override
+  String get planSearch => 'Поиск, штрихкоды и дневник';
+
+  @override
+  String get planTraining => 'Тренировки, программы и голос';
+
+  @override
+  String get premiumDemo =>
+      'Это демонстрация: оплаты нет, карта не нужна. Premium включается на один месяц и сам не продлевается.';
+
+  @override
+  String get premiumStart => 'Попробовать Premium (демо)';
+
+  @override
+  String get premiumEnd => 'Завершить демо Premium';
+
+  @override
+  String get premiumStarted => 'Premium включён.';
+
+  @override
+  String get premiumEnded => 'Premium выключен.';
+
+  @override
+  String get privacyPremiumTitle => 'Premium и реклама';
+
+  @override
+  String get privacyPremium =>
+      'В бесплатной версии показаны образцы мест для рекламы. Рекламных сетей в приложении нет, и данные им не отправляются. Premium сейчас демонстрационный: платёжных данных мы не запрашиваем и храним только срок действия плана.';
 }

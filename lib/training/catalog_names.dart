@@ -70,3 +70,6 @@ String catalogText(BuildContext context, String latvian) => switch (context.l10n
       'ru' => _ru[latvian] ?? latvian,
       _ => latvian,
     };
+
+/// The other languages' names of a built-in exercise or program.
+Iterable<String> catalogNames(String latvian) => [?_en[latvian], ?_ru[latvian]];

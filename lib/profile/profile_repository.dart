@@ -9,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../supabase_config.dart';
 import 'nutrition_calculator.dart';
+import '../premium/premium_page.dart' show PlanLimits;
 import 'profile.dart';
 
 class ProfileRepository {
@@ -121,6 +122,7 @@ class ProfileRepository {
           .order('created_at', ascending: false)
           .limit(1)
           .maybeSingle(),
+      _db.from('subscriptions').select('until').maybeSingle(),
     ]);
     final profileRow = results[0]!;
     final weightRow = results[1];
@@ -129,6 +131,7 @@ class ProfileRepository {
       'profile': profileRow,
       'weight': weightRow,
       'goals': goalsRow,
+      'premium_until': results[3]?['until'],
       'email': user.email ?? '',
     };
     final prefs = await SharedPreferences.getInstance();
@@ -152,6 +155,23 @@ class ProfileRepository {
       email: s['email'] as String,
       weightKg: (weightRow?['weight_kg'] as num?)?.toDouble(),
       goals: goalsRow == null ? null : NutritionGoals.fromRow(goalsRow),
+      premiumUntil: s['premium_until'] == null ? null : DateTime.parse(s['premium_until'] as String),
+    );
+  }
+
+  /// Starts or ends Premium without a payment, for showing the app.
+  Future<void> setDemoPremium(bool on) =>
+      _db.rpc<void>(on ? 'start_demo_premium' : 'end_demo_premium');
+
+  Future<PlanLimits> planLimits() async {
+    final rows = await _db.from('system_settings').select('name, value').like('name', 'ai_%');
+    final v = {for (final r in rows) r['name']: int.tryParse('${r['value']}')};
+    const usual = PlanLimits();
+    return PlanLimits(
+      photos: v['ai_daily_limit'] ?? usual.photos,
+      premiumPhotos: v['ai_daily_limit_premium'] ?? usual.premiumPhotos,
+      texts: v['ai_text_limit'] ?? usual.texts,
+      premiumTexts: v['ai_text_limit_premium'] ?? usual.premiumTexts,
     );
   }
 

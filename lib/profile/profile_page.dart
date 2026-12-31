@@ -16,6 +16,7 @@ import 'change_password_page.dart';
 import 'goals_page.dart';
 import 'notifications_page.dart';
 import 'nutrition_calculator.dart';
+import '../premium/premium_page.dart';
 import 'privacy_page.dart';
 import 'sources_page.dart';
 import 'profile.dart';
@@ -83,6 +84,23 @@ class ProfilePage extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(left: 4, top: 2),
                   child: Text([data.email, ?roleName].join(' · '), style: context.text.bodySmall),
+                ),
+                const SizedBox(height: 14),
+                Panel(
+                  onTap: () => open(const PremiumPage()),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('MyTrainer Premium', style: context.text.titleMedium),
+                        Text(
+                            data.premium
+                                ? l.premiumUntil(formatDate(data.premiumUntil!.toLocal()))
+                                : l.premiumTeaser,
+                            style: context.text.bodySmall),
+                      ]),
+                    ),
+                    Icon(Icons.chevron_right, color: c.muted),
+                  ]),
                 ),
                 SectionTitle(l.nutritionGoals,
                     trailing: TextButton(

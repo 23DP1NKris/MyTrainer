@@ -1400,11 +1400,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteExerciseConfirm => 'Delete this exercise?';
 
   @override
-  String get aiLimit => 'Daily limit for food recognition';
+  String get aiLimit => 'Free plan: food photos a day';
 
   @override
   String get aiLimitHint =>
-      'Requests per user per day. 0 turns the feature off.';
+      'AI requests per user per day. 0 turns the feature off for the free plan.';
 
   @override
   String get moveUp => 'Move up';
@@ -1629,4 +1629,95 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyVoice =>
       'When you tap the microphone, your phone\'s speech service, usually Google\'s, turns your speech into text under its own privacy policy. We don\'t receive or keep voice recordings. The app understands simple sentences about food by itself. If it can\'t, we send the text of the sentence to the AI service Claude, made by Anthropic, which normally deletes it within 30 days. Workout sets you say are never sent to the AI.';
+
+  @override
+  String get logWorkout => 'Log a finished workout';
+
+  @override
+  String get logText => 'Describe the workout';
+
+  @override
+  String get logTextExample =>
+      'For example: bench press 3x8 80 kg, squats 5x5 100';
+
+  @override
+  String get logTextUnclear =>
+      'No exercises with numbers were found in the text.';
+
+  @override
+  String get logRead => 'Read the text';
+
+  @override
+  String get logChoose => 'Not in the catalogue. Choose an exercise';
+
+  @override
+  String get logUnknown =>
+      'First choose exercises for the lines that aren\'t in the catalogue.';
+
+  @override
+  String get logDuration => 'Duration, min';
+
+  @override
+  String get logSave => 'Save workout';
+
+  @override
+  String get adLabel => 'Advertisement';
+
+  @override
+  String get adSample => 'Sample advertising space';
+
+  @override
+  String get adRemove => 'Remove ads';
+
+  @override
+  String get premiumPerMonth => 'a month';
+
+  @override
+  String get premiumTeaser => 'More food recognition and no ads';
+
+  @override
+  String premiumUntil(String date) {
+    return 'Premium until $date';
+  }
+
+  @override
+  String get planFree => 'Free';
+
+  @override
+  String get planPhotos => 'Food photos with AI a day';
+
+  @override
+  String get planTexts => 'Harder food sentences with AI a day';
+
+  @override
+  String get planNoAds => 'No ads';
+
+  @override
+  String get planSearch => 'Search, barcodes and diary';
+
+  @override
+  String get planTraining => 'Workouts, programs and voice';
+
+  @override
+  String get premiumDemo =>
+      'This is a demonstration: there is no payment and no card is needed. Premium turns on for one month and doesn\'t renew.';
+
+  @override
+  String get premiumStart => 'Try Premium (demo)';
+
+  @override
+  String get premiumEnd => 'End Premium demo';
+
+  @override
+  String get premiumStarted => 'Premium is on.';
+
+  @override
+  String get premiumEnded => 'Premium is off.';
+
+  @override
+  String get privacyPremiumTitle => 'Premium and ads';
+
+  @override
+  String get privacyPremium =>
+      'The free version shows samples of advertising space. The app has no advertising networks and sends them no data. Premium is a demonstration for now: we don\'t ask for payment details and store only when the plan ends.';
 }

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 import '../common/app_scope.dart';
 import '../common/messages.dart';
+import '../premium/premium_page.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
@@ -171,6 +172,13 @@ class _VoiceFoodPageState extends State<VoiceFoodPage> {
                 const SizedBox(width: 8),
                 Expanded(child: Text(_problemText(), style: context.text.bodyMedium)),
               ]),
+            ),
+          if (_problem case ScanException(problem: ScanProblem.limit)
+              when !(context.profileNow.data?.premium ?? true))
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                  onPressed: () => openPremium(context), child: const Text('MyTrainer Premium')),
             ),
           if (items.isEmpty)
             EmptyState(text: l.voiceNoFood, action: l.retry, onAction: _change)

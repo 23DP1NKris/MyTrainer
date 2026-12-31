@@ -33,10 +33,6 @@ class FakeVoice extends Voice {
   Future<void> cancel() async {}
 }
 
-/// A picture of what is open now, with sheets and dialogs.
-Future<void> capture(WidgetTester tester, String name) =>
-    save(tester, tester.widget<RepaintBoundary>(find.byType(RepaintBoundary).first).key! as GlobalKey, name);
-
 void main() {
   setUpAll(loadFonts);
   late FakeVoice fake;

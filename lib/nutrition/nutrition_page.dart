@@ -8,6 +8,7 @@ import '../data/app_data.dart';
 import '../data/local_store.dart';
 import '../data/tables.dart';
 import '../reminders/reminder_card.dart';
+import '../premium/ad_slot.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
@@ -61,6 +62,7 @@ class NutritionPageState extends State<NutritionPage> {
             const SizedBox(height: 8),
             if (editable) _SearchField(day: day),
             for (final m in Meal.values) _MealSection(meal: m, summary: s, day: day, editable: editable),
+            const AdSlot(),
           ],
         ),
       ),

@@ -2587,13 +2587,13 @@ abstract class AppLocalizations {
   /// No description provided for @aiLimit.
   ///
   /// In lv, this message translates to:
-  /// **'Ēdiena atpazīšanas dienas limits'**
+  /// **'Bezmaksas plāns: ēdiena foto dienā'**
   String get aiLimit;
 
   /// No description provided for @aiLimitHint.
   ///
   /// In lv, this message translates to:
-  /// **'Pieprasījumi vienam lietotājam dienā. 0 izslēdz funkciju.'**
+  /// **'MI pieprasījumi vienam lietotājam dienā. 0 izslēdz funkciju bezmaksas plānam.'**
   String get aiLimitHint;
 
   /// No description provided for @moveUp.
@@ -2991,6 +2991,174 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Ierunātās treniņu sērijas MI nesūtām.'**
   String get privacyVoice;
+
+  /// No description provided for @logWorkout.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pierakstīt pabeigtu treniņu'**
+  String get logWorkout;
+
+  /// No description provided for @logText.
+  ///
+  /// In lv, this message translates to:
+  /// **'Apraksti treniņu'**
+  String get logText;
+
+  /// No description provided for @logTextExample.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piemēram: spiešana guļus 3x8 80 kg, pietupieni 5x5 100'**
+  String get logTextExample;
+
+  /// No description provided for @logTextUnclear.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tekstā neizdevās atrast vingrinājumus ar skaitļiem.'**
+  String get logTextUnclear;
+
+  /// No description provided for @logRead.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nolasīt tekstu'**
+  String get logRead;
+
+  /// No description provided for @logChoose.
+  ///
+  /// In lv, this message translates to:
+  /// **'Katalogā nav. Izvēlies vingrinājumu'**
+  String get logChoose;
+
+  /// No description provided for @logUnknown.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vispirms izvēlies vingrinājumus rindām, kuru nav katalogā.'**
+  String get logUnknown;
+
+  /// No description provided for @logDuration.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ilgums, min'**
+  String get logDuration;
+
+  /// No description provided for @logSave.
+  ///
+  /// In lv, this message translates to:
+  /// **'Saglabāt treniņu'**
+  String get logSave;
+
+  /// No description provided for @adLabel.
+  ///
+  /// In lv, this message translates to:
+  /// **'Reklāma'**
+  String get adLabel;
+
+  /// No description provided for @adSample.
+  ///
+  /// In lv, this message translates to:
+  /// **'Reklāmas vietas paraugs'**
+  String get adSample;
+
+  /// No description provided for @adRemove.
+  ///
+  /// In lv, this message translates to:
+  /// **'Noņemt reklāmas'**
+  String get adRemove;
+
+  /// No description provided for @premiumPerMonth.
+  ///
+  /// In lv, this message translates to:
+  /// **'mēnesī'**
+  String get premiumPerMonth;
+
+  /// No description provided for @premiumTeaser.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vairāk ēdiena atpazīšanas un bez reklāmām'**
+  String get premiumTeaser;
+
+  /// No description provided for @premiumUntil.
+  ///
+  /// In lv, this message translates to:
+  /// **'Premium līdz {date}'**
+  String premiumUntil(String date);
+
+  /// No description provided for @planFree.
+  ///
+  /// In lv, this message translates to:
+  /// **'Bezmaksas'**
+  String get planFree;
+
+  /// No description provided for @planPhotos.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ēdiena foto ar MI dienā'**
+  String get planPhotos;
+
+  /// No description provided for @planTexts.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sarežģīti teikumi par ēdienu ar MI dienā'**
+  String get planTexts;
+
+  /// No description provided for @planNoAds.
+  ///
+  /// In lv, this message translates to:
+  /// **'Bez reklāmām'**
+  String get planNoAds;
+
+  /// No description provided for @planSearch.
+  ///
+  /// In lv, this message translates to:
+  /// **'Meklēšana, svītrkodi un dienasgrāmata'**
+  String get planSearch;
+
+  /// No description provided for @planTraining.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņi, programmas un balss'**
+  String get planTraining;
+
+  /// No description provided for @premiumDemo.
+  ///
+  /// In lv, this message translates to:
+  /// **'Šī ir demonstrācija: maksājuma nav, karte nav vajadzīga. Premium ieslēdzas uz vienu mēnesi un pats nepagarinās.'**
+  String get premiumDemo;
+
+  /// No description provided for @premiumStart.
+  ///
+  /// In lv, this message translates to:
+  /// **'Izmēģināt Premium (demo)'**
+  String get premiumStart;
+
+  /// No description provided for @premiumEnd.
+  ///
+  /// In lv, this message translates to:
+  /// **'Beigt Premium demo'**
+  String get premiumEnd;
+
+  /// No description provided for @premiumStarted.
+  ///
+  /// In lv, this message translates to:
+  /// **'Premium ir ieslēgts.'**
+  String get premiumStarted;
+
+  /// No description provided for @premiumEnded.
+  ///
+  /// In lv, this message translates to:
+  /// **'Premium ir izslēgts.'**
+  String get premiumEnded;
+
+  /// No description provided for @privacyPremiumTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Premium un reklāmas'**
+  String get privacyPremiumTitle;
+
+  /// No description provided for @privacyPremium.
+  ///
+  /// In lv, this message translates to:
+  /// **'Bezmaksas versijā redzami reklāmas vietu paraugi. Lietotnē nav reklāmu tīklu, un tiem dati netiek sūtīti. Premium pašlaik ir demonstrācija: maksājumu datus neprasām un glabājam tikai plāna termiņu.'**
+  String get privacyPremium;
 }
 
 class _AppLocalizationsDelegate

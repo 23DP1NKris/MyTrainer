@@ -1401,11 +1401,11 @@ class AppLocalizationsLv extends AppLocalizations {
   String get deleteExerciseConfirm => 'Vai dzēst šo vingrinājumu?';
 
   @override
-  String get aiLimit => 'Ēdiena atpazīšanas dienas limits';
+  String get aiLimit => 'Bezmaksas plāns: ēdiena foto dienā';
 
   @override
   String get aiLimitHint =>
-      'Pieprasījumi vienam lietotājam dienā. 0 izslēdz funkciju.';
+      'MI pieprasījumi vienam lietotājam dienā. 0 izslēdz funkciju bezmaksas plānam.';
 
   @override
   String get moveUp => 'Pārvietot augstāk';
@@ -1630,4 +1630,95 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String get privacyVoice =>
       'Kad pieskaries mikrofonam, runu tekstā pārvērš tava telefona runas pakalpojums, parasti Google, saskaņā ar savu privātuma politiku. Balss ierakstus mēs nesaņemam un neglabājam. Vienkāršus teikumus par ēdienu lietotne saprot pati. Ja neizdodas, teikuma tekstu nosūtām Anthropic mākslīgā intelekta pakalpojumam Claude; Anthropic to parasti dzēš 30 dienu laikā. Ierunātās treniņu sērijas MI nesūtām.';
+
+  @override
+  String get logWorkout => 'Pierakstīt pabeigtu treniņu';
+
+  @override
+  String get logText => 'Apraksti treniņu';
+
+  @override
+  String get logTextExample =>
+      'Piemēram: spiešana guļus 3x8 80 kg, pietupieni 5x5 100';
+
+  @override
+  String get logTextUnclear =>
+      'Tekstā neizdevās atrast vingrinājumus ar skaitļiem.';
+
+  @override
+  String get logRead => 'Nolasīt tekstu';
+
+  @override
+  String get logChoose => 'Katalogā nav. Izvēlies vingrinājumu';
+
+  @override
+  String get logUnknown =>
+      'Vispirms izvēlies vingrinājumus rindām, kuru nav katalogā.';
+
+  @override
+  String get logDuration => 'Ilgums, min';
+
+  @override
+  String get logSave => 'Saglabāt treniņu';
+
+  @override
+  String get adLabel => 'Reklāma';
+
+  @override
+  String get adSample => 'Reklāmas vietas paraugs';
+
+  @override
+  String get adRemove => 'Noņemt reklāmas';
+
+  @override
+  String get premiumPerMonth => 'mēnesī';
+
+  @override
+  String get premiumTeaser => 'Vairāk ēdiena atpazīšanas un bez reklāmām';
+
+  @override
+  String premiumUntil(String date) {
+    return 'Premium līdz $date';
+  }
+
+  @override
+  String get planFree => 'Bezmaksas';
+
+  @override
+  String get planPhotos => 'Ēdiena foto ar MI dienā';
+
+  @override
+  String get planTexts => 'Sarežģīti teikumi par ēdienu ar MI dienā';
+
+  @override
+  String get planNoAds => 'Bez reklāmām';
+
+  @override
+  String get planSearch => 'Meklēšana, svītrkodi un dienasgrāmata';
+
+  @override
+  String get planTraining => 'Treniņi, programmas un balss';
+
+  @override
+  String get premiumDemo =>
+      'Šī ir demonstrācija: maksājuma nav, karte nav vajadzīga. Premium ieslēdzas uz vienu mēnesi un pats nepagarinās.';
+
+  @override
+  String get premiumStart => 'Izmēģināt Premium (demo)';
+
+  @override
+  String get premiumEnd => 'Beigt Premium demo';
+
+  @override
+  String get premiumStarted => 'Premium ir ieslēgts.';
+
+  @override
+  String get premiumEnded => 'Premium ir izslēgts.';
+
+  @override
+  String get privacyPremiumTitle => 'Premium un reklāmas';
+
+  @override
+  String get privacyPremium =>
+      'Bezmaksas versijā redzami reklāmas vietu paraugi. Lietotnē nav reklāmu tīklu, un tiem dati netiek sūtīti. Premium pašlaik ir demonstrācija: maksājumu datus neprasām un glabājam tikai plāna termiņu.';
 }

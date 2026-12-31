@@ -32,7 +32,7 @@ const _names = {
 const _licences = [
   'Sofia Sans', 'SIL Open Font License', 'Material Icons', 'Apache License', 'Open Food Facts',
   'openfoodfacts.org', 'Open Database License', 'ODbL', 'Database Contents License',
-  'Rimi', 'Barbora', 'Xiaomi', 'Redmi', 'POCO', 'Google ML Kit', 'FoodData Central', 'CC0', 'speech_to_text', 'BSD 3-Clause', 'Claude', 'Anthropic', 'Supabase', 'privacy@mytrainerapp.club', //
+  'Rimi', 'Barbora', 'Xiaomi', 'Redmi', 'POCO', 'Google ML Kit', 'FoodData Central', 'CC0', 'speech_to_text', 'BSD 3-Clause', 'Claude', 'Anthropic', 'Supabase', 'privacy@mytrainerapp.club', 'Premium', //
 ];
 
 List<String> _foreign(WidgetTester tester, String lang) {

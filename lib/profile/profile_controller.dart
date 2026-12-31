@@ -65,7 +65,12 @@ class ProfileController extends ChangeNotifier {
       ..sort((a, b) => (a['measured_on'] as String).compareTo(b['measured_on'] as String));
     final weight = weights.isEmpty ? d.weightKg : (weights.last['weight_kg'] as num).toDouble();
     if (goals == d.goals && weight == d.weightKg) return false;
-    data = ProfileData(profile: d.profile, email: d.email, weightKg: weight, goals: goals);
+    data = ProfileData(
+        profile: d.profile,
+        email: d.email,
+        weightKg: weight,
+        goals: goals,
+        premiumUntil: d.premiumUntil);
     return true;
   }
 
@@ -80,6 +85,11 @@ class ProfileController extends ChangeNotifier {
     notifyListeners();
     await _app?.sync();
     return updated;
+  }
+
+  Future<void> setDemoPremium(bool on) async {
+    await repository.setDemoPremium(on);
+    await refresh();
   }
 
   @override

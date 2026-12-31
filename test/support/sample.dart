@@ -88,7 +88,7 @@ final sampleProfile = ProfileData(
 );
 
 Widget app(Widget home, AppData data,
-        {String lang = 'lv', Brightness brightness = Brightness.light, ProfileData? profile}) =>
+        {String lang = 'lv', Brightness brightness = Brightness.light, ProfileData? profile, ProfileController? controller}) =>
     MaterialApp(
       debugShowCheckedModeBanner: false,
       locale: Locale(lang),
@@ -102,7 +102,7 @@ Widget app(Widget home, AppData data,
       ],
       builder: (_, child) => AppScope(
         data: data,
-        profile: ProfileController(ProfileRepository())..data = profile ?? sampleProfile,
+        profile: controller ?? (ProfileController(ProfileRepository())..data = profile ?? sampleProfile),
         child: child!,
       ),
       home: home,

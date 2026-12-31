@@ -1,5 +1,5 @@
-// The training section: this week, programs (FP-36), starting a workout
-// (FP-37) and the latest workouts (FP-45).
+// The training section: this week, starting a workout (FP-37) or writing one
+// down, the programs and the latest workouts (FP-45).
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -7,25 +7,19 @@ import 'package:flutter/material.dart';
 import '../common/app_scope.dart';
 import '../common/messages.dart';
 import '../nutrition/nutrition.dart';
+import '../premium/ad_slot.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
-import 'catalog_names.dart';
 import 'history_page.dart';
 import 'labels.dart';
-import 'program_page.dart';
+import 'log_workout_page.dart';
+import 'programs_page.dart';
 import 'training.dart';
 import 'workout_page.dart';
 
-class TrainingPage extends StatefulWidget {
+class TrainingPage extends StatelessWidget {
   const TrainingPage({super.key});
-
-  @override
-  State<TrainingPage> createState() => _TrainingPageState();
-}
-
-class _TrainingPageState extends State<TrainingPage> {
-  Difficulty? _difficulty;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +27,6 @@ class _TrainingPageState extends State<TrainingPage> {
     final data = context.data;
     final c = context.colors;
     final active = data.active;
-    final programs = data.programs(_difficulty);
     final history = data.workoutHistory();
     final done = data.workoutsInWeek(data.today);
     final plan = AppScope.of(context).profile?.data?.profile.workoutsPerWeek ?? 3;
@@ -74,38 +67,26 @@ class _TrainingPageState extends State<TrainingPage> {
                 label: Text(l.startFreeWorkout),
                 style: OutlinedButton.styleFrom(backgroundColor: c.surface),
               ),
-            SectionTitle(l.programs),
-            ChoiceRow<Difficulty?>(
-              values: const [null, ...Difficulty.values],
-              selected: _difficulty,
-              label: (d) => d == null ? l.allLevels : difficultyLabel(l, d),
-              onSelected: (d) => setState(() => _difficulty = d),
+            const SizedBox(height: 8),
+            OutlinedButton.icon(
+              onPressed: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const LogWorkoutPage())),
+              icon: const Icon(Icons.edit_note),
+              label: Text(l.logWorkout),
+              style: OutlinedButton.styleFrom(backgroundColor: c.surface),
             ),
             const SizedBox(height: 8),
-            if (programs.isEmpty)
-              EmptyState(text: _difficulty == null ? l.programsNone : l.programsNoneFilter),
-            for (final p in programs)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Panel(
-                  onTap: () => Navigator.of(context)
-                      .push(MaterialPageRoute(builder: (_) => ProgramPage(programId: p.id))),
-                  child: Row(children: [
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(catalogText(context, p.name), style: context.text.titleMedium),
-                        const SizedBox(height: 2),
-                        Text(
-                          '${difficultyLabel(l, p.difficulty)} · ${l.minutesShort(p.minutes)} · '
-                          '${l.exerciseCount(p.exercises.length)}',
-                          style: context.text.bodySmall,
-                        ),
-                      ]),
-                    ),
-                    Icon(Icons.chevron_right, color: c.muted),
-                  ]),
-                ),
-              ),
+            Panel(
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const ProgramsPage())),
+              child: Row(children: [
+                Icon(Icons.list_alt, color: c.ink),
+                const SizedBox(width: 12),
+                Expanded(child: Text(l.programs, style: context.text.titleMedium)),
+                Text('${data.programs().length}', style: numberStyle(20, color: c.muted)),
+                Icon(Icons.chevron_right, color: c.muted),
+              ]),
+            ),
             SectionTitle(
               l.history,
               trailing: history.length > 3
@@ -119,6 +100,7 @@ class _TrainingPageState extends State<TrainingPage> {
               EmptyState(text: l.historyNone)
             else
               WorkoutList(workouts: history.take(3).toList()),
+            const AdSlot(),
           ],
         ),
       ),

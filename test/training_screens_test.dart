@@ -37,6 +37,8 @@ void main() {
     final d = await trained();
     await show(tester, 'training_lv', app(const Scaffold(body: TrainingPage()), d));
     expect(find.text('Augšējā ķermeņa daļa'), findsWidgets);
+    await tester.tap(find.text('Programmas'));
+    await tester.pumpAndSettle();
     expect(find.text('Viss ķermenis iesācējiem'), findsOneWidget);
     await tester.tap(find.text('Iesācējs'));
     await tester.pumpAndSettle();

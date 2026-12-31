@@ -214,7 +214,7 @@ class _WorkoutPageState extends State<WorkoutPage> {
           Padding(
             key: ValueKey(e.exerciseId),
             padding: const EdgeInsets.only(bottom: 8),
-            child: _ExercisePanel(
+            child: ExercisePanel(
               number: i + 1,
               item: e,
               open: _open == e.exerciseId,
@@ -255,14 +255,17 @@ class _WorkoutPageState extends State<WorkoutPage> {
   }
 }
 
-class _ExercisePanel extends StatelessWidget {
-  const _ExercisePanel({
+/// An exercise with its sets. Without [onToggle] the workout is already over
+/// and the sets are only written down.
+class ExercisePanel extends StatelessWidget {
+  const ExercisePanel({
+    super.key,
     required this.number,
     required this.item,
     required this.open,
     required this.onOpen,
-    required this.onToggle,
-    required this.onSpeak,
+    this.onToggle,
+    this.onSpeak,
     required this.onChanged,
     required this.onRemove,
     required this.newId,
@@ -271,8 +274,8 @@ class _ExercisePanel extends StatelessWidget {
   final ActiveExercise item;
   final bool open;
   final VoidCallback onOpen;
-  final ValueChanged<ActiveSet> onToggle;
-  final VoidCallback onSpeak;
+  final ValueChanged<ActiveSet>? onToggle;
+  final VoidCallback? onSpeak;
   final void Function([VoidCallback?]) onChanged;
   final VoidCallback onRemove;
   final String Function() newId;
@@ -295,7 +298,10 @@ class _ExercisePanel extends StatelessWidget {
             child: Row(children: [
               Expanded(child: Text('$number. ${catalogText(context, x?.name ?? '')}', style: context.text.titleMedium)),
               const SizedBox(width: 8),
-              Text(l.setsDoneOf(item.doneCount, item.sets.length),
+              Text(
+                  onToggle == null
+                      ? l.setCount(item.sets.length)
+                      : l.setsDoneOf(item.doneCount, item.sets.length),
                   style: numberStyle(16, color: item.allDone ? c.ink : c.muted)),
               const SizedBox(width: 6),
               Icon(item.allDone ? Icons.check : (open ? Icons.expand_less : Icons.expand_more),
@@ -304,7 +310,7 @@ class _ExercisePanel extends StatelessWidget {
           ),
         ),
         if (open) ...[
-          if (rec != null)
+          if (rec != null && onToggle != null)
             Container(
               margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
@@ -330,7 +336,7 @@ class _ExercisePanel extends StatelessWidget {
                   flex: 5, child: Text(l.weightKg, style: head, textAlign: TextAlign.center)),
               Expanded(flex: 4, child: Text(l.reps, style: head, textAlign: TextAlign.center)),
               SizedBox(width: 52, child: Text(l.rpe, style: head, textAlign: TextAlign.center)),
-              const SizedBox(width: 56),
+              if (onToggle != null) const SizedBox(width: 56),
             ]),
           ),
           for (final (i, s) in item.sets.indexed)
@@ -345,7 +351,10 @@ class _ExercisePanel extends StatelessWidget {
               ),
               onDismissed: (_) => onChanged(() => item.sets.remove(s)),
               child: _SetRow(
-                  number: i + 1, set: s, onToggle: () => onToggle(s), onChanged: onChanged),
+                  number: i + 1,
+                  set: s,
+                  onToggle: onToggle == null ? null : () => onToggle!(s),
+                  onChanged: onChanged),
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 2, 8, 8),
@@ -361,11 +370,12 @@ class _ExercisePanel extends StatelessWidget {
                 icon: const Icon(Icons.add),
                 label: Text(l.addSet),
               ),
-              TextButton.icon(
-                onPressed: onSpeak,
-                icon: const Icon(Icons.mic),
-                label: Text(l.voiceSet),
-              ),
+              if (onSpeak != null)
+                TextButton.icon(
+                  onPressed: onSpeak,
+                  icon: const Icon(Icons.mic),
+                  label: Text(l.voiceSet),
+                ),
               if (item.doneCount == 0)
                 TextButton(
                     onPressed: onRemove,
@@ -381,10 +391,10 @@ class _ExercisePanel extends StatelessWidget {
 
 class _SetRow extends StatefulWidget {
   const _SetRow(
-      {required this.number, required this.set, required this.onToggle, required this.onChanged});
+      {required this.number, required this.set, this.onToggle, required this.onChanged});
   final int number;
   final ActiveSet set;
-  final VoidCallback onToggle;
+  final VoidCallback? onToggle;
   final void Function([VoidCallback?]) onChanged;
 
   @override
@@ -504,25 +514,27 @@ class _SetRowState extends State<_SetRow> {
                   style: numberStyle(18, color: s.rpe == null ? c.muted : c.ink)),
             ),
           ),
-          const SizedBox(width: 6),
-          Semantics(
-            checked: s.done,
-            label: '${l.done}, ${l.setNr} ${widget.number}',
-            child: Material(
-              color: s.done ? c.ink : c.surface,
-              shape: RoundedRectangleBorder(
+          if (widget.onToggle != null) ...[
+            const SizedBox(width: 6),
+            Semantics(
+              checked: s.done,
+              label: '${l.done}, ${l.setNr} ${widget.number}',
+              child: Material(
+                color: s.done ? c.ink : c.surface,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                    side: BorderSide(color: s.done ? c.ink : c.muted, width: 1.5)),
+                child: InkWell(
                   borderRadius: BorderRadius.circular(8),
-                  side: BorderSide(color: s.done ? c.ink : c.muted, width: 1.5)),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(8),
-                onTap: widget.onToggle,
-                child: SizedBox(
-                    width: 50,
-                    height: 48,
-                    child: s.done ? Icon(Icons.check, color: c.surface) : null),
+                  onTap: widget.onToggle,
+                  child: SizedBox(
+                      width: 50,
+                      height: 48,
+                      child: s.done ? Icon(Icons.check, color: c.surface) : null),
+                ),
               ),
             ),
-          ),
+          ],
         ]),
       ),
     );

@@ -869,7 +869,7 @@
   "adSample": "Reklāmas vietas paraugs",
   "adRemove": "Noņemt reklāmas",
   "premiumPerMonth": "mēnesī",
-  "premiumTeaser": "Vairāk ēdiena foto un bez reklāmām",
+  "premiumTeaser": "Treniņu analīze, vairāk ēdiena foto un bez reklāmām",
   "premiumUntil": "Premium līdz {date}",
   "@premiumUntil": {
     "placeholders": {
@@ -879,9 +879,8 @@
     }
   },
   "planFree": "Bezmaksas",
-  "planPhotos": "ēdiena foto dienā ar MI",
-  "planTexts": "Teikumi par ēdienu ar MI, bez dienas limita",
-  "planNoAds": "Bez reklāmām",
+  "planPhotos": "Ēdiena foto dienā ar MI",
+  "planTexts": "Teikumi par ēdienu ar MI",
   "planSearch": "Meklēšana, svītrkodi un dienasgrāmata",
   "planTraining": "Treniņi, gatavās un savas programmas, balss",
   "premiumDemo": "Demonstrācija: maksājuma nav, karte nav vajadzīga. Ieslēdzas uz vienu mēnesi un pati nepagarinās.",
@@ -890,8 +889,7 @@
   "premiumEnded": "Premium ir izslēgts.",
   "privacyPremiumTitle": "Premium un reklāmas",
   "privacyPremium": "Bezmaksas versijā redzami reklāmas vietu paraugi. Lietotnē nav reklāmu tīklu, un tiem dati netiek sūtīti. Premium pašlaik ir demonstrācija: maksājumu datus neprasām un glabājam tikai plāna sākumu un beigas.",
-  "planAds": "Sarakstu beigās ir reklāmas",
-  "planBoth": "Abos plānos",
+  "planAds": "Reklāmas",
   "subManage": "Pārvaldīt abonementu",
   "subPlan": "Tavs plāns",
   "subSince": "Sākts",
@@ -911,5 +909,37 @@
   "ownProgramsFull": "Var saglabāt līdz 30 savām programmām.",
   "readyPrograms": "Gatavās programmas",
   "discard": "Atmest",
-  "discardChanges": "Vai aizvērt, nesaglabājot izmaiņas?"
+  "discardChanges": "Vai aizvērt, nesaglabājot izmaiņas?",
+  "removeSetShort": "Noņemt",
+  "showRpe": "Rādīt RPE (piepūli)",
+  "anaTitle": "Treniņu analīze",
+  "anaTeaser": "Redzi, kuras muskuļu grupas atpaliek un kuros vingrinājumos kļūsti stiprāks.",
+  "anaSample": "Paraugs",
+  "anaMuscles": "Piegājieni nedēļā",
+  "anaMusclesHint": "Vidēji pēdējās 4 nedēļās. Svītriņa rāda 4 nedēļas pirms tam.",
+  "anaLeast": "Vismazāk trenēts: {muscle}",
+  "@anaLeast": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
+  "anaGains": "Spēka izmaiņas 90 dienās",
+  "anaGainsHint": "Aprēķinātais maksimālais svars (1RM) pirmajā un pēdējā treniņu dienā.",
+  "anaRecords": "Labākie piegājieni",
+  "anaNone": "Analīze parādīsies pēc pirmajiem pierakstītajiem treniņiem.",
+  "premiumPerDay": "Apmēram {price} dienā",
+  "@premiumPerDay": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planAdsYes": "Ir",
+  "planAdsNo": "Nav",
+  "planIncluded": "Iekļauts",
+  "planNotIncluded": "Nav iekļauts",
+  "planUnlimited": "Bez ierobežojuma"
 }

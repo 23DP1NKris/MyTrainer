@@ -170,7 +170,16 @@ class _LogWorkoutPageState extends State<LogWorkoutPage> {
         if (!popped && !_saving) _leave();
       },
       child: Scaffold(
-        appBar: AppBar(title: Text(l.logWorkout)),
+        appBar: AppBar(title: Text(l.logWorkout), actions: [
+          PopupMenuButton<void>(
+            itemBuilder: (_) => [
+              CheckedPopupMenuItem(
+                  checked: context.dataNow.showRpe,
+                  onTap: () => context.dataNow.setShowRpe(!context.dataNow.showRpe),
+                  child: Text(l.showRpe)),
+            ],
+          ),
+        ]),
         body: ListView(padding: pagePadding(context, top: 4, bottom: 24), children: [
           Panel(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

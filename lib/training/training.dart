@@ -375,6 +375,10 @@ extension Training on AppData {
 
   Rec? recommendation(String exerciseId) => row(T.recommendations, exerciseId);
 
+  /// RPE is optional: its column is there only for those who turn it on.
+  bool get showRpe => setting('show_rpe') == '1';
+  Future<void> setShowRpe(bool on) => setSetting('show_rpe', on ? '1' : null);
+
   int restSeconds(int fromProfile) => int.tryParse(setting('rest_seconds') ?? '') ?? fromProfile;
 
   // ------------------------------------------------------------- the workout

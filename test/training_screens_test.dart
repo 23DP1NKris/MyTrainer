@@ -79,6 +79,47 @@ void main() {
     });
   }
 
+  testWidgets('sets can be removed down to one, the done ones last', (tester) async {
+    final d = await trained();
+    final w = await d.startWorkout(d.program('p1'));
+    w.exercises.first.sets.last.done = true;
+    final done = w.exercises.first.sets.last.id;
+    final count = w.exercises.first.sets.length;
+    await d.saveActive(w);
+    await show(tester, 'sets_all', app(const WorkoutPage(), d), size: const Size(392, 1100));
+    List<String> left() => [for (final s in d.active!.exercises.first.sets) s.id];
+    for (var i = count; i > 1; i--) {
+      expect(left(), hasLength(i));
+      await tester.tap(find.text('Noņemt'));
+      await tester.pumpAndSettle();
+    }
+    expect(left(), [done]);
+    // Neither the button nor a swipe takes the last one.
+    await tester.tap(find.text('Noņemt'), warnIfMissed: false);
+    await tester.drag(find.byType(Dismissible), const Offset(-380, 0));
+    await tester.pumpAndSettle();
+    expect(left(), [done]);
+    await capture(tester, 'sets_one');
+    await tester.tap(find.text('Pievienot piegājienu'));
+    await tester.pumpAndSettle();
+    expect(left(), hasLength(2));
+  });
+
+  testWidgets('RPE is there only for those who turn it on', (tester) async {
+    final d = await trained();
+    await d.startWorkout(d.program('p1'));
+    await show(tester, 'rpe_off', app(const WorkoutPage(), d));
+    expect(find.text('RPE'), findsNothing);
+    for (final on in [true, false]) {
+      await tester.tap(find.byType(PopupMenuButton<int>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(CheckedPopupMenuItem<int>));
+      await tester.pumpAndSettle();
+      expect(find.text('RPE'), on ? findsOneWidget : findsNothing);
+      if (on) await capture(tester, 'rpe_on');
+    }
+  });
+
   testWidgets('an empty workout is not saved (KĻ-09)', (tester) async {
     final d = await trained();
     await d.startWorkout(null);

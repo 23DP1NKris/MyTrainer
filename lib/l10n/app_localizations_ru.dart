@@ -1684,7 +1684,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get premiumPerMonth => 'в месяц';
 
   @override
-  String get premiumTeaser => 'Больше фото еды и без рекламы';
+  String get premiumTeaser =>
+      'Анализ тренировок, больше фото еды и без рекламы';
 
   @override
   String premiumUntil(String date) {
@@ -1695,13 +1696,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planFree => 'Бесплатно';
 
   @override
-  String get planPhotos => 'фото еды в день с ИИ';
+  String get planPhotos => 'Фото еды в день с ИИ';
 
   @override
-  String get planTexts => 'Фразы о еде с ИИ, без дневного лимита';
-
-  @override
-  String get planNoAds => 'Без рекламы';
+  String get planTexts => 'Фразы о еде с ИИ';
 
   @override
   String get planSearch => 'Поиск, штрихкоды и дневник';
@@ -1730,10 +1728,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'В бесплатной версии показаны образцы мест для рекламы. Рекламных сетей в приложении нет, и данные им не отправляются. Premium сейчас демонстрационный: платёжных данных мы не запрашиваем и храним только начало и конец плана.';
 
   @override
-  String get planAds => 'Реклама в конце списков';
-
-  @override
-  String get planBoth => 'В обоих планах';
+  String get planAds => 'Реклама';
 
   @override
   String get subManage => 'Управление подпиской';
@@ -1796,4 +1791,65 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get discardChanges => 'Закрыть без сохранения изменений?';
+
+  @override
+  String get removeSetShort => 'Убрать';
+
+  @override
+  String get showRpe => 'Показывать RPE (усилие)';
+
+  @override
+  String get anaTitle => 'Анализ тренировок';
+
+  @override
+  String get anaTeaser =>
+      'Узнайте, какие группы мышц отстают и в каких упражнениях вы становитесь сильнее.';
+
+  @override
+  String get anaSample => 'Пример';
+
+  @override
+  String get anaMuscles => 'Подходы в неделю';
+
+  @override
+  String get anaMusclesHint =>
+      'В среднем за последние 4 недели. Отметка показывает 4 недели до этого.';
+
+  @override
+  String anaLeast(String muscle) {
+    return 'Меньше всего нагрузки: $muscle';
+  }
+
+  @override
+  String get anaGains => 'Изменение силы за 90 дней';
+
+  @override
+  String get anaGainsHint =>
+      'Расчётный максимальный вес (1ПМ) в первый и последний день тренировок.';
+
+  @override
+  String get anaRecords => 'Лучшие подходы';
+
+  @override
+  String get anaNone => 'Анализ появится после первых записанных тренировок.';
+
+  @override
+  String premiumPerDay(String price) {
+    return 'Примерно $price в день';
+  }
+
+  @override
+  String get planAdsYes => 'Есть';
+
+  @override
+  String get planAdsNo => 'Нет';
+
+  @override
+  String get planIncluded => 'Включено';
+
+  @override
+  String get planNotIncluded => 'Не включено';
+
+  @override
+  String get planUnlimited => 'Без ограничений';
 }

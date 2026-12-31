@@ -814,7 +814,7 @@
   "adSample": "Sample advertising space",
   "adRemove": "Remove ads",
   "premiumPerMonth": "a month",
-  "premiumTeaser": "More food photos and no ads",
+  "premiumTeaser": "Training analysis, more food photos and no ads",
   "premiumUntil": "Premium until {date}",
   "@premiumUntil": {
     "placeholders": {
@@ -824,9 +824,8 @@
     }
   },
   "planFree": "Free",
-  "planPhotos": "food photos a day with AI",
-  "planTexts": "Food sentences with AI, no daily limit",
-  "planNoAds": "No ads",
+  "planPhotos": "Food photos a day with AI",
+  "planTexts": "Food sentences with AI",
   "planSearch": "Search, barcodes and diary",
   "planTraining": "Workouts, ready-made and own programs, voice",
   "premiumDemo": "Demonstration: no payment, no card. Turns on for one month and doesn't renew.",
@@ -835,8 +834,7 @@
   "premiumEnded": "Premium is off.",
   "privacyPremiumTitle": "Premium and ads",
   "privacyPremium": "The free version shows samples of advertising space. The app has no advertising networks and sends them no data. Premium is a demonstration for now: we don't ask for payment details and store only when the plan started and ends.",
-  "planAds": "Ads at the end of lists",
-  "planBoth": "In both plans",
+  "planAds": "Ads",
   "subManage": "Manage subscription",
   "subPlan": "Your plan",
   "subSince": "Started",
@@ -856,5 +854,37 @@
   "ownProgramsFull": "You can keep up to 30 programs of your own.",
   "readyPrograms": "Ready-made programs",
   "discard": "Discard",
-  "discardChanges": "Close without saving the changes?"
+  "discardChanges": "Close without saving the changes?",
+  "removeSetShort": "Remove",
+  "showRpe": "Show RPE (effort)",
+  "anaTitle": "Training analysis",
+  "anaTeaser": "See which muscle groups lag behind and which lifts are getting stronger.",
+  "anaSample": "Example",
+  "anaMuscles": "Sets a week",
+  "anaMusclesHint": "Average of the last 4 weeks. The mark shows the 4 weeks before.",
+  "anaLeast": "Least trained: {muscle}",
+  "@anaLeast": {
+    "placeholders": {
+      "muscle": {
+        "type": "String"
+      }
+    }
+  },
+  "anaGains": "Strength change in 90 days",
+  "anaGainsHint": "Estimated one-rep max (1RM) on the first and the latest training day.",
+  "anaRecords": "Best sets",
+  "anaNone": "The analysis appears after your first logged workouts.",
+  "premiumPerDay": "About {price} a day",
+  "@premiumPerDay": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planAdsYes": "Yes",
+  "planAdsNo": "None",
+  "planIncluded": "Included",
+  "planNotIncluded": "Not included",
+  "planUnlimited": "Unlimited"
 }

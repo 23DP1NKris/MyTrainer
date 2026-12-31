@@ -142,13 +142,15 @@ void main() {
     await tester.pumpAndSettle();
     await capture(tester, 'premium_page');
     expect(find.text('9,99 €'), findsOneWidget);
-    // The page opens on Premium; the free plan shows the administrator's limit.
-    expect(find.text('30'), findsOneWidget);
-    await tester.tap(find.text('Bezmaksas'));
+    // Both plans side by side, with the administrator's limit for free ones.
+    await tester.drag(find.byType(ListView), const Offset(0, -900));
     await tester.pumpAndSettle();
+    await capture(tester, 'premium_page_table');
     expect(find.text('4'), findsOneWidget);
-    await capture(tester, 'premium_page_free');
+    expect(find.text('30'), findsOneWidget);
     await tester.tap(find.text('Izmēģināt Premium (demo)'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, 1500));
     await tester.pumpAndSettle();
     expect(find.textContaining('Derīgs līdz'), findsOneWidget);
     await capture(tester, 'premium_on');

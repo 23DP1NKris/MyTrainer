@@ -12,6 +12,7 @@ import '../premium/ad_slot.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
+import 'analysis_page.dart';
 import 'leaderboard.dart';
 import 'leaderboard_view.dart';
 import 'progress.dart';
@@ -207,6 +208,7 @@ class _ProgressPageState extends State<ProgressPage> {
           line(l.oneRepMax, maxes),
         ]),
       ),
+      const AnalysisCard(),
       SectionTitle(l.averagePerDay),
       Panel(
         child: food.loggedDays == 0

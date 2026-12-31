@@ -5,10 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mytrainer/data/app_data.dart';
 import 'package:mytrainer/data/tables.dart';
 import 'package:mytrainer/nutrition/nutrition.dart';
+import 'package:mytrainer/progress/analysis.dart';
+import 'package:mytrainer/progress/analysis_page.dart';
 import 'package:mytrainer/progress/leaderboard.dart';
 import 'package:mytrainer/progress/progress.dart';
 import 'package:mytrainer/progress/progress_page.dart';
 import 'package:mytrainer/progress/trend_chart.dart';
+import 'package:mytrainer/training/training.dart';
 
 import 'support/render.dart';
 import 'support/sample.dart';
@@ -168,5 +171,64 @@ void main() {
         size: const Size(392, 1100));
     expect(find.textContaining('interneta savienojums'), findsOneWidget);
     expect(find.textContaining('17.12.2026'), findsOneWidget);
+  });
+
+  test('the training analysis counts sets by muscle, gains and best sets', () async {
+    final d = await emptyData();
+    await addCatalog(d);
+    Future<void> workout(int daysAgo, Map<String, List<(double, int)>> sets) async {
+      final at = addDays(d.today, -daysAgo).add(const Duration(hours: 12));
+      await d.finishWorkout(
+          ActiveWorkout(id: d.newId(), startedAt: at, exercises: [
+            for (final e in sets.entries)
+              ActiveExercise(e.key, [
+                for (final (w, r) in e.value) ActiveSet(id: d.newId(), weight: w, reps: r, done: true)
+              ])
+          ]),
+          endedAt: at.add(const Duration(hours: 1)));
+    }
+
+    await workout(100, {'bench': [(200, 1)]});
+    await workout(40, {'bench': [(60, 10), (60, 10)], 'squat': [(100, 5)]});
+    // The first and the last day of the four weeks.
+    await workout(27, {'bench': [(62.5, 10)]});
+    await workout(28, {'squat': [(100, 5)]});
+    await workout(0, {'bench': [(70, 10), (65, 10), (60, 10)], 'pullup': [(0, 8)]});
+
+    final loads = {for (final m in d.muscleLoads()) m.muscle: (m.now, m.before)};
+    expect(loads[MuscleGroup.chest], (1.0, 0.5));
+    expect(loads[MuscleGroup.legs], (0.0, 0.5));
+    expect(loads[MuscleGroup.back], (0.25, 0.0));
+    expect(loads[MuscleGroup.core], (0.0, 0.0));
+    expect(loads.containsKey(MuscleGroup.fullBody), isFalse);
+
+    // 200 kg was more than 90 days ago; body weight has no 1RM.
+    final gains = d.gains();
+    expect([for (final g in gains) g.exercise], ['Spiešana guļus', 'Pietupieni']);
+    expect(gains.first.from, closeTo(80, 0.01));
+    expect(gains.first.to, closeTo(93.33, 0.01));
+    expect(gains.last.to - gains.last.from, 0);
+    final best = d.bestSets();
+    expect((best.first.exercise, best.first.set.weight, best.first.set.reps), ('Spiešana guļus', 200.0, 1));
+  });
+
+  for (final (name, lang, brightness, size, scale) in [
+    ('analysis_lv', 'lv', Brightness.light, const Size(392, 1500), 1.0),
+    ('analysis_ru_dark', 'ru', Brightness.dark, const Size(360, 760), 1.3),
+  ]) {
+    testWidgets('training analysis: $name', (tester) async {
+      final d = await progressData();
+      await show(tester, name,
+          app(const AnalysisPage(), d, lang: lang, brightness: brightness),
+          size: size, textScale: scale);
+      expect(tester.takeException(), isNull);
+      expect(find.byType(MuscleBars), findsOneWidget);
+    });
+  }
+
+  testWidgets('the analysis without workouts says what it needs', (tester) async {
+    await show(tester, 'analysis_none', app(const AnalysisPage(), await emptyData()));
+    expect(find.byType(MuscleBars), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }

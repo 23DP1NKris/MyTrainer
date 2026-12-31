@@ -3073,7 +3073,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumTeaser.
   ///
   /// In lv, this message translates to:
-  /// **'Vairāk ēdiena foto un bez reklāmām'**
+  /// **'Treniņu analīze, vairāk ēdiena foto un bez reklāmām'**
   String get premiumTeaser;
 
   /// No description provided for @premiumUntil.
@@ -3091,20 +3091,14 @@ abstract class AppLocalizations {
   /// No description provided for @planPhotos.
   ///
   /// In lv, this message translates to:
-  /// **'ēdiena foto dienā ar MI'**
+  /// **'Ēdiena foto dienā ar MI'**
   String get planPhotos;
 
   /// No description provided for @planTexts.
   ///
   /// In lv, this message translates to:
-  /// **'Teikumi par ēdienu ar MI, bez dienas limita'**
+  /// **'Teikumi par ēdienu ar MI'**
   String get planTexts;
-
-  /// No description provided for @planNoAds.
-  ///
-  /// In lv, this message translates to:
-  /// **'Bez reklāmām'**
-  String get planNoAds;
 
   /// No description provided for @planSearch.
   ///
@@ -3157,14 +3151,8 @@ abstract class AppLocalizations {
   /// No description provided for @planAds.
   ///
   /// In lv, this message translates to:
-  /// **'Sarakstu beigās ir reklāmas'**
+  /// **'Reklāmas'**
   String get planAds;
-
-  /// No description provided for @planBoth.
-  ///
-  /// In lv, this message translates to:
-  /// **'Abos plānos'**
-  String get planBoth;
 
   /// No description provided for @subManage.
   ///
@@ -3285,6 +3273,114 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Vai aizvērt, nesaglabājot izmaiņas?'**
   String get discardChanges;
+
+  /// No description provided for @removeSetShort.
+  ///
+  /// In lv, this message translates to:
+  /// **'Noņemt'**
+  String get removeSetShort;
+
+  /// No description provided for @showRpe.
+  ///
+  /// In lv, this message translates to:
+  /// **'Rādīt RPE (piepūli)'**
+  String get showRpe;
+
+  /// No description provided for @anaTitle.
+  ///
+  /// In lv, this message translates to:
+  /// **'Treniņu analīze'**
+  String get anaTitle;
+
+  /// No description provided for @anaTeaser.
+  ///
+  /// In lv, this message translates to:
+  /// **'Redzi, kuras muskuļu grupas atpaliek un kuros vingrinājumos kļūsti stiprāks.'**
+  String get anaTeaser;
+
+  /// No description provided for @anaSample.
+  ///
+  /// In lv, this message translates to:
+  /// **'Paraugs'**
+  String get anaSample;
+
+  /// No description provided for @anaMuscles.
+  ///
+  /// In lv, this message translates to:
+  /// **'Piegājieni nedēļā'**
+  String get anaMuscles;
+
+  /// No description provided for @anaMusclesHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vidēji pēdējās 4 nedēļās. Svītriņa rāda 4 nedēļas pirms tam.'**
+  String get anaMusclesHint;
+
+  /// No description provided for @anaLeast.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vismazāk trenēts: {muscle}'**
+  String anaLeast(String muscle);
+
+  /// No description provided for @anaGains.
+  ///
+  /// In lv, this message translates to:
+  /// **'Spēka izmaiņas 90 dienās'**
+  String get anaGains;
+
+  /// No description provided for @anaGainsHint.
+  ///
+  /// In lv, this message translates to:
+  /// **'Aprēķinātais maksimālais svars (1RM) pirmajā un pēdējā treniņu dienā.'**
+  String get anaGainsHint;
+
+  /// No description provided for @anaRecords.
+  ///
+  /// In lv, this message translates to:
+  /// **'Labākie piegājieni'**
+  String get anaRecords;
+
+  /// No description provided for @anaNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Analīze parādīsies pēc pirmajiem pierakstītajiem treniņiem.'**
+  String get anaNone;
+
+  /// No description provided for @premiumPerDay.
+  ///
+  /// In lv, this message translates to:
+  /// **'Apmēram {price} dienā'**
+  String premiumPerDay(String price);
+
+  /// No description provided for @planAdsYes.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ir'**
+  String get planAdsYes;
+
+  /// No description provided for @planAdsNo.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nav'**
+  String get planAdsNo;
+
+  /// No description provided for @planIncluded.
+  ///
+  /// In lv, this message translates to:
+  /// **'Iekļauts'**
+  String get planIncluded;
+
+  /// No description provided for @planNotIncluded.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nav iekļauts'**
+  String get planNotIncluded;
+
+  /// No description provided for @planUnlimited.
+  ///
+  /// In lv, this message translates to:
+  /// **'Bez ierobežojuma'**
+  String get planUnlimited;
 }
 
 class _AppLocalizationsDelegate

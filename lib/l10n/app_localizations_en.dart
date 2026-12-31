@@ -1673,7 +1673,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumPerMonth => 'a month';
 
   @override
-  String get premiumTeaser => 'More food photos and no ads';
+  String get premiumTeaser => 'Training analysis, more food photos and no ads';
 
   @override
   String premiumUntil(String date) {
@@ -1684,13 +1684,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planFree => 'Free';
 
   @override
-  String get planPhotos => 'food photos a day with AI';
+  String get planPhotos => 'Food photos a day with AI';
 
   @override
-  String get planTexts => 'Food sentences with AI, no daily limit';
-
-  @override
-  String get planNoAds => 'No ads';
+  String get planTexts => 'Food sentences with AI';
 
   @override
   String get planSearch => 'Search, barcodes and diary';
@@ -1719,10 +1716,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The free version shows samples of advertising space. The app has no advertising networks and sends them no data. Premium is a demonstration for now: we don\'t ask for payment details and store only when the plan started and ends.';
 
   @override
-  String get planAds => 'Ads at the end of lists';
-
-  @override
-  String get planBoth => 'In both plans';
+  String get planAds => 'Ads';
 
   @override
   String get subManage => 'Manage subscription';
@@ -1785,4 +1779,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discardChanges => 'Close without saving the changes?';
+
+  @override
+  String get removeSetShort => 'Remove';
+
+  @override
+  String get showRpe => 'Show RPE (effort)';
+
+  @override
+  String get anaTitle => 'Training analysis';
+
+  @override
+  String get anaTeaser =>
+      'See which muscle groups lag behind and which lifts are getting stronger.';
+
+  @override
+  String get anaSample => 'Example';
+
+  @override
+  String get anaMuscles => 'Sets a week';
+
+  @override
+  String get anaMusclesHint =>
+      'Average of the last 4 weeks. The mark shows the 4 weeks before.';
+
+  @override
+  String anaLeast(String muscle) {
+    return 'Least trained: $muscle';
+  }
+
+  @override
+  String get anaGains => 'Strength change in 90 days';
+
+  @override
+  String get anaGainsHint =>
+      'Estimated one-rep max (1RM) on the first and the latest training day.';
+
+  @override
+  String get anaRecords => 'Best sets';
+
+  @override
+  String get anaNone =>
+      'The analysis appears after your first logged workouts.';
+
+  @override
+  String premiumPerDay(String price) {
+    return 'About $price a day';
+  }
+
+  @override
+  String get planAdsYes => 'Yes';
+
+  @override
+  String get planAdsNo => 'None';
+
+  @override
+  String get planIncluded => 'Included';
+
+  @override
+  String get planNotIncluded => 'Not included';
+
+  @override
+  String get planUnlimited => 'Unlimited';
 }

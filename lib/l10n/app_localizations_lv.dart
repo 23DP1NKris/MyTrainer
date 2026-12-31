@@ -1674,7 +1674,8 @@ class AppLocalizationsLv extends AppLocalizations {
   String get premiumPerMonth => 'mēnesī';
 
   @override
-  String get premiumTeaser => 'Vairāk ēdiena foto un bez reklāmām';
+  String get premiumTeaser =>
+      'Treniņu analīze, vairāk ēdiena foto un bez reklāmām';
 
   @override
   String premiumUntil(String date) {
@@ -1685,13 +1686,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get planFree => 'Bezmaksas';
 
   @override
-  String get planPhotos => 'ēdiena foto dienā ar MI';
+  String get planPhotos => 'Ēdiena foto dienā ar MI';
 
   @override
-  String get planTexts => 'Teikumi par ēdienu ar MI, bez dienas limita';
-
-  @override
-  String get planNoAds => 'Bez reklāmām';
+  String get planTexts => 'Teikumi par ēdienu ar MI';
 
   @override
   String get planSearch => 'Meklēšana, svītrkodi un dienasgrāmata';
@@ -1720,10 +1718,7 @@ class AppLocalizationsLv extends AppLocalizations {
       'Bezmaksas versijā redzami reklāmas vietu paraugi. Lietotnē nav reklāmu tīklu, un tiem dati netiek sūtīti. Premium pašlaik ir demonstrācija: maksājumu datus neprasām un glabājam tikai plāna sākumu un beigas.';
 
   @override
-  String get planAds => 'Sarakstu beigās ir reklāmas';
-
-  @override
-  String get planBoth => 'Abos plānos';
+  String get planAds => 'Reklāmas';
 
   @override
   String get subManage => 'Pārvaldīt abonementu';
@@ -1786,4 +1781,66 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get discardChanges => 'Vai aizvērt, nesaglabājot izmaiņas?';
+
+  @override
+  String get removeSetShort => 'Noņemt';
+
+  @override
+  String get showRpe => 'Rādīt RPE (piepūli)';
+
+  @override
+  String get anaTitle => 'Treniņu analīze';
+
+  @override
+  String get anaTeaser =>
+      'Redzi, kuras muskuļu grupas atpaliek un kuros vingrinājumos kļūsti stiprāks.';
+
+  @override
+  String get anaSample => 'Paraugs';
+
+  @override
+  String get anaMuscles => 'Piegājieni nedēļā';
+
+  @override
+  String get anaMusclesHint =>
+      'Vidēji pēdējās 4 nedēļās. Svītriņa rāda 4 nedēļas pirms tam.';
+
+  @override
+  String anaLeast(String muscle) {
+    return 'Vismazāk trenēts: $muscle';
+  }
+
+  @override
+  String get anaGains => 'Spēka izmaiņas 90 dienās';
+
+  @override
+  String get anaGainsHint =>
+      'Aprēķinātais maksimālais svars (1RM) pirmajā un pēdējā treniņu dienā.';
+
+  @override
+  String get anaRecords => 'Labākie piegājieni';
+
+  @override
+  String get anaNone =>
+      'Analīze parādīsies pēc pirmajiem pierakstītajiem treniņiem.';
+
+  @override
+  String premiumPerDay(String price) {
+    return 'Apmēram $price dienā';
+  }
+
+  @override
+  String get planAdsYes => 'Ir';
+
+  @override
+  String get planAdsNo => 'Nav';
+
+  @override
+  String get planIncluded => 'Iekļauts';
+
+  @override
+  String get planNotIncluded => 'Nav iekļauts';
+
+  @override
+  String get planUnlimited => 'Bez ierobežojuma';
 }

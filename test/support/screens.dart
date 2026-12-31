@@ -22,6 +22,7 @@ import 'package:mytrainer/nutrition/scan_page.dart';
 import 'package:mytrainer/nutrition/voice_food_page.dart';
 import 'package:mytrainer/premium/premium_page.dart';
 import 'package:mytrainer/premium/subscription_page.dart';
+import 'package:mytrainer/progress/analysis_page.dart';
 import 'package:mytrainer/profile/change_password_page.dart';
 import 'package:mytrainer/profile/goals_page.dart';
 import 'package:mytrainer/profile/notifications_page.dart';
@@ -137,6 +138,7 @@ final screens = <String, Widget Function(AppData)>{
   'program': (_) => const ProgramPage(programId: 'p1'),
   'programs': (_) => const ProgramsPage(),
   'log_workout': (_) => const LogWorkoutPage(),
+  'analysis': (_) => const AnalysisPage(),
   'premium': (_) => const PremiumPage(),
   'subscription': (_) => const SubscriptionPage(),
   'own_program': (_) => const OwnProgramPage(),

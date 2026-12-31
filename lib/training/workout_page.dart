@@ -200,10 +200,15 @@ class _WorkoutPageState extends State<WorkoutPage> {
         actions: [
           Elapsed(since: w.startedAt, style: numberStyle(20, color: context.colors.ink)),
           PopupMenuButton<int>(
-            onSelected: (v) => v == 0 ? _changeRest() : _discard(),
+            onSelected: (v) => switch (v) {
+              0 => _changeRest(),
+              1 => _data.setShowRpe(!_data.showRpe),
+              _ => _discard(),
+            },
             itemBuilder: (_) => [
               PopupMenuItem(value: 0, child: Text(l.restDuration)),
-              PopupMenuItem(value: 1, child: Text(l.discardWorkout)),
+              CheckedPopupMenuItem(value: 1, checked: _data.showRpe, child: Text(l.showRpe)),
+              PopupMenuItem(value: 2, child: Text(l.discardWorkout)),
             ],
           ),
         ],
@@ -280,6 +285,13 @@ class ExercisePanel extends StatelessWidget {
   final VoidCallback onRemove;
   final String Function() newId;
 
+  /// The last set that isn't done yet, or the last one. An exercise keeps at
+  /// least one set; the whole exercise is removed with its own button.
+  void _removeSet() => onChanged(() {
+        if (item.sets.length < 2) return;
+        item.sets.remove(item.sets.lastWhere((s) => !s.done, orElse: () => item.sets.last));
+      });
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -287,6 +299,7 @@ class ExercisePanel extends StatelessWidget {
     final data = context.data;
     final x = data.exercise(item.exerciseId);
     final rec = data.recommendation(item.exerciseId);
+    final showRpe = data.showRpe;
     final head = context.text.labelSmall!.copyWith(color: c.muted);
     return Panel(
       padding: EdgeInsets.zero,
@@ -335,14 +348,17 @@ class ExercisePanel extends StatelessWidget {
               Expanded(
                   flex: 5, child: Text(l.weightKg, style: head, textAlign: TextAlign.center)),
               Expanded(flex: 4, child: Text(l.reps, style: head, textAlign: TextAlign.center)),
-              SizedBox(width: 52, child: Text(l.rpe, style: head, textAlign: TextAlign.center)),
+              if (showRpe)
+                SizedBox(width: 52, child: Text(l.rpe, style: head, textAlign: TextAlign.center)),
               if (onToggle != null) const SizedBox(width: 56),
             ]),
           ),
           for (final (i, s) in item.sets.indexed)
             Dismissible(
               key: ValueKey(s.id),
-              direction: DismissDirection.endToStart,
+              direction: item.sets.length > 1
+                  ? DismissDirection.endToStart
+                  : DismissDirection.none,
               background: Container(
                 color: c.error,
                 alignment: Alignment.centerRight,
@@ -353,6 +369,7 @@ class ExercisePanel extends StatelessWidget {
               child: _SetRow(
                   number: i + 1,
                   set: s,
+                  showRpe: showRpe,
                   onToggle: onToggle == null ? null : () => onToggle!(s),
                   onChanged: onChanged),
             ),
@@ -369,6 +386,11 @@ class ExercisePanel extends StatelessWidget {
                 }),
                 icon: const Icon(Icons.add),
                 label: Text(l.addSet),
+              ),
+              TextButton.icon(
+                onPressed: item.sets.length > 1 ? _removeSet : null,
+                icon: const Icon(Icons.remove),
+                label: Text(l.removeSetShort, semanticsLabel: l.removeSet),
               ),
               if (onSpeak != null)
                 TextButton.icon(
@@ -391,9 +413,14 @@ class ExercisePanel extends StatelessWidget {
 
 class _SetRow extends StatefulWidget {
   const _SetRow(
-      {required this.number, required this.set, this.onToggle, required this.onChanged});
+      {required this.number,
+      required this.set,
+      required this.showRpe,
+      this.onToggle,
+      required this.onChanged});
   final int number;
   final ActiveSet set;
+  final bool showRpe;
   final VoidCallback? onToggle;
   final void Function([VoidCallback?]) onChanged;
 
@@ -503,6 +530,7 @@ class _SetRowState extends State<_SetRow> {
               });
             }),
           ),
+          if (widget.showRpe)
           SizedBox(
             width: 52,
             height: 48,

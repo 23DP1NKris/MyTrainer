@@ -1,11 +1,10 @@
 // The Premium plan. There is no real payment yet: the page says that it is a
 // demonstration, and the server turns the plan on for a month.
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 
 import '../common/app_scope.dart';
 import '../common/messages.dart';
+import '../progress/analysis_page.dart';
 import '../theme/app_theme.dart';
 import '../theme/barbell.dart';
 import '../theme/layout.dart';
@@ -55,7 +54,6 @@ class PremiumPage extends StatefulWidget {
 
 class _PremiumPageState extends State<PremiumPage> {
   PlanLimits _limits = const PlanLimits();
-  bool _showPremium = true;
   bool _busy = false;
 
   @override
@@ -79,7 +77,6 @@ class _PremiumPageState extends State<PremiumPage> {
     try {
       await context.profileNow.setDemoPremium(true);
       if (!mounted) return;
-      setState(() => _showPremium = true);
       showSnack(context, l.premiumStarted);
     } catch (e) {
       if (mounted) showSnack(context, serverError(l, e));
@@ -104,31 +101,13 @@ class _PremiumPageState extends State<PremiumPage> {
                 Padding(
                   padding: pagePadding(context, top: 16).copyWith(bottom: 20),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    SegmentedButton<bool>(
-                      showSelectedIcon: false,
-                      segments: [
-                        ButtonSegment(value: false, label: Text(l.planFree)),
-                        const ButtonSegment(value: true, label: Text('Premium')),
-                      ],
-                      selected: {_showPremium},
-                      onSelectionChanged: (s) => setState(() => _showPremium = s.first),
-                    ),
-                    const SizedBox(height: 12),
-                    _PlanPanel(limits: _limits, premium: _showPremium),
-                    SectionTitle(l.planBoth),
-                    for (final (icon, text) in [
-                      (Icons.mic, l.planTexts),
-                      (Icons.qr_code_scanner, l.planSearch),
-                      (Icons.fitness_center, l.planTraining),
-                    ])
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(4, 0, 4, 14),
-                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Icon(icon, size: 22, color: c.muted),
-                          const SizedBox(width: 14),
-                          Expanded(child: Text(text, style: context.text.bodyLarge)),
-                        ]),
-                      ),
+                    Text(l.anaTitle, style: context.text.headlineSmall),
+                    const SizedBox(height: 4),
+                    Text(l.anaTeaser, style: context.text.bodyLarge),
+                    const SizedBox(height: 14),
+                    const AnalysisExample(),
+                    const SizedBox(height: 24),
+                    _PlanTable(limits: _limits),
                   ]),
                 ),
               ]),
@@ -222,6 +201,11 @@ class _Hero extends StatelessWidget {
                     ],
                   ),
                 ),
+              if (until == null)
+                Text(
+                    l.premiumPerDay('${fmt(context, premiumPrice / 30, decimals: 2, fixed: true)} €'),
+                    style: context.text.bodyMedium
+                        ?.copyWith(color: c.onRubber.withValues(alpha: 0.75))),
             ]),
           ),
         ]),
@@ -230,49 +214,74 @@ class _Hero extends StatelessWidget {
   }
 }
 
-/// What changes between the plans; the pointer moves when the plan is switched.
-class _PlanPanel extends StatelessWidget {
-  const _PlanPanel({required this.limits, required this.premium});
+/// Everything in both plans, side by side.
+class _PlanTable extends StatelessWidget {
+  const _PlanTable({required this.limits});
   final PlanLimits limits;
-  final bool premium;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final c = context.colors;
-    final n = premium ? limits.premiumPhotos : limits.photos;
-    final most = math.max(limits.premiumPhotos, limits.photos);
-    final major = most <= 10 ? 5.0 : (most / 30).ceil() * 10.0;
+    Widget number(int n) => Text('$n', style: numberStyle(26, color: c.ink));
+    Widget word(String s) =>
+        Text(s, textAlign: TextAlign.center, style: context.text.titleSmall);
+    final yes = Icon(Icons.check_circle, color: c.fat, semanticLabel: l.planIncluded);
+    final no = Icon(Icons.remove, color: c.muted, semanticLabel: l.planNotIncluded);
+    final endless = Icon(Icons.all_inclusive, color: c.ink, semanticLabel: l.planUnlimited);
+    final head = context.text.titleSmall!;
+    TableRow row(String label, Widget free, Widget premium) => TableRow(
+          children: [
+            Container(
+              decoration: BoxDecoration(border: Border(top: BorderSide(color: c.line))),
+              padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+              child: Text(label, style: context.text.bodyMedium),
+            ),
+            for (final (w, mine) in [(free, false), (premium, true)])
+              TableCell(
+                verticalAlignment: TableCellVerticalAlignment.fill,
+                child: Container(
+                    decoration: BoxDecoration(
+                        color: mine ? c.sunken : null,
+                        border: Border(top: BorderSide(color: c.line))),
+                    alignment: Alignment.center,
+                    child: w),
+              ),
+          ],
+        );
     return Panel(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        MergeSemantics(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text('$n', style: numberStyle(56, color: c.ink)),
-              const SizedBox(width: 10),
-              Expanded(child: Text(l.planPhotos, style: context.text.titleMedium)),
-            ],
-          ),
-        ),
-        const SizedBox(height: 10),
-        ExcludeSemantics(
-          child: BeamScale(
-              value: n.toDouble(),
-              max: (most / major).ceil() * major,
-              minorStep: major / 5,
-              majorStep: major),
-        ),
-        const Divider(height: 25),
-        Row(children: [
-          Icon(premium ? Icons.check_circle : Icons.campaign_outlined,
-              color: premium ? c.fat : c.muted),
-          const SizedBox(width: 12),
-          Expanded(
-              child: Text(premium ? l.planNoAds : l.planAds, style: context.text.bodyLarge)),
-        ]),
-      ]),
+      padding: EdgeInsets.zero,
+      child: Table(
+        columnWidths: const {
+          0: FlexColumnWidth(5),
+          1: FlexColumnWidth(3),
+          2: FlexColumnWidth(3),
+        },
+        defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+        children: [
+          TableRow(children: [
+            const SizedBox(height: 48),
+            for (final (t, mine) in [(l.planFree, false), ('Premium', true)])
+              TableCell(
+                verticalAlignment: TableCellVerticalAlignment.fill,
+                child: Container(
+                  color: mine ? c.plate : c.surface,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: FittedBox(
+                      child: Text(t,
+                          style: head.copyWith(color: mine ? Colors.white : c.ink))),
+                ),
+              ),
+          ]),
+          row(l.anaTitle, no, yes),
+          row(l.planPhotos, number(limits.photos), number(limits.premiumPhotos)),
+          row(l.planAds, word(l.planAdsYes), word(l.planAdsNo)),
+          row(l.planTexts, endless, endless),
+          row(l.planTraining, yes, yes),
+          row(l.planSearch, yes, yes),
+        ],
+      ),
     );
   }
 }

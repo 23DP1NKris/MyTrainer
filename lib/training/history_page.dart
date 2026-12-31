@@ -214,14 +214,16 @@ class _EditSetState extends State<_EditSet> {
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(labelText: l.reps, errorText: _repsError),
               ),
-              const SizedBox(height: 12),
-              OutlinedButton(
-                onPressed: () async {
-                  final v = await showRpePicker(context, _rpe);
-                  if (v != null && mounted) setState(() => _rpe = v == 0 ? null : v);
-                },
-                child: Text('${l.rpe}: ${_rpe ?? l.notSet}'),
-              ),
+              if (context.data.showRpe || widget.set['rpe'] != null) ...[
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: () async {
+                    final v = await showRpePicker(context, _rpe);
+                    if (v != null && mounted) setState(() => _rpe = v == 0 ? null : v);
+                  },
+                  child: Text('${l.rpe}: ${_rpe ?? l.notSet}'),
+                ),
+              ],
               const SizedBox(height: 12),
               FilledButton(onPressed: _save, child: Text(l.saveChanges)),
               TextButton(

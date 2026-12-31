@@ -32,7 +32,7 @@ serve(async (req, body) => {
     list = data;
   }
 
-  // Photos and sentences have their own daily limits, by the user's plan.
+  // Photos have a daily limit by the user's plan, sentences don't.
   const kind = sentence ? 'text' : 'photo';
 
   // Counted before the check, so that simultaneous requests can't pass the
@@ -40,12 +40,14 @@ serve(async (req, body) => {
   const { data: request, error } = await db.from('ai_requests')
     .insert({ user_id: user.id, status: 'failed', kind }).select('id').single();
   if (error) throw error;
-  const { data: quota, error: quotaError } = await client(user.token).rpc('ai_quota', { p_kind: kind }).single();
-  if (quotaError) throw quotaError;
-  const { daily_limit, used } = quota as { daily_limit: number; used: number };
-  if (used > daily_limit) {
-    await db.from('ai_requests').delete().eq('id', request.id);
-    return fail('limit', 429, { limit: daily_limit });
+  if (!sentence) {
+    const { data: quota, error: quotaError } = await client(user.token).rpc('ai_quota').single();
+    if (quotaError) throw quotaError;
+    const { daily_limit, used } = quota as { daily_limit: number; used: number };
+    if (used > daily_limit) {
+      await db.from('ai_requests').delete().eq('id', request.id);
+      return fail('limit', 429, { limit: daily_limit });
+    }
   }
 
   let answer: Response;

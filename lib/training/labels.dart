@@ -24,9 +24,19 @@ String difficultyLabel(AppLocalizations l, Difficulty d) => switch (d) {
       Difficulty.advanced => l.diffAdvanced,
     };
 
+/// Own names stay as they were written.
+String programName(BuildContext context, Program p) =>
+    p.own ? p.name : catalogText(context, p.name);
+
+/// "Beginner · 50 min", or "≈ 30 min" for an own program.
+String programFacts(BuildContext context, Program p) => switch (p.difficulty) {
+      final d? => '${difficultyLabel(context.l10n, d)} · ${context.l10n.minutesShort(p.minutes)}',
+      null => '≈ ${context.l10n.minutesShort(p.minutes)}',
+    };
+
 String workoutName(BuildContext context, AppData data, String? programId) =>
     switch (data.program(programId)) {
-      final p? => catalogText(context, p.name),
+      final p? => programName(context, p),
       null => context.l10n.freeWorkout,
     };
 

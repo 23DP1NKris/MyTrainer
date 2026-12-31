@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mytrainer/nutrition/nutrition.dart';
 import 'package:mytrainer/premium/ad_slot.dart';
 import 'package:mytrainer/premium/premium_page.dart';
+import 'package:mytrainer/premium/subscription_page.dart';
 import 'package:mytrainer/profile/profile.dart';
 import 'package:mytrainer/profile/profile_controller.dart';
 import 'package:mytrainer/profile/profile_repository.dart';
@@ -20,12 +21,15 @@ ProfileData _withPlan(DateTime? until) => ProfileData(
     email: sampleProfile.email,
     weightKg: 80,
     goals: sampleProfile.goals,
+    premiumSince: until == null ? null : DateTime(2026, 12, 31),
     premiumUntil: until);
 
 class _Plans extends ProfileRepository {
   DateTime? until;
   @override
   Future<PlanLimits> planLimits() async => const PlanLimits(photos: 4);
+  @override
+  Future<(int, int)> photosToday() async => (1, until == null ? 4 : 30);
   @override
   Future<void> setDemoPremium(bool on) async =>
       until = on ? DateTime.now().add(const Duration(days: 30)) : null;
@@ -128,13 +132,98 @@ void main() {
     await tester.tap(find.text('Noņemt reklāmas'));
     await tester.pumpAndSettle();
     await capture(tester, 'premium_page');
-    expect(find.text('4'), findsOneWidget); // the administrator's limit
+    expect(find.text('9,99 €'), findsOneWidget);
+    // The page opens on Premium; the free plan shows the administrator's limit.
+    expect(find.text('30'), findsOneWidget);
+    await tester.tap(find.text('Bezmaksas'));
+    await tester.pumpAndSettle();
+    expect(find.text('4'), findsOneWidget);
+    await capture(tester, 'premium_page_free');
     await tester.tap(find.text('Izmēģināt Premium (demo)'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Premium līdz'), findsOneWidget);
+    expect(find.textContaining('Derīgs līdz'), findsOneWidget);
     await capture(tester, 'premium_on');
+    await tester.tap(find.text('Pārvaldīt abonementu'));
+    await tester.pumpAndSettle();
+    await capture(tester, 'subscription');
+    expect(find.text('1 / 30'), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    expect(find.text('Reklāma'), findsNothing);
+
+    // Cancelling asks first and brings the free plan back.
+    await tester.pumpWidget(app(const SubscriptionPage(), d, controller: profile));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Atcelt abonementu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Atcelt abonementu').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Bezmaksas'), findsOneWidget);
+    expect(find.text('1 / 4'), findsOneWidget);
+    expect(profile.data!.premium, isFalse);
+  });
+
+  testWidgets('an own program is made, used, changed and deleted', (tester) async {
+    final d = await sampleData();
+    await addCatalog(d);
+    await show(tester, 'programs_own_none', app(const ProgramsPage(), d));
+    await tester.tap(find.text('Izveidot programmu'));
+    await tester.pumpAndSettle();
+    // Nothing is saved without a name and exercises.
+    await tester.tap(find.text('Saglabāt'));
+    await tester.pumpAndSettle();
+    expect(d.ownPrograms(), isEmpty);
+    await tester.enterText(find.byType(TextFormField).first, 'Pirmdienas spēks');
+    for (final e in ['Pietupieni', 'Spiešana guļus']) {
+      await tester.ensureVisible(find.text('Pievienot vingrinājumu'));
+      await tester.tap(find.text('Pievienot vingrinājumu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(e));
+      await tester.pumpAndSettle();
+    }
+    await tester.enterText(find.byType(TextFormField).at(1), '5');
+    await capture(tester, 'own_program_form');
+    await tester.ensureVisible(find.text('Saglabāt'));
+    await tester.tap(find.text('Saglabāt'));
+    await tester.pumpAndSettle();
+    await capture(tester, 'programs_own');
+    final p = d.ownPrograms().single;
+    expect([p.name, p.own, for (final e in p.exercises) '${e.exerciseId} ${e.sets} ${e.repsMin}-${e.repsMax}'],
+        ['Pirmdienas spēks', true, 'squat 5 8-12', 'bench 3 8-12']);
+
+    // A workout by it keeps the program, in the column for own ones.
+    final w = await d.startWorkout(p);
+    expect(w.exercises.first.sets, hasLength(5));
+    w.exercises.first.sets.first
+      ..weight = 60
+      ..reps = 8
+      ..done = true;
+    await d.finishWorkout(w);
+    final row = d.workoutHistory().first;
+    expect([row['program_id'], row['own_program_id']], [null, p.id]);
+    expect(d.program(programIdOf(row))!.name, 'Pirmdienas spēks');
+
+    await tester.tap(find.text('Pirmdienas spēks'));
+    await tester.pumpAndSettle();
+    await capture(tester, 'own_program');
+    await tester.tap(find.text('Labot'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Dzēst programmu'));
+    await tester.tap(find.text('Dzēst programmu'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dzēst'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProgramsPage), findsOneWidget);
+    expect(find.text('Pirmdienas spēks'), findsNothing);
+    expect(d.workoutHistory(), hasLength(1));
+  });
+
+  testWidgets('sample ads return when Premium ends', (tester) async {
+    final d = await sampleData();
+    final repo = _Plans()..until = DateTime.now().add(const Duration(days: 3));
+    final profile = ProfileController(repo)..data = _withPlan(repo.until);
+    await show(tester, 'ads_back',
+        app(const Scaffold(body: Column(children: [AdSlot()])), d, controller: profile));
     expect(find.text('Reklāma'), findsNothing);
     await profile.setDemoPremium(false);
     await tester.pumpAndSettle();

@@ -7,6 +7,7 @@ abstract final class T {
   static const water = 'water_entries';
   static const weight = 'weight_measurements';
   static const reminders = 'reminders';
+  static const ownPrograms = 'user_programs';
   static const workouts = 'workouts';
   static const sets = 'workout_sets';
   static const recommendations = 'exercise_recommendations';
@@ -20,7 +21,7 @@ abstract final class T {
 
   /// The user's own data, in the order it must reach the server
   /// (a workout before its sets).
-  static const synced = [goals, food, water, weight, reminders, workouts, sets, recommendations];
+  static const synced = [goals, food, water, weight, reminders, ownPrograms, workouts, sets, recommendations];
 
   static const catalog = [exercises, programs, programExercises];
 }

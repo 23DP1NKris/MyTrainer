@@ -1168,7 +1168,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyWhat =>
-      'Адрес эл. почты, имя пользователя, пол, дату рождения, рост, вес тела, уровень активности и цели, а также записи о питании, воде и тренировках, которые вы вводите сами.';
+      'Адрес эл. почты, имя пользователя, пол, дату рождения, рост, вес тела, уровень активности и цели, а также записи о питании, воде и тренировках и свои программы тренировок, которые вы вводите сами.';
 
   @override
   String get privacyWhyTitle => 'Зачем они нужны';
@@ -1684,7 +1684,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get premiumPerMonth => 'в месяц';
 
   @override
-  String get premiumTeaser => 'Больше распознавания еды и без рекламы';
+  String get premiumTeaser => 'Больше фото еды и без рекламы';
 
   @override
   String premiumUntil(String date) {
@@ -1695,10 +1695,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planFree => 'Бесплатно';
 
   @override
-  String get planPhotos => 'Фото еды с ИИ в день';
+  String get planPhotos => 'фото еды в день с ИИ';
 
   @override
-  String get planTexts => 'Сложные фразы о еде с ИИ в день';
+  String get planTexts => 'Фразы о еде с ИИ, без дневного лимита';
 
   @override
   String get planNoAds => 'Без рекламы';
@@ -1707,17 +1707,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get planSearch => 'Поиск, штрихкоды и дневник';
 
   @override
-  String get planTraining => 'Тренировки, программы и голос';
+  String get planTraining => 'Тренировки, готовые и свои программы, голос';
 
   @override
   String get premiumDemo =>
-      'Это демонстрация: оплаты нет, карта не нужна. Premium включается на один месяц и сам не продлевается.';
+      'Демонстрация: без оплаты и карты. Включается на один месяц и сама не продлевается.';
 
   @override
   String get premiumStart => 'Попробовать Premium (демо)';
-
-  @override
-  String get premiumEnd => 'Завершить демо Premium';
 
   @override
   String get premiumStarted => 'Premium включён.';
@@ -1730,5 +1727,73 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyPremium =>
-      'В бесплатной версии показаны образцы мест для рекламы. Рекламных сетей в приложении нет, и данные им не отправляются. Premium сейчас демонстрационный: платёжных данных мы не запрашиваем и храним только срок действия плана.';
+      'В бесплатной версии показаны образцы мест для рекламы. Рекламных сетей в приложении нет, и данные им не отправляются. Premium сейчас демонстрационный: платёжных данных мы не запрашиваем и храним только начало и конец плана.';
+
+  @override
+  String get planAds => 'Реклама в конце списков';
+
+  @override
+  String get planBoth => 'В обоих планах';
+
+  @override
+  String get subManage => 'Управление подпиской';
+
+  @override
+  String get subPlan => 'Ваш план';
+
+  @override
+  String get subSince => 'Начало';
+
+  @override
+  String get subUntil => 'Действует до';
+
+  @override
+  String get subRenewal => 'Продление';
+
+  @override
+  String get subRenewalOff => 'Не продлевается';
+
+  @override
+  String get subPayment => 'Оплата';
+
+  @override
+  String get subPaymentDemo => 'Демонстрация, без оплаты';
+
+  @override
+  String get subPhotosToday => 'Фото еды сегодня';
+
+  @override
+  String get subCompare => 'Сравнить планы';
+
+  @override
+  String get subSeePremium => 'Посмотреть Premium';
+
+  @override
+  String get subCancel => 'Отменить подписку';
+
+  @override
+  String get subCancelConfirm =>
+      'Отменить Premium? Это демонстрация, поэтому план закончится сразу.';
+
+  @override
+  String get ownPrograms => 'Мои программы';
+
+  @override
+  String get ownProgramsNone =>
+      'Составьте свою тренировку: выберите упражнения, подходы и повторения.';
+
+  @override
+  String get ownProgramAdd => 'Создать программу';
+
+  @override
+  String get ownProgramsFull => 'Можно хранить до 30 своих программ.';
+
+  @override
+  String get readyPrograms => 'Готовые программы';
+
+  @override
+  String get discard => 'Не сохранять';
+
+  @override
+  String get discardChanges => 'Закрыть без сохранения изменений?';
 }

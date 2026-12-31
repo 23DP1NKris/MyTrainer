@@ -56,7 +56,7 @@ class WorkoutList extends StatelessWidget {
                 child: Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(workoutName(context, data, w['program_id'] as String?),
+                      Text(workoutName(context, data, programIdOf(w)),
                           style: context.text.bodyLarge),
                       Text('${formatDate(startOf(w))} · ${l.setCount(sets.length)}',
                           style: context.text.bodySmall),
@@ -95,7 +95,7 @@ class WorkoutDetailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(formatDate(startOf(w)))),
       body: ListView(padding: pagePadding(context, top: 0, bottom: 24), children: [
-        Text(workoutName(context, data, w['program_id'] as String?),
+        Text(workoutName(context, data, programIdOf(w)),
             style: context.text.headlineSmall),
         Text(
             '${clock(duration)} · ${l.volumeKg(fmt(context, volumeOf(byExercise.values.expand((s) => s).map(SetResult.fromRow))))}',

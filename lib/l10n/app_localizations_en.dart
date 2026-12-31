@@ -1158,7 +1158,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyWhat =>
-      'Your email address, username, gender, birth date, height, body weight, activity level and goals, and the food, water and workout entries you add yourself.';
+      'Your email address, username, gender, birth date, height, body weight, activity level and goals, and the food, water and workout entries and workout programs you add yourself.';
 
   @override
   String get privacyWhyTitle => 'Why we need it';
@@ -1673,7 +1673,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get premiumPerMonth => 'a month';
 
   @override
-  String get premiumTeaser => 'More food recognition and no ads';
+  String get premiumTeaser => 'More food photos and no ads';
 
   @override
   String premiumUntil(String date) {
@@ -1684,10 +1684,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planFree => 'Free';
 
   @override
-  String get planPhotos => 'Food photos with AI a day';
+  String get planPhotos => 'food photos a day with AI';
 
   @override
-  String get planTexts => 'Harder food sentences with AI a day';
+  String get planTexts => 'Food sentences with AI, no daily limit';
 
   @override
   String get planNoAds => 'No ads';
@@ -1696,17 +1696,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planSearch => 'Search, barcodes and diary';
 
   @override
-  String get planTraining => 'Workouts, programs and voice';
+  String get planTraining => 'Workouts, ready-made and own programs, voice';
 
   @override
   String get premiumDemo =>
-      'This is a demonstration: there is no payment and no card is needed. Premium turns on for one month and doesn\'t renew.';
+      'Demonstration: no payment, no card. Turns on for one month and doesn\'t renew.';
 
   @override
   String get premiumStart => 'Try Premium (demo)';
-
-  @override
-  String get premiumEnd => 'End Premium demo';
 
   @override
   String get premiumStarted => 'Premium is on.';
@@ -1719,5 +1716,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPremium =>
-      'The free version shows samples of advertising space. The app has no advertising networks and sends them no data. Premium is a demonstration for now: we don\'t ask for payment details and store only when the plan ends.';
+      'The free version shows samples of advertising space. The app has no advertising networks and sends them no data. Premium is a demonstration for now: we don\'t ask for payment details and store only when the plan started and ends.';
+
+  @override
+  String get planAds => 'Ads at the end of lists';
+
+  @override
+  String get planBoth => 'In both plans';
+
+  @override
+  String get subManage => 'Manage subscription';
+
+  @override
+  String get subPlan => 'Your plan';
+
+  @override
+  String get subSince => 'Started';
+
+  @override
+  String get subUntil => 'Valid until';
+
+  @override
+  String get subRenewal => 'Renewal';
+
+  @override
+  String get subRenewalOff => 'Doesn\'t renew';
+
+  @override
+  String get subPayment => 'Payment';
+
+  @override
+  String get subPaymentDemo => 'Demonstration, no charge';
+
+  @override
+  String get subPhotosToday => 'Food photos today';
+
+  @override
+  String get subCompare => 'Compare plans';
+
+  @override
+  String get subSeePremium => 'See Premium';
+
+  @override
+  String get subCancel => 'Cancel subscription';
+
+  @override
+  String get subCancelConfirm =>
+      'Cancel Premium? As this is a demonstration, the plan ends at once.';
+
+  @override
+  String get ownPrograms => 'My programs';
+
+  @override
+  String get ownProgramsNone =>
+      'Build your own workout: choose exercises, sets and repetitions.';
+
+  @override
+  String get ownProgramAdd => 'Create a program';
+
+  @override
+  String get ownProgramsFull => 'You can keep up to 30 programs of your own.';
+
+  @override
+  String get readyPrograms => 'Ready-made programs';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get discardChanges => 'Close without saving the changes?';
 }

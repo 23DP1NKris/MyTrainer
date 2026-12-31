@@ -83,7 +83,7 @@ class TrainingPage extends StatelessWidget {
                 Icon(Icons.list_alt, color: c.ink),
                 const SizedBox(width: 12),
                 Expanded(child: Text(l.programs, style: context.text.titleMedium)),
-                Text('${data.programs().length}', style: numberStyle(20, color: c.muted)),
+                Text('${data.programs().length + data.ownPrograms().length}', style: numberStyle(20, color: c.muted)),
                 Icon(Icons.chevron_right, color: c.muted),
               ]),
             ),

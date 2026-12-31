@@ -1159,7 +1159,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get privacyWhat =>
-      'E-pasta adresi, lietotājvārdu, dzimumu, dzimšanas datumu, augumu, ķermeņa svaru, aktivitātes līmeni un mērķus, kā arī uztura, ūdens un treniņu ierakstus, ko pats ievadi.';
+      'E-pasta adresi, lietotājvārdu, dzimumu, dzimšanas datumu, augumu, ķermeņa svaru, aktivitātes līmeni un mērķus, kā arī uztura, ūdens un treniņu ierakstus un savas treniņu programmas, ko pats ievadi.';
 
   @override
   String get privacyWhyTitle => 'Kāpēc tie vajadzīgi';
@@ -1674,7 +1674,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get premiumPerMonth => 'mēnesī';
 
   @override
-  String get premiumTeaser => 'Vairāk ēdiena atpazīšanas un bez reklāmām';
+  String get premiumTeaser => 'Vairāk ēdiena foto un bez reklāmām';
 
   @override
   String premiumUntil(String date) {
@@ -1685,10 +1685,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get planFree => 'Bezmaksas';
 
   @override
-  String get planPhotos => 'Ēdiena foto ar MI dienā';
+  String get planPhotos => 'ēdiena foto dienā ar MI';
 
   @override
-  String get planTexts => 'Sarežģīti teikumi par ēdienu ar MI dienā';
+  String get planTexts => 'Teikumi par ēdienu ar MI, bez dienas limita';
 
   @override
   String get planNoAds => 'Bez reklāmām';
@@ -1697,17 +1697,14 @@ class AppLocalizationsLv extends AppLocalizations {
   String get planSearch => 'Meklēšana, svītrkodi un dienasgrāmata';
 
   @override
-  String get planTraining => 'Treniņi, programmas un balss';
+  String get planTraining => 'Treniņi, gatavās un savas programmas, balss';
 
   @override
   String get premiumDemo =>
-      'Šī ir demonstrācija: maksājuma nav, karte nav vajadzīga. Premium ieslēdzas uz vienu mēnesi un pats nepagarinās.';
+      'Demonstrācija: maksājuma nav, karte nav vajadzīga. Ieslēdzas uz vienu mēnesi un pati nepagarinās.';
 
   @override
   String get premiumStart => 'Izmēģināt Premium (demo)';
-
-  @override
-  String get premiumEnd => 'Beigt Premium demo';
 
   @override
   String get premiumStarted => 'Premium ir ieslēgts.';
@@ -1720,5 +1717,73 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get privacyPremium =>
-      'Bezmaksas versijā redzami reklāmas vietu paraugi. Lietotnē nav reklāmu tīklu, un tiem dati netiek sūtīti. Premium pašlaik ir demonstrācija: maksājumu datus neprasām un glabājam tikai plāna termiņu.';
+      'Bezmaksas versijā redzami reklāmas vietu paraugi. Lietotnē nav reklāmu tīklu, un tiem dati netiek sūtīti. Premium pašlaik ir demonstrācija: maksājumu datus neprasām un glabājam tikai plāna sākumu un beigas.';
+
+  @override
+  String get planAds => 'Sarakstu beigās ir reklāmas';
+
+  @override
+  String get planBoth => 'Abos plānos';
+
+  @override
+  String get subManage => 'Pārvaldīt abonementu';
+
+  @override
+  String get subPlan => 'Tavs plāns';
+
+  @override
+  String get subSince => 'Sākts';
+
+  @override
+  String get subUntil => 'Derīgs līdz';
+
+  @override
+  String get subRenewal => 'Pagarināšana';
+
+  @override
+  String get subRenewalOff => 'Nepagarinās';
+
+  @override
+  String get subPayment => 'Maksājums';
+
+  @override
+  String get subPaymentDemo => 'Demonstrācija, bez maksas';
+
+  @override
+  String get subPhotosToday => 'Ēdiena foto šodien';
+
+  @override
+  String get subCompare => 'Salīdzināt plānus';
+
+  @override
+  String get subSeePremium => 'Apskatīt Premium';
+
+  @override
+  String get subCancel => 'Atcelt abonementu';
+
+  @override
+  String get subCancelConfirm =>
+      'Vai atcelt Premium? Tā kā šī ir demonstrācija, plāns beigsies uzreiz.';
+
+  @override
+  String get ownPrograms => 'Manas programmas';
+
+  @override
+  String get ownProgramsNone =>
+      'Saliec savu treniņu: izvēlies vingrinājumus, piegājienus un atkārtojumus.';
+
+  @override
+  String get ownProgramAdd => 'Izveidot programmu';
+
+  @override
+  String get ownProgramsFull => 'Var saglabāt līdz 30 savām programmām.';
+
+  @override
+  String get readyPrograms => 'Gatavās programmas';
+
+  @override
+  String get discard => 'Atmest';
+
+  @override
+  String get discardChanges => 'Vai aizvērt, nesaglabājot izmaiņas?';
 }

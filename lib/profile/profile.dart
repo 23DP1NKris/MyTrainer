@@ -179,6 +179,7 @@ class ProfileData {
     required this.email,
     this.weightKg,
     this.goals,
+    this.premiumSince,
     this.premiumUntil,
   });
 
@@ -187,7 +188,8 @@ class ProfileData {
   final double? weightKg;
   final NutritionGoals? goals;
 
-  /// The end of the Premium plan; null when there never was one.
+  /// The start and the end of the Premium plan; null when there never was one.
+  final DateTime? premiumSince;
   final DateTime? premiumUntil;
   bool get premium => premiumUntil?.isAfter(DateTime.now()) ?? false;
 

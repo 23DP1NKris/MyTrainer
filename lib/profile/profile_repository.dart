@@ -122,7 +122,7 @@ class ProfileRepository {
           .order('created_at', ascending: false)
           .limit(1)
           .maybeSingle(),
-      _db.from('subscriptions').select('until').maybeSingle(),
+      _db.from('subscriptions').select('started_at, until').maybeSingle(),
     ]);
     final profileRow = results[0]!;
     final weightRow = results[1];
@@ -131,6 +131,7 @@ class ProfileRepository {
       'profile': profileRow,
       'weight': weightRow,
       'goals': goalsRow,
+      'premium_since': results[3]?['started_at'],
       'premium_until': results[3]?['until'],
       'email': user.email ?? '',
     };
@@ -155,7 +156,8 @@ class ProfileRepository {
       email: s['email'] as String,
       weightKg: (weightRow?['weight_kg'] as num?)?.toDouble(),
       goals: goalsRow == null ? null : NutritionGoals.fromRow(goalsRow),
-      premiumUntil: s['premium_until'] == null ? null : DateTime.parse(s['premium_until'] as String),
+      premiumSince: DateTime.tryParse('${s['premium_since']}'),
+      premiumUntil: DateTime.tryParse('${s['premium_until']}'),
     );
   }
 
@@ -170,9 +172,14 @@ class ProfileRepository {
     return PlanLimits(
       photos: v['ai_daily_limit'] ?? usual.photos,
       premiumPhotos: v['ai_daily_limit_premium'] ?? usual.premiumPhotos,
-      texts: v['ai_text_limit'] ?? usual.texts,
-      premiumTexts: v['ai_text_limit_premium'] ?? usual.premiumTexts,
     );
+  }
+
+  /// Food photos used today and the day's limit.
+  Future<(int, int)> photosToday() async {
+    final r = await _db.rpc<List<dynamic>>('ai_quota');
+    final q = r.first as Map<String, dynamic>;
+    return ((q['used'] as num).toInt(), (q['daily_limit'] as num).toInt());
   }
 
   Future<void> setRestSeconds(int seconds) =>

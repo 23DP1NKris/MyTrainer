@@ -13,9 +13,8 @@ import '../profile/validators.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
-import '../training/catalog_names.dart';
-import '../training/exercise_picker.dart';
 import '../training/labels.dart';
+import '../training/program_lines.dart';
 import '../training/training.dart';
 import 'admin_repository.dart';
 
@@ -174,21 +173,6 @@ class _ExerciseFormPageState extends State<ExerciseFormPage> with _CatalogSaving
   }
 }
 
-class _Line {
-  _Line(this.exerciseId, int sets, int from, int to)
-      : sets = TextEditingController(text: '$sets'),
-        from = TextEditingController(text: '$from'),
-        to = TextEditingController(text: '$to');
-  final String exerciseId;
-  final TextEditingController sets, from, to;
-
-  void dispose() {
-    sets.dispose();
-    from.dispose();
-    to.dispose();
-  }
-}
-
 class ProgramFormPage extends StatefulWidget {
   const ProgramFormPage({super.key, required this.repository, this.program});
   final AdminRepository repository;
@@ -204,10 +188,7 @@ class _ProgramFormPageState extends State<ProgramFormPage> with _CatalogSaving {
   late final _description = TextEditingController(text: widget.program?.description);
   late final _minutes = TextEditingController(text: widget.program?.minutes.toString());
   late Difficulty? _difficulty = widget.program?.difficulty;
-  late final List<_Line> _lines = [
-    for (final e in widget.program?.exercises ?? const <PlannedExercise>[])
-      _Line(e.exerciseId, e.sets, e.repsMin, e.repsMax)
-  ];
+  late final _lines = linesOf(widget.program);
   String? _linesError;
 
   @override
@@ -221,26 +202,10 @@ class _ProgramFormPageState extends State<ProgramFormPage> with _CatalogSaving {
     super.dispose();
   }
 
-  Future<void> _add() async {
-    final e = await pickExercise(context);
-    if (e != null && mounted) {
-      setState(() {
-        _lines.add(_Line(e.id, 3, PlannedExercise.defaultMin, 12));
-        _linesError = null;
-      });
-    }
-  }
-
   void _save() {
     final l = context.l10n;
     final valid = _form.currentState!.validate();
-    int n(TextEditingController c) => int.parse(c.text.trim());
-    String? error;
-    if (_lines.isEmpty || _lines.length > 15) {
-      error = l.errField(l.programExercises, l.ruleProgramExercises);
-    } else if (valid && _lines.any((x) => n(x.from) > n(x.to))) {
-      error = l.errField(l.programExercises, l.ruleRepsRange);
-    }
+    final error = checkLines(l, _lines, valid: valid);
     setState(() => _linesError = error);
     if (!valid || error != null) return;
     final id = widget.program?.id ?? context.dataNow.newId();
@@ -248,18 +213,10 @@ class _ProgramFormPageState extends State<ProgramFormPage> with _CatalogSaving {
       'id': id,
       'name': _name.text.trim(),
       'description': _description.text.trim().isEmpty ? null : _description.text.trim(),
-      'duration_min': n(_minutes),
+      'duration_min': int.parse(_minutes.text.trim()),
       'difficulty': _difficulty!.name,
     };
-    send(() => widget.repository.saveProgram(row, [
-          for (final x in _lines)
-            {
-              'exercise_id': x.exerciseId,
-              'sets': n(x.sets),
-              'reps_min': n(x.from),
-              'reps_max': n(x.to),
-            }
-        ]));
+    send(() => widget.repository.saveProgram(row, [for (final x in _lines) x.toRow()]));
   }
 
   Future<void> _delete() async {
@@ -272,19 +229,6 @@ class _ProgramFormPageState extends State<ProgramFormPage> with _CatalogSaving {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final c = context.colors;
-    Widget number(TextEditingController ctl, String label, int max) => Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: TextFormField(
-              controller: ctl,
-              keyboardType: TextInputType.number,
-              textAlign: TextAlign.center,
-              style: numberStyle(19, color: c.ink),
-              decoration: InputDecoration(labelText: label, errorStyle: const TextStyle(height: 0.01)),
-              validator: (v) => checkIntRange(v ?? '', 1, max) == null ? null : '',
-            ),
-          ),
-        );
     return Scaffold(
       appBar: AppBar(title: Text(widget.program == null ? l.newProgram : l.editProgram)),
       body: Form(
@@ -326,48 +270,14 @@ class _ProgramFormPageState extends State<ProgramFormPage> with _CatalogSaving {
               validator: (v) => v == null ? l.errField(l.difficulty, l.ruleRequired) : null,
             ),
             SectionTitle(l.programExercises),
-            for (final (i, x) in _lines.indexed)
-              Padding(
-                key: ObjectKey(x),
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Panel(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 4, 14),
-                  child: Column(children: [
-                    Row(children: [
-                      Expanded(
-                          child: Text(
-                              '${i + 1}. ${catalogText(context, context.data.exercise(x.exerciseId)?.name ?? '')}',
-                              style: context.text.titleMedium)),
-                      if (i > 0)
-                        IconButton(
-                            tooltip: l.moveUp,
-                            icon: const Icon(Icons.arrow_upward),
-                            onPressed: () =>
-                                setState(() => _lines.insert(i - 1, _lines.removeAt(i)))),
-                      IconButton(
-                          tooltip: l.removeExercise,
-                          icon: const Icon(Icons.close),
-                          onPressed: () => setState(() => _lines.removeAt(i).dispose())),
-                    ]),
-                    const SizedBox(height: 6),
-                    Row(children: [
-                      number(x.sets, l.setsCount, 10),
-                      number(x.from, l.repsFrom, 30),
-                      number(x.to, l.repsTo, 30),
-                    ]),
-                  ]),
-                ),
-              ),
-            if (_linesError != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-                child: Text(_linesError!,
-                    style: context.text.bodySmall?.copyWith(color: c.error)),
-              ),
-            OutlinedButton.icon(
-                onPressed: _lines.length >= 15 ? null : _add,
-                icon: const Icon(Icons.add),
-                label: Text(l.addExercise)),
+            ProgramLines(
+              lines: _lines,
+              error: _linesError,
+              onChanged: (change) => setState(() {
+                change();
+                _linesError = null;
+              }),
+            ),
             const SizedBox(height: 20),
             FilledButton(onPressed: busy ? null : _save, child: Text(l.save)),
             if (widget.program != null)

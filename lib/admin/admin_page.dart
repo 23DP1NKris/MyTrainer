@@ -170,7 +170,7 @@ class _Programs extends StatelessWidget {
       add: l.newProgram,
       items: [
         for (final p in context.data.programs())
-          (catalogText(context, p.name), '${difficultyLabel(l, p.difficulty)} · ${l.exerciseCount(p.exercises.length)}',
+          (catalogText(context, p.name), '${programFacts(context, p)} · ${l.exerciseCount(p.exercises.length)}',
               ProgramFormPage(repository: repository, program: p)),
       ],
       form: ProgramFormPage(repository: repository),

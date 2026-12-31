@@ -70,6 +70,7 @@ class ProfileController extends ChangeNotifier {
         email: d.email,
         weightKg: weight,
         goals: goals,
+        premiumSince: d.premiumSince,
         premiumUntil: d.premiumUntil);
     return true;
   }

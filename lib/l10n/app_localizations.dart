@@ -2143,7 +2143,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyWhat.
   ///
   /// In lv, this message translates to:
-  /// **'E-pasta adresi, lietotājvārdu, dzimumu, dzimšanas datumu, augumu, ķermeņa svaru, aktivitātes līmeni un mērķus, kā arī uztura, ūdens un treniņu ierakstus, ko pats ievadi.'**
+  /// **'E-pasta adresi, lietotājvārdu, dzimumu, dzimšanas datumu, augumu, ķermeņa svaru, aktivitātes līmeni un mērķus, kā arī uztura, ūdens un treniņu ierakstus un savas treniņu programmas, ko pats ievadi.'**
   String get privacyWhat;
 
   /// No description provided for @privacyWhyTitle.
@@ -3073,7 +3073,7 @@ abstract class AppLocalizations {
   /// No description provided for @premiumTeaser.
   ///
   /// In lv, this message translates to:
-  /// **'Vairāk ēdiena atpazīšanas un bez reklāmām'**
+  /// **'Vairāk ēdiena foto un bez reklāmām'**
   String get premiumTeaser;
 
   /// No description provided for @premiumUntil.
@@ -3091,13 +3091,13 @@ abstract class AppLocalizations {
   /// No description provided for @planPhotos.
   ///
   /// In lv, this message translates to:
-  /// **'Ēdiena foto ar MI dienā'**
+  /// **'ēdiena foto dienā ar MI'**
   String get planPhotos;
 
   /// No description provided for @planTexts.
   ///
   /// In lv, this message translates to:
-  /// **'Sarežģīti teikumi par ēdienu ar MI dienā'**
+  /// **'Teikumi par ēdienu ar MI, bez dienas limita'**
   String get planTexts;
 
   /// No description provided for @planNoAds.
@@ -3115,13 +3115,13 @@ abstract class AppLocalizations {
   /// No description provided for @planTraining.
   ///
   /// In lv, this message translates to:
-  /// **'Treniņi, programmas un balss'**
+  /// **'Treniņi, gatavās un savas programmas, balss'**
   String get planTraining;
 
   /// No description provided for @premiumDemo.
   ///
   /// In lv, this message translates to:
-  /// **'Šī ir demonstrācija: maksājuma nav, karte nav vajadzīga. Premium ieslēdzas uz vienu mēnesi un pats nepagarinās.'**
+  /// **'Demonstrācija: maksājuma nav, karte nav vajadzīga. Ieslēdzas uz vienu mēnesi un pati nepagarinās.'**
   String get premiumDemo;
 
   /// No description provided for @premiumStart.
@@ -3129,12 +3129,6 @@ abstract class AppLocalizations {
   /// In lv, this message translates to:
   /// **'Izmēģināt Premium (demo)'**
   String get premiumStart;
-
-  /// No description provided for @premiumEnd.
-  ///
-  /// In lv, this message translates to:
-  /// **'Beigt Premium demo'**
-  String get premiumEnd;
 
   /// No description provided for @premiumStarted.
   ///
@@ -3157,8 +3151,140 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPremium.
   ///
   /// In lv, this message translates to:
-  /// **'Bezmaksas versijā redzami reklāmas vietu paraugi. Lietotnē nav reklāmu tīklu, un tiem dati netiek sūtīti. Premium pašlaik ir demonstrācija: maksājumu datus neprasām un glabājam tikai plāna termiņu.'**
+  /// **'Bezmaksas versijā redzami reklāmas vietu paraugi. Lietotnē nav reklāmu tīklu, un tiem dati netiek sūtīti. Premium pašlaik ir demonstrācija: maksājumu datus neprasām un glabājam tikai plāna sākumu un beigas.'**
   String get privacyPremium;
+
+  /// No description provided for @planAds.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sarakstu beigās ir reklāmas'**
+  String get planAds;
+
+  /// No description provided for @planBoth.
+  ///
+  /// In lv, this message translates to:
+  /// **'Abos plānos'**
+  String get planBoth;
+
+  /// No description provided for @subManage.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pārvaldīt abonementu'**
+  String get subManage;
+
+  /// No description provided for @subPlan.
+  ///
+  /// In lv, this message translates to:
+  /// **'Tavs plāns'**
+  String get subPlan;
+
+  /// No description provided for @subSince.
+  ///
+  /// In lv, this message translates to:
+  /// **'Sākts'**
+  String get subSince;
+
+  /// No description provided for @subUntil.
+  ///
+  /// In lv, this message translates to:
+  /// **'Derīgs līdz'**
+  String get subUntil;
+
+  /// No description provided for @subRenewal.
+  ///
+  /// In lv, this message translates to:
+  /// **'Pagarināšana'**
+  String get subRenewal;
+
+  /// No description provided for @subRenewalOff.
+  ///
+  /// In lv, this message translates to:
+  /// **'Nepagarinās'**
+  String get subRenewalOff;
+
+  /// No description provided for @subPayment.
+  ///
+  /// In lv, this message translates to:
+  /// **'Maksājums'**
+  String get subPayment;
+
+  /// No description provided for @subPaymentDemo.
+  ///
+  /// In lv, this message translates to:
+  /// **'Demonstrācija, bez maksas'**
+  String get subPaymentDemo;
+
+  /// No description provided for @subPhotosToday.
+  ///
+  /// In lv, this message translates to:
+  /// **'Ēdiena foto šodien'**
+  String get subPhotosToday;
+
+  /// No description provided for @subCompare.
+  ///
+  /// In lv, this message translates to:
+  /// **'Salīdzināt plānus'**
+  String get subCompare;
+
+  /// No description provided for @subSeePremium.
+  ///
+  /// In lv, this message translates to:
+  /// **'Apskatīt Premium'**
+  String get subSeePremium;
+
+  /// No description provided for @subCancel.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atcelt abonementu'**
+  String get subCancel;
+
+  /// No description provided for @subCancelConfirm.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vai atcelt Premium? Tā kā šī ir demonstrācija, plāns beigsies uzreiz.'**
+  String get subCancelConfirm;
+
+  /// No description provided for @ownPrograms.
+  ///
+  /// In lv, this message translates to:
+  /// **'Manas programmas'**
+  String get ownPrograms;
+
+  /// No description provided for @ownProgramsNone.
+  ///
+  /// In lv, this message translates to:
+  /// **'Saliec savu treniņu: izvēlies vingrinājumus, piegājienus un atkārtojumus.'**
+  String get ownProgramsNone;
+
+  /// No description provided for @ownProgramAdd.
+  ///
+  /// In lv, this message translates to:
+  /// **'Izveidot programmu'**
+  String get ownProgramAdd;
+
+  /// No description provided for @ownProgramsFull.
+  ///
+  /// In lv, this message translates to:
+  /// **'Var saglabāt līdz 30 savām programmām.'**
+  String get ownProgramsFull;
+
+  /// No description provided for @readyPrograms.
+  ///
+  /// In lv, this message translates to:
+  /// **'Gatavās programmas'**
+  String get readyPrograms;
+
+  /// No description provided for @discard.
+  ///
+  /// In lv, this message translates to:
+  /// **'Atmest'**
+  String get discard;
+
+  /// No description provided for @discardChanges.
+  ///
+  /// In lv, this message translates to:
+  /// **'Vai aizvērt, nesaglabājot izmaiņas?'**
+  String get discardChanges;
 }
 
 class _AppLocalizationsDelegate

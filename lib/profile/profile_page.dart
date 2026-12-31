@@ -17,6 +17,7 @@ import 'goals_page.dart';
 import 'notifications_page.dart';
 import 'nutrition_calculator.dart';
 import '../premium/premium_page.dart';
+import '../premium/subscription_page.dart';
 import 'privacy_page.dart';
 import 'sources_page.dart';
 import 'profile.dart';
@@ -87,7 +88,7 @@ class ProfilePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Panel(
-                  onTap: () => open(const PremiumPage()),
+                  onTap: () => open(data.premium ? const SubscriptionPage() : const PremiumPage()),
                   child: Row(children: [
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -196,6 +197,7 @@ class ProfilePage extends StatelessWidget {
                 ]),
                 SectionTitle(l.account),
                 _Group([
+                  _Link(l.subManage, () => open(const SubscriptionPage())),
                   _Link(l.changePassword,
                       () => open(ChangePasswordPage(repository: controller.repository))),
                   _Link(l.privacyTitle, () => open(const PrivacyPage())),

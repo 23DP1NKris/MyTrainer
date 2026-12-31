@@ -62,14 +62,25 @@ class PlannedExercise {
 }
 
 class Program {
-  const Program(this.id, this.name, this.description, this.minutes, this.difficulty, this.exercises);
+  const Program(this.id, this.name, this.description, this.minutes, this.difficulty, this.exercises,
+      {this.own = false});
   final String id;
   final String name;
   final String description;
   final int minutes;
-  final Difficulty difficulty;
+  final Difficulty? difficulty;
   final List<PlannedExercise> exercises;
+
+  /// Made by the user; without a level, and the length is only estimated.
+  final bool own;
 }
+
+/// The server refuses more.
+const maxOwnPrograms = 30;
+
+/// The program a finished workout was done by, a built-in or an own one.
+String? programIdOf(Rec workout) =>
+    (workout['program_id'] ?? workout['own_program_id']) as String?;
 
 class SetResult {
   const SetResult(this.weight, this.reps, [this.rpe]);
@@ -294,7 +305,31 @@ extension Training on AppData {
     ]..sort((a, b) => a.name.compareTo(b.name));
   }
 
-  Program? program(String? id) => programs().where((p) => p.id == id).firstOrNull;
+  /// The user's own programs, the newest first.
+  List<Program> ownPrograms() {
+    final all = rows(T.ownPrograms).toList()
+      ..sort((a, b) => (b['created_at'] as String).compareTo(a['created_at'] as String));
+    return [
+      for (final r in all)
+        () {
+          final items = [
+            for (final e in (r['exercises'] as List).cast<Map<String, dynamic>>())
+              // An administrator may have removed an exercise since.
+              if (exercise(e['exercise_id'] as String) != null)
+                PlannedExercise(e['exercise_id'] as String, _i(e['sets']), _i(e['reps_min']),
+                    _i(e['reps_max']))
+          ];
+          // About three minutes for a set with its rest, to the next five.
+          final sets = items.fold(0, (s, e) => s + e.sets);
+          return Program(r['id'] as String, r['name'] as String, '', (sets * 3 / 5).ceil() * 5,
+              null, items,
+              own: true);
+        }()
+    ];
+  }
+
+  Program? program(String? id) =>
+      id == null ? null : [...programs(), ...ownPrograms()].where((p) => p.id == id).firstOrNull;
 
   /// Finished workouts, the newest first (FP-45).
   List<Rec> workoutHistory() => rows(T.workouts).where((w) => w['ended_at'] != null).toList()
@@ -388,10 +423,12 @@ extension Training on AppData {
       for (final e in trained)
         e.exerciseId: bestOneRepMax(exerciseHistory(e.exerciseId).expand((h) => h.$2))
     };
+    final by = program(w.programId);
     await put(T.workouts, [
       {
         'id': w.id,
-        'program_id': program(w.programId)?.id,
+        'program_id': by == null || by.own ? null : by.id,
+        'own_program_id': by != null && by.own ? by.id : null,
         'started_at': w.startedAt.toUtc().toIso8601String(),
         'ended_at': end.toUtc().toIso8601String(),
         'notes': w.notes.trim().isEmpty ? null : w.notes.trim(),
@@ -451,7 +488,7 @@ extension Training on AppData {
       return;
     }
     final (workout, last) = h.first;
-    final plan = program(workout['program_id'] as String?)
+    final plan = program(programIdOf(workout))
         ?.exercises
         .where((p) => p.exerciseId == exerciseId)
         .firstOrNull;

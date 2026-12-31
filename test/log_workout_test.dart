@@ -7,6 +7,7 @@ import 'package:mytrainer/premium/subscription_page.dart';
 import 'package:mytrainer/profile/profile.dart';
 import 'package:mytrainer/profile/profile_controller.dart';
 import 'package:mytrainer/profile/profile_repository.dart';
+import 'package:mytrainer/training/exercise_words.dart';
 import 'package:mytrainer/training/log_workout_page.dart';
 import 'package:mytrainer/training/programs_page.dart';
 import 'package:mytrainer/training/summary_page.dart';
@@ -109,6 +110,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SummaryPage), findsOneWidget);
     expect(d.setsOf(d.workoutHistory().first['id'] as String), hasLength(3));
+  });
+
+  test('the exercise search knows other languages and gym names', () async {
+    final d = await sampleData();
+    await addCatalog(d);
+    for (final (typed, id) in [('присед', 'squat'), ('Bench', 'bench'), ('pullup', 'pullup'), ('ietup', 'squat')]) {
+      expect([for (final e in d.findExercises(typed, null, null, otherNames)) e.id], [id], reason: typed);
+    }
   });
 
   testWidgets('programs have their own screen', (tester) async {

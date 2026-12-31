@@ -267,16 +267,22 @@ extension Training on AppData {
     return r == null ? null : Exercise.fromRow(r);
   }
 
-  /// [shown] gives the name in the app's language; the search finds both.
+  /// [shown] gives the name in the app's language and [others] the names in
+  /// other languages and at the gym; the search finds them all.
   List<Exercise> findExercises(
-      [String query = '', MuscleGroup? muscle, String Function(String name)? shown]) {
+      [String query = '',
+      MuscleGroup? muscle,
+      String Function(String name)? shown,
+      Iterable<String> Function(String name)? others]) {
     String name(Exercise e) => normalizeText(shown?.call(e.name) ?? e.name);
     final q = normalizeText(query.trim());
     return rows(T.exercises)
         .map(Exercise.fromRow)
         .where((e) =>
             (muscle == null || e.muscle == muscle) &&
-            (normalizeText(e.name).contains(q) || name(e).contains(q)))
+            (normalizeText(e.name).contains(q) ||
+                name(e).contains(q) ||
+                (others?.call(e.name) ?? const []).any((n) => normalizeText(n).contains(q))))
         .toList()
       ..sort((a, b) => name(a).compareTo(name(b)));
   }

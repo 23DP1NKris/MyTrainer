@@ -7,6 +7,7 @@ import '../theme/app_theme.dart';
 import '../theme/layout.dart';
 import '../theme/widgets.dart';
 import 'catalog_names.dart';
+import 'exercise_words.dart';
 import 'labels.dart';
 import 'training.dart';
 
@@ -30,7 +31,7 @@ class _ExercisePickerState extends State<ExercisePicker> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final found = context.data
-        .findExercises(_query, _muscle, (name) => catalogText(context, name))
+        .findExercises(_query, _muscle, (name) => catalogText(context, name), otherNames)
         .where((e) => !widget.exclude.contains(e.id))
         .toList();
     return Scaffold(

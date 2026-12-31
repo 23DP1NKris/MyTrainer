@@ -1,20 +1,28 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mytrainer/training/catalog_names.dart';
 import 'package:mytrainer/training/exercise_words.dart';
 import 'package:mytrainer/training/training.dart';
 import 'package:mytrainer/voice/spoken_workout.dart';
 
-Exercise _x(String name, [bool weighted = true]) =>
-    Exercise(name, name, MuscleGroup.chest, weighted: weighted);
+/// The built-in list: the first 19 and those of the migration.
 final _all = [
   for (final n in const [
     'Spiešana guļus', 'Hanteļu spiešana guļus slīpi', 'Vilkme pie krūtīm', 'Stieņa vilkme slīpumā', //
     'Vilkme ar taisnām kājām', 'Spiešana stāvus', 'Hanteļu spiešana sēdus', 'Hanteļu pacelšana sānis',
     'Bicepsa saliekšana ar stieni', 'Tricepsa iztaisnošana trosē', 'Pietupieni', 'Kāju spiešana',
-    'Rumāņu vilkme', 'Izklupieni',
+    'Rumāņu vilkme',
   ])
-    _x(n),
-  for (final n in const ['Atspiešanās', 'Pievilkšanās', 'Kāju pacelšana karājoties', 'Burpiji', 'Planks'])
-    _x(n, false),
+    Exercise(n, n, MuscleGroup.chest, weighted: true),
+  for (final n in const [
+    'Izklupieni', 'Atspiešanās', 'Pievilkšanās', 'Kāju pacelšana karājoties', 'Burpiji', 'Planks', //
+  ])
+    Exercise(n, n, MuscleGroup.chest, weighted: false),
+  for (final m in RegExp(r"^  \('(.+)', '(\w+)', (null|[\d.]+)\),?$", multiLine: true).allMatches(
+      File('supabase/migrations/20261231000600_more_exercises.sql').readAsStringSync()))
+    Exercise(m[1]!, m[1]!, MuscleGroup.values.singleWhere((g) => g.db == m[2]),
+        weighted: m[3] != 'null', step: double.tryParse(m[3]!) ?? 2.5),
 ];
 
 String read(String text) => writtenWorkout(text,
@@ -32,12 +40,31 @@ void main() {
       ('RDL', 'Rumāņu vilkme'), ('leg press', 'Kāju spiešana'), ('жим ногами', 'Kāju spiešana'),
       ('bicep curls', 'Bicepsa saliekšana ar stieni'), ('biceps', 'Bicepsa saliekšana ar stieni'),
       ('lateral raises', 'Hanteļu pacelšana sānis'), ('overhead press', 'Spiešana stāvus'),
+      ('deadlift', 'Vilkme no zemes'), ('становая тяга', 'Vilkme no zemes'), ('dips', 'Atspiešanās uz līdztekām'),
+      ('incline bench press', 'Stieņa spiešana guļus slīpi'), ('chin ups', 'Pievilkšanās ar apakšējo tvērienu'),
+      ('dumbbell press', 'Hanteļu spiešana guļus'), ('front squats', 'Priekšējie pietupieni'),
+      ('leg curls', 'Kāju saliekšana trenažierī'), ('leg extensions', 'Kāju iztaisnošana trenažierī'),
+      ('calf raises', 'Ikru pacelšana stāvus'), ('hammer curls', 'Āmura saliekšana'), ('crunches', 'Vēdera prese'),
+      ('hip thrusts', 'Gurnu pacelšana ar stieni'), ('lunges', 'Izklupieni'), ('skull crushers', 'Franču spiešana guļus'),
+      ('shoulder press', 'Hanteļu spiešana sēdus'), ('cable rows', 'Horizontālā vilkme trosē'), ('plank', 'Planks'),
+      ('farmers walk', 'Fermiera gājiens'), ('болгарские выпады', 'Bulgāru izklupieni'), ('отжимания на брусьях', 'Atspiešanās uz līdztekām'),
+      ('отжимания', 'Atspiešanās'), ('подтягивания', 'Pievilkšanās'), ('kāju pacelšana', 'Kāju pacelšana karājoties'),
       ('incline dumbbell press', 'Hanteļu spiešana guļus slīpi'), ('тяга на прямых ногах', 'Vilkme ar taisnām kājām'),
     ]) {
       expect(exerciseFor(said, _all)?.name, name, reason: said);
     }
-    for (final unclear in ['press', 'vilkme', 'deadlift', 'yoga', '']) {
+    for (final unclear in ['press', 'vilkme', 'yoga', '']) {
       expect(exerciseFor(unclear, _all), isNull, reason: unclear);
+    }
+  });
+
+  test('every exercise has its names in all languages, and each finds only it', () {
+    expect(_all.length, 19 + 80);
+    for (final e in _all) {
+      expect(catalogNames(e.name), hasLength(2), reason: e.name);
+      for (final n in [e.name, ...otherNames(e.name)]) {
+        expect(exerciseFor(n, _all)?.name, e.name, reason: n);
+      }
     }
   });
 
@@ -69,7 +96,8 @@ void main() {
       ('bench press 3x8', 'Spiešana guļus: ?x8 ?x8 ?x8'),
       ('bench press 80 kg', 'Spiešana guļus: 80x?'),
       ('bench press 80.1 kg 8 reps', 'Spiešana guļus: ?x8'),
-      ('deadlift 140x3', '?deadlift: 140x3'),
+      ('deadlift 140x3', 'Vilkme no zemes: 140x3'),
+      ('zercher squat 140x3', '?zercher squat: 140x3'),
       ('great workout today', ''), ('', ''),
     ]) {
       expect(read(text), want, reason: text);
